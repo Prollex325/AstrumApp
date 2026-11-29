@@ -22,12 +22,40 @@ namespace AstrumApp.Profile
         private UserProfile _profile = new();
         private UserProfile _draft = new();
         private bool _isEditing;
+        private static string? _avatarDecoration = string.Empty;
 
         public string Username => _profile.Username;
         public string Bio => _profile.Bio;
         public string Email => _profile.Email;
-        public ImageSource DefaultAvatar => FrozenImage.CreateFromUri(AppPaths.DefaultAvatarPath);
+        public ImageSource DefaultAvatar => FrozenImage.CreateFromUri(AppPaths.DefaultAvatarPath)!;
         public ImageSource Avatar => _profile.Avatar;
+
+        public string? AvatarDecorationPath
+        {
+            get => _avatarDecoration;
+            set
+            {
+                if (_avatarDecoration == value) return;
+
+                _avatarDecoration = value;
+                AvatarDecoration = FrozenImage.CreateFromUri($"pack://application:,,,/Assets/AvatarDecorations/{value}.png");
+
+                //OnPropertyChanged();
+                OnPropertyChanged(nameof(AvatarDecoration));
+            }
+        }
+
+        public HashSet<string> AvatarDecorationsUnlocked
+        {
+            get;
+            set
+            {
+                field = value;
+                OnPropertyChanged();
+            }
+        } = new();
+
+        public ImageSource? AvatarDecoration { get; private set; }
 
         public string RegisteredAt { get; private set; } = string.Empty;
         public string UpdatedAt { get; private set; } = string.Empty;
@@ -86,13 +114,14 @@ namespace AstrumApp.Profile
 
         public UserProfileViewModel() { }
 
-        public UserProfileViewModel(string username, string bio, string email, ImageSource? avatar)
+        public UserProfileViewModel(string username, string bio, string email, string? decorationEquipped, HashSet<string> decorationsUnlocked, 
+            ImageSource? avatar)
         {
-            Load(username, bio, email, avatar, string.Empty, string.Empty, false);
+            Load(username, bio, email, decorationEquipped, decorationsUnlocked, avatar, string.Empty, string.Empty, false);
         }
 
-        public void Load(string username, string bio, string email, ImageSource? avatar, string registeredAt, string updatedAt,
-            bool isPremium)
+        public void Load(string username, string bio, string email, string? decorationEquipped, HashSet<string> decorationsUnlocked, 
+            ImageSource? avatar, string registeredAt, string updatedAt, bool isPremium)
         {
             var incoming = new UserProfile(avatar)
             {
@@ -109,6 +138,10 @@ namespace AstrumApp.Profile
             _draft = Clone(_profile);
             RegisteredAt = registeredAt;
             UpdatedAt = updatedAt;
+
+            AvatarDecorationsUnlocked = decorationsUnlocked;
+
+            AvatarDecorationPath = decorationEquipped;
             EndEdit();
             OnPropertyChanged();
         }

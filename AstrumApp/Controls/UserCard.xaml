@@ -4,9 +4,11 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:AstrumApp.Controls"
+             xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
              mc:Ignorable="d"
-             d:DesignHeight="450"
+             d:DesignHeight="300"
              d:DesignWidth="800">
+
     <!--  Область наведения чуть больше карточки: при увеличении курсор не теряет наведение.  -->
     <Grid x:Name="CardHoverArea"
           Width="620"
@@ -71,7 +73,8 @@
             <Border x:Name="CardSurface"
                     CornerRadius="22"
                     BorderThickness="1"
-                    IsHitTestVisible="False">
+                    IsHitTestVisible="False"
+                    Panel.ZIndex="0">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0"
                                          EndPoint="1,1">
@@ -93,6 +96,45 @@
                 </Border.Effect>
             </Border>
 
+            <Grid x:Name="SnowMask"
+                  IsHitTestVisible="False"
+                  ClipToBounds="False"
+                  Panel.ZIndex="1"
+                  Height="90"
+                  VerticalAlignment="Top"
+                  RenderTransformOrigin="0.5, 0.5">
+
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="SnowMaskScale"
+                                    ScaleX="1"
+                                    ScaleY="1" />
+                </Grid.RenderTransform>
+
+                <!--  Левый сугроб  -->
+                <Image Source="/Assets/Winter/card_snow_left.png"
+                       Width="220"
+                       Height="75"
+                       Margin="10,-14,0,0"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Top" />
+
+                <!--  Центральный маленький кусок  -->
+                <Image Source="/Assets/Winter/card_snow_middle.png"
+                       Width="70"
+                       Height="28"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       Margin="0,-5,0,0" />
+
+                <!--  Правый сугроб  -->
+                <Image Source="/Assets/Winter/card_snow_right.png"
+                       Width="170"
+                       Height="90"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Top"
+                       Margin="0,-9,-12,0" />
+            </Grid>
+
             <!--  Отдельная прозрачная область с теми же обработчиками мыши.  -->
             <Border CornerRadius="22"
                     Background="Transparent"
@@ -100,7 +142,9 @@
                     Cursor="Hand"
                     MouseLeftButtonDown="Border_MouseLeftButtonDown"
                     MouseLeftButtonUp="Border_MouseLeftButtonUp"
-                    TextOptions.TextFormattingMode="Display">
+                    TextOptions.TextFormattingMode="Display"
+                    Panel.ZIndex="2">
+
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -112,7 +156,8 @@
                             Height="150"
                             CornerRadius="75"
                             BorderBrush="#33FFFFFF"
-                            BorderThickness="1">
+                            BorderThickness="1"
+                            Grid.Column="0">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0"
                                                  EndPoint="1,1">
@@ -126,9 +171,21 @@
                                Stretch="UniformToFill" />
                     </Border>
 
+                    <Canvas IsHitTestVisible="False"
+                            ClipToBounds="False">
+
+                        <Image Source="{Binding AvatarDecoration}"
+                               Width="220"
+                               Height="220"
+                               Canvas.Left="-33"
+                               Canvas.Top="-8"
+                               Stretch="Uniform" />
+
+                    </Canvas>
+
                     <StackPanel Grid.Column="1"
                                 VerticalAlignment="Center"
-                                Margin="25,0,0,0">
+                                Margin="35,0,0,0">
                         <TextBlock Text="{Binding Username}"
                                    FontSize="30"
                                    FontWeight="SemiBold"

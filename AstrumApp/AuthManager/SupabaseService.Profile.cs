@@ -1,5 +1,7 @@
 using AstrumApp.Profile;
 using AstrumApp.Services;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Supabase;
 using Supabase.Gotrue;
 using Supabase.Gotrue.Exceptions;
@@ -41,12 +43,20 @@ namespace AstrumApp.AuthManager
             string email = user.Email ?? string.Empty;
             string profileAvatarPath = metadata?.GetValueOrDefault("avatar_path")?.ToString() ?? string.Empty;
 
+            string? decorationEquipped = metadata?.GetValueOrDefault("avatar_decoration_equipped")?.ToString();
+
             long ReadTimestamp(string key) => long.TryParse(metadata?.GetValueOrDefault(key)?.ToString(), out var value) ? value : 0;
 
             string registeredAt = StringFormatService.FormatTimestamp(ReadTimestamp("registered_at"));
             string updatedAt = StringFormatService.FormatTimestamp(ReadTimestamp("updated_at"));
 
             string isPremiumString = appMetadata?.GetValueOrDefault("is_premium")?.ToString() ?? "0";
+
+            var data = appMetadata?.GetValueOrDefault("avatar_decorations_unlocked");
+
+            HashSet<string> decorationsUnlocked = data != null
+                ? JToken.FromObject(data).ToObject<HashSet<string>>() ?? new()
+                : new();
 
             bool isPremium = isPremiumString == "1";
 
@@ -79,7 +89,7 @@ namespace AstrumApp.AuthManager
 
             try
             {
-                App.AccountManager.SaveCache(userId, name, email, avatar);
+                App.AccountManager.SaveCache(userId, name, email, decorationEquipped, decorationsUnlocked, avatar);
             }
             catch (Exception) { }
 
@@ -89,7 +99,7 @@ namespace AstrumApp.AuthManager
             }
             catch (Exception) { }
 
-            App.Session.Profile.Load(name, bio, email, avatar, registeredAt, updatedAt, isPremium);
+            App.Session.Profile.Load(name, bio, email, decorationEquipped, decorationsUnlocked, avatar, registeredAt, updatedAt, isPremium);
         }
 
         public async Task UpdateUserData(UserProfileViewModel profile, long timestamp, string? avatarPath)
@@ -116,6 +126,21 @@ namespace AstrumApp.AuthManager
             var user = await Client.Auth.Update(attributes); // здесь ошибка че то с почтой ваще хз
         }
 
-        
+        public async Task<HashSet<string>> ClaimDecorationRewardAsync(string eventId)
+        {
+            if (Client == null) return App.Session.Profile.AvatarDecorationsUnlocked;
+
+            var response = await Client.Rpc(
+                "claim_decoration_reward",
+                new Dictionary<string, object>
+                {
+                    ["p_event_id"] = eventId
+                });
+
+            return JsonConvert.DeserializeObject<HashSet<string>>(
+                response.Content
+                ?? throw new InvalidOperationException("Empty response")
+            ) ?? throw new InvalidOperationException("Invalid response");
+        }
     }
 }

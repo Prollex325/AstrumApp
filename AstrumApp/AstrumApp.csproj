@@ -15,8 +15,7 @@
   <PropertyGroup>
     <ApplicationIcon>Assets\astrum.ico</ApplicationIcon>
 
-    <ApplicationIcon Condition="'$(Configuration)' == 'Debug'
-        And Exists('$(MSBuildProjectDirectory)\.local\astrum_winter.ico')">.local\astrum_winter.ico
+    <ApplicationIcon Condition="'$(Configuration)' == 'Debug'&#xD;&#xA;        And Exists('$(MSBuildProjectDirectory)\.local\astrum_winter.ico')">.local\astrum_winter.ico
     </ApplicationIcon>
   </PropertyGroup>
 
@@ -51,7 +50,14 @@
     <!-- Особое правило для аватара, у вас там стояло Always -->
   </ItemGroup>
   <ItemGroup>
+    <Content Remove="Assets\AvatarDecorations\winter_wreath.png" />
     <Content Remove="Assets\user\default_avatar.png" />
+    <Content Remove="Assets\Winter\card_snow_left.png" />
+    <Content Remove="Assets\Winter\card_snow_middle.png" />
+    <Content Remove="Assets\Winter\card_snow_right.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Winter\card_snow_left.png" />
   </ItemGroup>
 
   <!-- Подключенные NuGet пакеты -->
@@ -64,14 +70,25 @@
     <PackageReference Include="zxcvbn-core" Version="7.0.92" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Assets\AvatarDecorations\winter_wreath.png" />
     <Resource Include="Assets\user\default_avatar.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\Winter\card_snow_middle.png" />
+    <Resource Include="Assets\Winter\card_snow_right.png" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Apps\Authentication\SelectProfilePage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Assets\dialogs\error.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\dialogs\info.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Page Update="MessageWindow.xaml">

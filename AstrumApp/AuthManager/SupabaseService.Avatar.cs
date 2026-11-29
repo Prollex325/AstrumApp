@@ -66,6 +66,21 @@ namespace AstrumApp.AuthManager
             }
             return await _avatarStorage.UploadAvatarAsync(Client.Auth.CurrentUser.Id, filePath, oldPath);
         }
+        
+        public async Task EquipDecoration(string decoration)
+        {
+            if (Client == null)
+                throw new InvalidOperationException("Supabase client is not initialized.");
 
+            var attributes = new UserAttributes
+            {
+                Data = new Dictionary<string, object>
+                {
+                    ["avatar_decoration_equipped"] = decoration ?? string.Empty
+                }
+            };
+
+            await Client.Auth.Update(attributes);
+        }
     }
 }

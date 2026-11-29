@@ -56,11 +56,27 @@
                             BorderThickness="2"
                             BorderBrush="#55FFFFFF"
                             HorizontalAlignment="Center">
-                        <Image Source="{Binding Avatar}" />
-                    </Border>
+                        <Grid>
+                            <Image Source="{Binding Avatar}"
+                                   Stretch="UniformToFill" />
 
+                            <Canvas IsHitTestVisible="False"
+                                    ClipToBounds="False"
+                                    VerticalAlignment="Top">
+
+                                <Image Source="{Binding AvatarDecoration}"
+                                       Width="280"
+                                       Height="280"
+                                       Canvas.Left="-39"
+                                       Canvas.Top="-35"
+                                       Stretch="Uniform" />
+
+                            </Canvas>
+                        </Grid>
+                    </Border>
+                    <!-- Margin="0,0,0,10" -->
                     <TextBlock Text="{Binding Username}"
-                               Margin="0,0,0,10"
+                               Margin="0, 13,0,10"
                                FontSize="26"
                                FontWeight="SemiBold"
                                Foreground="White"

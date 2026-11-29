@@ -31,6 +31,7 @@ namespace AstrumApp
         public static SecurityManager Security { get; } = new();
 
         public static AppSettingsService SettingsService { get; } = new();
+        public static WinterUpdateCoordinator WinterUpdateCoordinator { get; } = new();
 
 
         public static void InitializeUpdates()
@@ -50,6 +51,8 @@ namespace AstrumApp
             base.OnStartup(e);
 
             Env.Load();
+
+            AccountManager.LoadCache();
 
             if (SettingsService != null)
                 await SettingsService.LoadAsync();

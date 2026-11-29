@@ -1,6 +1,7 @@
 ﻿using AstrumApp.Apps.Settings.MenuControls.ProfileOptions;
 using AstrumApp.AuthManager;
 using AstrumApp.Services;
+using DotNetEnv;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -77,8 +78,9 @@ namespace AstrumApp
         public AccountManager()
         {
             _activeID = LoadActiveAccount();
-            LoadCache();
         }
+
+        
 
         public void DeleteAccount()
         {
@@ -163,6 +165,7 @@ namespace AstrumApp
                     string activeIdCacheAvatar = Path.Combine(directory, "avatar.png");
 
                     string username = "N/A", email = "N/A";
+                    string? decoration;
 
                     if (Path.Exists(activeIdCacheJson))
                     {
@@ -170,6 +173,7 @@ namespace AstrumApp
 
                         username = data["username"]?.ToString() ?? "N/A";
                         email = data["email"]?.ToString() ?? "N/A";
+                        decoration = data["decoration_equipped"]?.ToString();
                     }
 
                     BitmapSource? avatar = null;
@@ -192,7 +196,8 @@ namespace AstrumApp
             return _items;
         }
 
-        public void SaveCache(string userId, string username, string email, ImageSource? avatar)
+        public void SaveCache(string userId, string username, string email, string? decorationPath, HashSet<string> decorations_unlocked,
+            ImageSource? avatar)
         {
             if (!RememberMe) return;
             if (!Directory.Exists(AppPaths.CacheFolder)) Directory.CreateDirectory(AppPaths.CacheFolder);
@@ -203,12 +208,20 @@ namespace AstrumApp
             string profilePath = Path.Combine(userCachePath, "profile.json");
             if (!Directory.Exists(userCachePath)) Directory.CreateDirectory(userCachePath);
 
+            string decoration_equipped = string.IsNullOrEmpty(decorationPath)
+                                ? "none"
+                                : Path.GetFileNameWithoutExtension(decorationPath);
+
             var profile = new
             {
                 username,
-                email
+                email,
+                decoration_equipped,
+                decorations_unlocked
             };
+
             string json = JsonConvert.SerializeObject(profile, Formatting.Indented);
+
             File.WriteAllText(profilePath, json);
 
             string avatarCachePath = Path.Combine(userCachePath, "avatar.png");
@@ -240,11 +253,18 @@ namespace AstrumApp
             string activeIdCacheAvatar = Path.Combine(cachePath, _activeID, "avatar.png");
 
             string username = string.Empty, email = string.Empty;
+            string? decorationEquipped = null;
+            HashSet<string> decorationsUnlocked = new();
             if (Path.Exists(activeIdCacheJson)) {
                 var data = JObject.Parse(File.ReadAllText(activeIdCacheJson));
 
                 username = data["username"]?.ToString() ?? string.Empty;
                 email = data["email"]?.ToString() ?? string.Empty;
+
+                decorationEquipped = data["decoration_equipped"]?.ToString();
+                decorationEquipped = decorationEquipped != "none" ? decorationEquipped : null;
+
+                decorationsUnlocked = data["decorations_unlocked"]?.ToObject<HashSet<string>>() ?? new();
             }
 
             BitmapSource? avatar = null;
@@ -253,7 +273,7 @@ namespace AstrumApp
                 avatar = FrozenImage.CreateFromUri(activeIdCacheAvatar)!;
             }
 
-            App.Session.SetProfileFromCache(_activeID, username, email, avatar);
+            App.Session.SetProfileFromCache(_activeID, username, email, decorationEquipped, decorationsUnlocked, avatar);
         }
 
         public async Task DeleteCurrentSession()
@@ -280,6 +300,34 @@ namespace AstrumApp
             return _currentStorage;
         }
 
+        public void SaveDecorationToCache(string value)
+        {
+            if (_activeID == null) return;
+
+            string profilePath = Path.Combine(AppPaths.CacheFolder, _activeID, "profile.json");
+            if (!File.Exists(profilePath)) return;
+
+            var data = JObject.Parse(File.ReadAllText(profilePath));
+
+            data["decoration_equipped"] = value;
+
+            File.WriteAllText(profilePath, data.ToString());
+        }
+
+        public void SaveUnlockedDecorationsToCache(HashSet<string> unlocked)
+        {
+            if (_activeID == null) return;
+
+            string profilePath = Path.Combine(AppPaths.CacheFolder, _activeID, "profile.json");
+            if (!File.Exists(profilePath)) return;
+
+            var data = JObject.Parse(File.ReadAllText(profilePath));
+
+            data["decorations_unlocked"] = JArray.FromObject(unlocked);
+
+            File.WriteAllText(profilePath, data.ToString());
+        }
+
         private string? SessionPath()
         {
             string? activeID = _activeID;
@@ -298,7 +346,6 @@ namespace AstrumApp
             try
             {
                 var data = JObject.Parse(File.ReadAllText(activeIDPath));
-                string? userID = data["activeID"]?.ToString();
                 return data["activeID"]?.ToString();
             }
             catch (JsonException)

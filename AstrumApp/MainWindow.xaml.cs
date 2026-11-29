@@ -24,7 +24,6 @@ using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 //TODO : придумать как закрывать окно в приложении и подумать над ядром <-- Пока не надо
 
 //TODO : опустить сервис навигации до уровня приложения настроек
-//TODO : изменить звездочку на экране загрузки
 namespace AstrumApp
 {
     public partial class MainWindow : Window
@@ -64,7 +63,7 @@ namespace AstrumApp
             LockScreenControl.Unlocked += Unlock;
             LockScreenControl.Locked += CloseSettings;
 
-            LockScreenControl.Lock();
+            //LockScreenControl.Lock();
 
             coordinator = new(StartupView, WelcomeView);
 
@@ -75,7 +74,7 @@ namespace AstrumApp
 
             CloseStartupView();
             Unlock(); // уведомление обновление доступно или скачано
-            //OpenSettings();
+            OpenSettings();
         }
 
         private async void MainWindow_ContentRendered(object? sender, EventArgs e)
@@ -92,6 +91,7 @@ namespace AstrumApp
 
                 bool result = await coordinator.StartUpScenario();
                 StartupView.StopAnims();
+
                 if (!result)
                 {
                     Close();

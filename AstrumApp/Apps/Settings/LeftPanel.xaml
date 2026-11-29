@@ -378,20 +378,33 @@
                     MouseUp="Border_MouseUp"
                     MouseDown="Border_MouseDown">
                 <Grid>
+
                     <Image x:Name="UserAvatar"
-                           Width="100"
-                           Height="100"
+                           Width="105"
+                           Height="105"
                            VerticalAlignment="Top"
                            HorizontalAlignment="Left"
-                           Margin="10,10,0,0"
+                           Margin="6,10,0,0"
                            Source="{Binding Avatar}" />
+                    
+                    <Canvas IsHitTestVisible="False"
+                            ClipToBounds="False">
+
+                        <Image Source="{Binding AvatarDecoration}"
+                               Width="150"
+                               Height="150"
+                               Canvas.Left="-14"
+                               Canvas.Top="-7"
+                               Stretch="Uniform" />
+
+                    </Canvas>
                     <TextBlock Text="{Binding Username}"
                                FontSize="16"
                                FontWeight="Bold"
                                Foreground="White"
                                VerticalAlignment="Top"
                                HorizontalAlignment="Left"
-                               Margin="120,30,0,0"
+                               Margin="140,30,0,0"
                                TextTrimming="CharacterEllipsis"
                                TextWrapping="NoWrap" />
                     <TextBlock Text="{Binding Email}"
@@ -400,7 +413,7 @@
                                Foreground="White"
                                VerticalAlignment="Top"
                                HorizontalAlignment="Left"
-                               Margin="120,60,0,0"
+                               Margin="140,60,0,0"
                                TextTrimming="CharacterEllipsis"
                                TextWrapping="NoWrap" />
                 </Grid>
