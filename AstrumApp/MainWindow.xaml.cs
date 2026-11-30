@@ -67,9 +67,11 @@ namespace AstrumApp
 
             //ContentRendered += MainWindow_ContentRendered;
 
-            CloseStartupView();
-            Unlock(); // уведомление обновление доступно или скачано
-            OpenSettings();
+            #if DEBUG
+                //CloseStartupView();
+                //Unlock(); // уведомление обновление доступно или скачано
+                //OpenSettings();
+            #endif
         }
 
         private async void MainWindow_ContentRendered(object? sender, EventArgs e)
