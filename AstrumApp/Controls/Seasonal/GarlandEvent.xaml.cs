@@ -22,6 +22,7 @@ namespace AstrumApp.Controls.Seasonal
         public GarlandSegment Placeholder { get; }
 
         public bool IsOccupied { get; set; }
+        public GarlandSegment InstalledSegment { get; set; } = new();
 
         public GarlandSlot(GarlandSegment placeholder)
         {
@@ -98,6 +99,8 @@ namespace AstrumApp.Controls.Seasonal
 
             Segment = (GarlandSegment)sender;
 
+            Segment.Cursor = Cursors.Hand;
+
             _startCoords = new Point
             {
                 X = Canvas.GetLeft(Segment),
@@ -152,7 +155,7 @@ namespace AstrumApp.Controls.Seasonal
 
             targetedSlot = minSlot;
         }
-        private void Segment_MouseUp(object sender, MouseButtonEventArgs e)
+        private async void Segment_MouseUp(object sender, MouseButtonEventArgs e)
         {
             _drag = false;
             Mouse.Capture(null);
@@ -189,11 +192,51 @@ namespace AstrumApp.Controls.Seasonal
                     Canvas.SetLeft(Segment, slotPoint.X);
                     Canvas.SetTop(Segment, slotPoint.Y);
 
+                    if (targetedSlot != null) targetedSlot.InstalledSegment = Segment;
+
                     Segment.BeginAnimation(Canvas.LeftProperty, null);
                     Segment.BeginAnimation(Canvas.TopProperty, null);
                 };
 
                 Segment.IsHitTestVisible = false;
+                Segment.Cursor = Cursors.Arrow;
+
+                Segment.BeginAnimation(Canvas.LeftProperty, animationX);
+                Segment.BeginAnimation(Canvas.TopProperty, animationY);
+            } else
+            {
+                Point slotPoint = _startCoords;
+
+                DoubleAnimation animationX = new DoubleAnimation
+                {
+                    To = slotPoint.X,
+                    Duration = TimeSpan.FromMilliseconds(250),
+                    EasingFunction = new CubicEase
+                    {
+                        EasingMode = EasingMode.EaseOut
+                    }
+                };
+
+                DoubleAnimation animationY = new DoubleAnimation
+                {
+                    To = slotPoint.Y,
+                    Duration = TimeSpan.FromMilliseconds(250),
+                    EasingFunction = new CubicEase
+                    {
+                        EasingMode = EasingMode.EaseOut
+                    }
+                };
+
+                animationY.Completed += (s, e) =>
+                {
+                    Canvas.SetLeft(Segment, slotPoint.X);
+                    Canvas.SetTop(Segment, slotPoint.Y);
+
+                    Segment.BeginAnimation(Canvas.LeftProperty, null);
+                    Segment.BeginAnimation(Canvas.TopProperty, null);
+                };
+
+                Segment.IsHitTestVisible = true;
 
                 Segment.BeginAnimation(Canvas.LeftProperty, animationX);
                 Segment.BeginAnimation(Canvas.TopProperty, animationY);
@@ -202,10 +245,24 @@ namespace AstrumApp.Controls.Seasonal
             var freeSlots = _slots.Where(slot => !slot.IsOccupied);
             if (freeSlots.FirstOrDefault() == null)
             {
-                foreach (GarlandSlot slot in _slots)
+                DoubleAnimation animation = new DoubleAnimation
                 {
+                    From = 0,
+                    To = 1,
+                    Duration = TimeSpan.FromMilliseconds(250),
+                    BeginTime = TimeSpan.FromMilliseconds(300),
+                };
 
-                }
+                animation.Completed += async (s, e) =>
+                {
+                    await Task.Delay(100);
+
+                    StartHintAnimation();
+                };
+
+                TurnOnBox.Visibility = Visibility.Visible;
+
+                TurnOnBox.BeginAnimation(UIElement.OpacityProperty, animation);
             }
         }
 
@@ -228,6 +285,44 @@ namespace AstrumApp.Controls.Seasonal
             EventField.Children.Add(segment);
 
             return segment;
+        }
+
+        private async void TurnOnGarland(object sender, RoutedEventArgs e)
+        {
+            StopHintAnimation();
+            TurnOnButton.IsEnabled = false;
+
+            foreach (GarlandSlot slot in _slots)
+            {
+                if (slot.InstalledSegment != null)
+                    await slot.InstalledSegment.TurnOn();
+            }
+
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 1,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(250),
+                BeginTime = TimeSpan.FromMilliseconds(1000),
+            };
+            animation.Completed += (s, e) =>
+            {
+                TurnOnBox.Visibility = Visibility.Collapsed;
+            };
+
+            TurnOnBox.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
+
+        private void StartHintAnimation()
+        {
+            var animation = (Storyboard)TurnOnHint.Resources["HintAnimation"];
+            animation.Begin(TurnOnHint, true);
+        }
+
+        private void StopHintAnimation()
+        {
+            var animation = (Storyboard)TurnOnHint.Resources["HintAnimation"];
+            animation.Remove(TurnOnHint);
         }
     }
 }

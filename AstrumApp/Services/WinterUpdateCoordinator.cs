@@ -5,6 +5,11 @@ using System.IO;
 
 namespace AstrumApp.Services
 {
+    public enum Events
+    {
+        GarlandEvent,
+        ChristmasTreeEvent
+    }
     public class WinterUpdateCoordinator
     {
         private DecorationService _decorationService = new();
@@ -18,6 +23,30 @@ namespace AstrumApp.Services
         public void EquipDecoration(string? value)
         {
             _decorationService.EquipDecoration(value);
+        }
+
+        public void StartEvent(Events wEvent)
+        {
+            if (App.Current.MainWindow is MainWindow window)
+                window.StartEvent();
+            switch (wEvent)
+            {
+                case Events.ChristmasTreeEvent:
+                    break;
+                case Events.GarlandEvent:
+                    break;
+            }
+        }
+
+        public void EndEvent(Events wEvent)
+        {
+            switch (wEvent)
+            {
+                case Events.ChristmasTreeEvent:
+                    break;
+                case Events.GarlandEvent:
+                    break;
+            }
         }
     }
 }

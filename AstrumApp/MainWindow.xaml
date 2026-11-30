@@ -23,10 +23,10 @@
         <controls:Desktop x:Name="DesktopControl"
                           Visibility="Visible" />
         
-        <seasonal:GarlandEvent Visibility="Visible"/>
+        <seasonal:GarlandEvent x:Name="GarlandEventControl" Visibility="Collapsed"/>
 
         <controls:LeftPanel x:Name="LeftPanelControl"
-                            Visibility="Collapsed" />
+                            Visibility="Visible" />
         <controls:RightPanel x:Name="RightPanelControl"
                              Visibility="Visible"
                              HorizontalAlignment="Right"
@@ -38,7 +38,7 @@
         </controls:RightPanel>
 
         <controls:NewsControl x:Name="NewsControl"
-                              Visibility="Collapsed" />
+                              Visibility="Visible" />
 
         <Frame x:Name="MainFrame"
                NavigationUIVisibility="Hidden" />
@@ -70,5 +70,7 @@
                    Fill="Black"
                    Opacity="0.5"
                    Visibility="Hidden" />
+
+        <Button Content="Start event" Click="Button_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
     </Grid>
 </Window>

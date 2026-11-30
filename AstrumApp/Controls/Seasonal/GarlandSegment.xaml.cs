@@ -1,6 +1,7 @@
 ﻿using ICSharpCode.AvalonEdit.Document;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,17 +16,63 @@ using System.Windows.Shapes;
 
 namespace AstrumApp.Controls.Seasonal
 {
+    internal class GarlandBulb
+    {
+        public Path Glass { get; set; } = new();
+        public Ellipse Glow { get; set; } = new();
+    }
     public partial class GarlandSegment : UserControl
     {
         public bool IsHighlighted { get; set; } = false;
+        public GarlandMode Mode { get; set; } = GarlandMode.Lit;
         private static readonly RadialGradientBrush GlassBrush = CreateGlassBrush();
         private static readonly RadialGradientBrush GlowBrush = CreateGlowBrush();
         private static readonly LinearGradientBrush SocketBrush = CreateSocketBrush();
-        public GarlandMode Mode { get; set; } = GarlandMode.Lit;
+        private List<GarlandBulb> Bulbs = new();
 
         public GarlandSegment()
         {
             InitializeComponent();
+        }
+
+        public async Task TurnOn()
+        {
+            // Этап 1. Последовательное включение лампочек
+            foreach (GarlandBulb bulb in Bulbs)
+            {
+                bulb.Glass.Fill = GlassBrush;
+                bulb.Glow.Opacity = 1;
+
+                DoubleAnimation animation = new DoubleAnimation
+                {
+                    From = 0,
+                    To = 1,
+                    Duration = TimeSpan.FromMilliseconds(150),
+                    FillBehavior = FillBehavior.Stop
+                };
+
+                bulb.Glow.BeginAnimation(UIElement.OpacityProperty, animation);
+
+                await Task.Delay(40);
+            }
+
+            // Дожидаемся включения последней лампочки
+            //await Task.Delay(150);
+
+            // Этап 2. Запуск обычного мерцания
+            int counter = 0;
+
+            foreach (GarlandBulb bulb in Bulbs)
+            {
+                bool isEven = counter % 2 == 0;
+
+                AnimateOpacity(bulb.Glass, isEven, 0.65);
+                AnimateOpacity(bulb.Glow, isEven, 0.05);
+
+                counter++;
+            }
+
+            Mode = GarlandMode.Lit;
         }
 
         public void ChangeHighlight(bool value)
@@ -55,6 +102,9 @@ namespace AstrumApp.Controls.Seasonal
                 GarlandWire.StrokeThickness = 1.5;
                 GarlandWire.StrokeDashArray = new DoubleCollection { 4, 4 };
                 SegmentCanvas.Opacity = 0.4;
+            } else
+            {
+                SegmentCanvas.Cursor = Cursors.Hand;
             }
 
             double width = SegmentCanvas.ActualWidth;
@@ -214,7 +264,6 @@ namespace AstrumApp.Controls.Seasonal
             Canvas.SetTop(socket, 0);
 
             // Сборка
-            // Сборка
             if (Mode == GarlandMode.Placeholder)
             {
                 Rectangle socketOutline = new Rectangle
@@ -243,9 +292,10 @@ namespace AstrumApp.Controls.Seasonal
             }
             else
             {
-                if (Mode == GarlandMode.Lit)
-                    bulb.Children.Add(glow);
-                else
+                glow.Opacity = Mode == GarlandMode.Lit ? 1 : 0;
+                bulb.Children.Add(glow);
+
+                if (Mode == GarlandMode.Unlit)
                     glass.Fill = new SolidColorBrush(Color.FromRgb(145, 150, 145));
 
                 bulb.Children.Add(socket);
@@ -266,6 +316,9 @@ namespace AstrumApp.Controls.Seasonal
                 AnimateOpacity(glass, isEven, 0.65);
                 AnimateOpacity(glow, isEven, 0.05);
             }
+
+            if (Mode != GarlandMode.Placeholder)
+                Bulbs.Add(new GarlandBulb { Glass = glass, Glow = glow });
         }
 
         private void AnimateOpacity(UIElement element, bool isEven, double minOpacity)

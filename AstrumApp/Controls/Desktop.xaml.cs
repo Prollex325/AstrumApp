@@ -34,6 +34,32 @@ namespace AstrumApp.Controls
             clock.Start();
         }
 
+        public void HideCLockAndDate()
+        {
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 1,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(150),
+            };
+
+            Clock.BeginAnimation(UIElement.OpacityProperty, animation);
+            Date.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
+
+        public void ShowCLockAndDate()
+        {
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(150)
+            };
+
+            Clock.BeginAnimation(UIElement.OpacityProperty, animation);
+            Date.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
+
         private void Clock_Tick(object? sender, EventArgs e)
         {
             DateTime now = DateTime.Now;

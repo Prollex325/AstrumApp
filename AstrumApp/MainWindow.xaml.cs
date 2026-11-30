@@ -1,6 +1,7 @@
 ﻿using AstrumApp.Apps.Authentication;
 using AstrumApp.Apps.Settings;
 using AstrumApp.Controls;
+using AstrumApp.Controls.Seasonal;
 using AstrumApp.Services;
 using AstrumApp.Services.Updates;
 using AstrumApp.Views;
@@ -79,33 +80,33 @@ namespace AstrumApp
             #endif 
         }
 
-        private async void MainWindow_ContentRendered(object? sender, EventArgs e)
+        public void StartEvent()
         {
-            if (_startupStarted) return;
-            _startupStarted = true;
+            LeftPanelControl.Visibility = Visibility.Collapsed;
+            RightPanelControl.Visibility = Visibility.Collapsed;
+            NewsControl.Visibility = Visibility.Collapsed;
 
-            try
+            DesktopControl.HideCLockAndDate();
+
+            DoubleAnimation animation = new DoubleAnimation
             {
-                // Даём загрузочному экрану немного времени появиться
-                await Task.Delay(200);
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(150),
+            };
 
-                if (coordinator == null) return;
+            GarlandEventControl.Visibility = Visibility.Visible;
 
-                bool result = await coordinator.StartUpScenario();
-                StartupView.StopAnims();
+            GarlandEventControl.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
 
-                if (!result)
-                {
-                    Close();
-                }
+        public void EndEvent()
+        {
+            LeftPanelControl.Visibility = Visibility.Visible;
+            RightPanelControl.Visibility = Visibility.Visible;
+            NewsControl.Visibility = Visibility.Visible;
 
-                NewsControl.UpdateNews(new(), new());
-                NewsControl.ActionRequested += ExecuteAnnouncementAction;
-            }
-            catch (Exception ex)
-            {
-                // Здесь обработка ошибки запуска
-            }
+            DesktopControl.ShowCLockAndDate();
         }
 
         public void CloseSettings()
@@ -237,6 +238,35 @@ namespace AstrumApp
 
             //RightPanel_Moving();
         }
+        private async void MainWindow_ContentRendered(object? sender, EventArgs e)
+        {
+            if (_startupStarted) return;
+            _startupStarted = true;
+
+            try
+            {
+                // Даём загрузочному экрану немного времени появиться
+                await Task.Delay(200);
+
+                if (coordinator == null) return;
+
+                bool result = await coordinator.StartUpScenario();
+                StartupView.StopAnims();
+
+                if (!result)
+                {
+                    Close();
+                }
+
+                NewsControl.UpdateNews(new(), new());
+                NewsControl.ActionRequested += ExecuteAnnouncementAction;
+            }
+            catch (Exception ex)
+            {
+                // Здесь обработка ошибки запуска
+            }
+        }
+
 
         public void Lock()
         {
@@ -345,6 +375,11 @@ namespace AstrumApp
         private void UnLoad(object sender, RoutedEventArgs e)
         {
             widget?.Close();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            App.WinterUpdateCoordinator.StartEvent(Events.GarlandEvent);
         }
     }
 }

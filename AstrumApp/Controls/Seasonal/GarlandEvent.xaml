@@ -5,8 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:AstrumApp.Controls.Seasonal"
              mc:Ignorable="d"
-             d:DesignHeight="450"
-             d:DesignWidth="800">
+             d:DesignHeight="648"
+             d:DesignWidth="1152">
     <Canvas x:Name="EventField"
             Width="Auto"
             Height="Auto">
@@ -22,5 +22,262 @@
             <local:GarlandSegment Mode="Placeholder" />
             <local:GarlandSegment Mode="Placeholder" />
         </UniformGrid>
+
+        <StackPanel x:Name="TurnOnBox"
+                    Canvas.Left="450"
+                    Canvas.Top="200"
+                    Opacity="0"
+                    Visibility="Collapsed">
+            <TextBlock Text="Всё готово!"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       Margin="0,0,0,16">
+
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="#A5C8FF"
+                                      BlurRadius="20"
+                                      ShadowDepth="0"
+                                      Opacity="0.35" />
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <ToggleButton x:Name="TurnOnButton"
+                          Width="280"
+                          Height="90"
+                          Click="TurnOnGarland"
+                          Cursor="Hand">
+
+                <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid>
+
+                            <!--  Провод  -->
+                            <Border Height="5"
+                                    Background="#616979"
+                                    CornerRadius="3" />
+
+                            <!--  Корпус  -->
+                            <Border x:Name="Body"
+                                    Margin="24,7"
+                                    CornerRadius="31"
+                                    BorderThickness="1.5"
+                                    BorderBrush="#8996AE">
+
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0"
+                                                         EndPoint="0,1">
+                                        <GradientStop Color="#464E60"
+                                                      Offset="0" />
+                                        <GradientStop Color="#303540"
+                                                      Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="112" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--  Левая звёздочка  -->
+                                    <Path x:Name="LeftStar"
+                                          Grid.Column="0"
+                                          Width="22"
+                                          Height="22"
+                                          Stretch="Uniform"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Fill="#8ECFFF"
+                                          Data="M 12,0 Q 14,10 24,12                                     Q 14,14 12,24                                     Q 10,14 0,12                                     Q 10,10 12,0 Z" />
+
+                                    <!--  Правая звёздочка  -->
+                                    <Path x:Name="RightStar"
+                                          Grid.Column="2"
+                                          Width="22"
+                                          Height="22"
+                                          Stretch="Uniform"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Fill="#8ECFFF"
+                                          Data="M 12,0 Q 14,10 24,12                                     Q 14,14 12,24                                     Q 10,14 0,12                                     Q 10,10 12,0 Z" />
+
+                                    <!--  Дорожка переключателя  -->
+                                    <Border x:Name="Track"
+                                            Grid.Column="1"
+                                            Height="42"
+                                            CornerRadius="21"
+                                            Background="#20242D"
+                                            BorderBrush="#8996AE"
+                                            BorderThickness="1">
+
+                                        <!--  Ползунок  -->
+                                        <Border x:Name="Knob"
+                                                Width="52"
+                                                Height="34"
+                                                Margin="3"
+                                                CornerRadius="17"
+                                                HorizontalAlignment="Left"
+                                                Background="#586174"
+                                                BorderBrush="#8C96A8"
+                                                BorderThickness="1">
+
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+
+                                            <!--  Значок питания  -->
+                                            <Path Width="19"
+                                                  Height="21"
+                                                  Stretch="Uniform"
+                                                  Stroke="White"
+                                                  StrokeThickness="2.5"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"
+                                                  Data="M 12,1 L 12,11                                             M 6,5                                             A 9,9 0 1 0 18,5" />
+                                        </Border>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+
+                            <!--  Наведение  -->
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Body"
+                                        Property="BorderBrush"
+                                        Value="#B4D9FF" />
+                            </Trigger>
+
+                            <!--  Включённое состояние  -->
+                            <Trigger Property="IsChecked"
+                                     Value="True">
+                                <Setter TargetName="LeftStar"
+                                        Property="Fill"
+                                        Value="#FFDB98" />
+
+                                <Setter TargetName="RightStar"
+                                        Property="Fill"
+                                        Value="#FFDB98" />
+
+                                <Setter TargetName="Knob"
+                                        Property="Background"
+                                        Value="#B78D51" />
+
+                                <Setter TargetName="Knob"
+                                        Property="BorderBrush"
+                                        Value="#FFDA9A" />
+
+                                <Setter TargetName="Body"
+                                        Property="BorderBrush"
+                                        Value="#DDBB82" />
+
+                                <Setter TargetName="Track"
+                                        Property="BorderBrush"
+                                        Value="#DDBB82" />
+
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Knob"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                             To="52"
+                                                             Duration="0:0:0.25">
+
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut" />
+                                                </DoubleAnimation.EasingFunction>
+
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Knob"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                             To="0"
+                                                             Duration="0:0:0.25" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </ToggleButton.Template>
+            </ToggleButton>
+
+            <TextBlock x:Name="TurnOnHint"
+                       Text="Зажги праздничные огни!"
+                       FontSize="18"
+                       FontWeight="Medium"
+                       Foreground="#E0E7FC"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       Margin="0,16,0,0"
+                       RenderTransformOrigin="0.5,0.5">
+
+                <TextBlock.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform />
+                        <RotateTransform />
+                    </TransformGroup>
+                </TextBlock.RenderTransform>
+
+                <TextBlock.Resources>
+                    <Storyboard x:Key="HintAnimation"
+                                RepeatBehavior="Forever"
+                                Duration="0:0:2.4">
+
+                        <!--  Масштаб X  -->
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                                  Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.5"
+                                                  Value="1.09" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1"
+                                                  Value="1.09" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1.9"
+                                                  Value="1" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--  Масштаб Y  -->
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                                  Value="1" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.5"
+                                                  Value="1.09" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1"
+                                                  Value="1.09" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1.9"
+                                                  Value="1" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--  Покачивание  -->
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(RotateTransform.Angle)">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                                  Value="0" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.5"
+                                                  Value="-3" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1"
+                                                  Value="3" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1.5"
+                                                  Value="-2" />
+                            <EasingDoubleKeyFrame KeyTime="0:0:1.9"
+                                                  Value="0" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                    </Storyboard>
+                </TextBlock.Resources>
+            </TextBlock>
+        </StackPanel>
     </Canvas>
 </UserControl>

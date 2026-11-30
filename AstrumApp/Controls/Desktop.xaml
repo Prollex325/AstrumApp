@@ -28,6 +28,7 @@
                    VerticalAlignment="Top"
                    Margin="0,80,0,0"
                    Visibility="Visible" />
+
         <TextBlock x:Name="Date"
                    Text="xx, day, xxxx"
                    FontSize="32"
