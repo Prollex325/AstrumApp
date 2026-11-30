@@ -11,8 +11,7 @@ namespace AstrumApp.Controls.Seasonal
     {
         private readonly Random _random = new Random();
 
-        private static readonly RadialGradientBrush GlowBrush =
-            CreateGlowBrush();
+        private static readonly RadialGradientBrush GlowBrush = CreateGlowBrush();
 
         public int SnowflakeCount { get; set; } = 230;
 

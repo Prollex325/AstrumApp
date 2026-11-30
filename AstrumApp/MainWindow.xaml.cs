@@ -72,9 +72,11 @@ namespace AstrumApp
 
             //ContentRendered += MainWindow_ContentRendered;
 
-            CloseStartupView();
-            Unlock(); // уведомление обновление доступно или скачано
-            OpenSettings();
+            #if DEBUG // в main добавить
+                CloseStartupView();
+                Unlock(); // уведомление обновление доступно или скачано
+                //OpenSettings();
+            #endif 
         }
 
         private async void MainWindow_ContentRendered(object? sender, EventArgs e)
@@ -228,10 +230,10 @@ namespace AstrumApp
             LockScreenControl.Visibility = Visibility.Collapsed;
 
             DesktopControl.Visibility = Visibility.Visible;
-            LeftPanelControl.Visibility = Visibility.Visible;
+            //LeftPanelControl.Visibility = Visibility.Visible;
             //RightPanelControl.Visibility = Visibility.Visible;
 
-            ShowGarland();
+            //ShowGarland();
 
             //RightPanel_Moving();
         }
@@ -263,7 +265,7 @@ namespace AstrumApp
                     break;
             }
         }
-
+        /*
         private void ShowGarland()
         {
             GarlandControl.Opacity = 0;
@@ -282,7 +284,7 @@ namespace AstrumApp
 
             GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
         }
-
+        */
         private void OpenUrl(string parameter)
         {
             if (!Uri.TryCreate(parameter, UriKind.Absolute, out var uri))

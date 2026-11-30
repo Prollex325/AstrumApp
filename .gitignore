@@ -32,3 +32,6 @@ publish/
 .env
 .env.*
 !.env.example
+
+# Local experimental resources
+.local/

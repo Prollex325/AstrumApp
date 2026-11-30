@@ -14,14 +14,23 @@ using System.Windows.Shapes;
 
 namespace AstrumApp.Controls.Seasonal
 {
+    public enum GarlandMode
+    {
+        Placeholder,
+        Unlit,
+        Lit
+    }
+
     public partial class GarlandControl : UserControl
     {
         private static readonly RadialGradientBrush GlassBrush = CreateGlassBrush();
         private static readonly RadialGradientBrush GlowBrush = CreateGlowBrush();
         private static readonly LinearGradientBrush SocketBrush = CreateSocketBrush();
+        public GarlandMode Mode { get; set; } = GarlandMode.Lit;
         public GarlandControl()
         {
             InitializeComponent();
+            Loaded += Canvas_Loaded;
         }
 
 
@@ -92,6 +101,16 @@ namespace AstrumApp.Controls.Seasonal
             return brush;
         }
 
+        private void Canvas_Loaded(object sender, RoutedEventArgs e)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                UserControl segment = new GarlandSegment();
+                GarlandCanvas.Children.Add(segment);
+            }
+        }
+
+        /*
         private void GarlandCanvas_Loaded(object sender, RoutedEventArgs e)
         {
             if (GarlandCanvas.ActualWidth <= 0)
@@ -99,6 +118,14 @@ namespace AstrumApp.Controls.Seasonal
 
             if (GarlandCanvas.Children.Count > 1)
                 return;
+
+            if (Mode == GarlandMode.Placeholder)
+            {
+                GarlandWire.Stroke = Brushes.White;
+                GarlandWire.StrokeThickness = 1.5;
+                GarlandWire.StrokeDashArray = new DoubleCollection { 4, 4 };
+                GarlandWire.Opacity = 0.4;
+            }
 
             double width = GarlandCanvas.ActualWidth;
             int segments = 4, bulbsPerSegment = 8;
@@ -142,7 +169,7 @@ namespace AstrumApp.Controls.Seasonal
 
             GarlandWire.Data = geometry;
         }
-
+        */
         private void CreateBulb(Point point, int num)
         {
             double scale = 0.75;
@@ -193,20 +220,60 @@ namespace AstrumApp.Controls.Seasonal
             Canvas.SetTop(socket, 0);
 
             // Сборка
-            bulb.Children.Add(glow);
-            bulb.Children.Add(socket);
-            bulb.Children.Add(glass);
+            // Сборка
+            if (Mode == GarlandMode.Placeholder)
+            {
+                Rectangle socketOutline = new Rectangle
+                {
+                    Width = 10,
+                    Height = 8,
+
+                    RadiusX = 2,
+                    RadiusY = 2,
+
+                    Stroke = Brushes.White,
+                    StrokeThickness = 1.5,
+                    StrokeDashArray = new DoubleCollection { 2, 2 }
+                };
+
+                Canvas.SetLeft(socketOutline, 7);
+                Canvas.SetTop(socketOutline, 0);
+
+                glass.Fill = Brushes.Transparent;
+                glass.Stroke = Brushes.White;
+                glass.StrokeThickness = 1.5;
+                glass.StrokeDashArray = new DoubleCollection { 2, 2 };
+
+                bulb.Opacity = 0.4;
+
+                bulb.Children.Add(socketOutline);
+                bulb.Children.Add(glass);
+            }
+            else
+            {
+                if (Mode == GarlandMode.Lit)
+                    bulb.Children.Add(glow);
+                else
+                    glass.Fill = new SolidColorBrush(Color.FromRgb(145, 150, 145));
+
+                bulb.Children.Add(socket);
+                bulb.Children.Add(glass);
+            }
 
             // Размещение на проводе
             Canvas.SetLeft(bulb, point.X - bulb.Width * scale / 2);
             Canvas.SetTop(bulb, point.Y);
 
-            GarlandCanvas.Children.Add(bulb);
+            //GarlandCanvas.Children.Add(bulb);
 
-            bool isEven = num % 2 == 0;
+            // Анимация только включённой гирлянды
+            if (Mode == GarlandMode.Lit)
+            {
+                bool isEven = num % 2 == 0;
 
-            AnimateOpacity(glass, isEven, 0.65);
-            AnimateOpacity(glow, isEven, 0.05);
+                AnimateOpacity(glass, isEven, 0.65);
+                AnimateOpacity(glow, isEven, 0.05);
+            }
         }
 
         private void AnimateOpacity(UIElement element, bool isEven, double minOpacity)
