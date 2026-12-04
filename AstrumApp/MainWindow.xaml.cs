@@ -29,6 +29,8 @@ namespace AstrumApp
 {
     public partial class MainWindow : Window
     {
+        public AstriControl Astri => AstriControl;
+        public WinterTreeControl WinterTree => WinterTreeControl;
         private DesktopWidget? widget;
 
         private bool _startupStarted;
@@ -61,6 +63,8 @@ namespace AstrumApp
                 MainWindow_ContentRendered(new(), new());
             };
 
+            App.WinterUpdateCoordinator.Initialize();
+
             LockScreenControl.Unlocked += Unlock;
             LockScreenControl.Locked += CloseSettings;
 
@@ -80,6 +84,18 @@ namespace AstrumApp
             #endif 
         }
 
+        public void ShowTree()
+        {
+            _ = WinterTreeControl.Show();
+        }
+
+        public void StartGarlandEvent()
+        {
+            GarlandEventControl.Visibility = Visibility.Visible;
+            GarlandEventControl.UpdateLayout();
+            GarlandEventControl.InitializeSegments();
+        }
+
         public void StartEvent()
         {
             LeftPanelControl.Visibility = Visibility.Collapsed;
@@ -87,8 +103,7 @@ namespace AstrumApp
             NewsControl.Visibility = Visibility.Collapsed;
 
             DesktopControl.HideCLockAndDate();
-
-            DoubleAnimation animation = new DoubleAnimation
+            /*DoubleAnimation animation = new DoubleAnimation
             {
                 From = 0,
                 To = 1,
@@ -97,7 +112,7 @@ namespace AstrumApp
 
             GarlandEventControl.Visibility = Visibility.Visible;
 
-            GarlandEventControl.BeginAnimation(UIElement.OpacityProperty, animation);
+            GarlandEventControl.BeginAnimation(UIElement.OpacityProperty, animation);*/
         }
 
         public void EndEvent()
@@ -107,6 +122,14 @@ namespace AstrumApp
             NewsControl.Visibility = Visibility.Visible;
 
             DesktopControl.ShowCLockAndDate();
+        }
+        
+        public void ReplaceEventGarland()
+        {
+            GarlandControl.Visibility = Visibility.Visible;
+            GarlandControl.Opacity = 1;
+
+            GarlandEventControl.Visibility = Visibility.Collapsed;
         }
 
         public void CloseSettings()
@@ -166,6 +189,7 @@ namespace AstrumApp
 
             authWindow.SetStartPage(page);
         }
+
         public void CloseAuth()
         {
             authWindow?.CloseAuth();
@@ -231,12 +255,32 @@ namespace AstrumApp
             LockScreenControl.Visibility = Visibility.Collapsed;
 
             DesktopControl.Visibility = Visibility.Visible;
-            //LeftPanelControl.Visibility = Visibility.Visible;
+            LeftPanelControl.Visibility = Visibility.Visible;
+            NewsControl.Visibility = Visibility.Visible;
             //RightPanelControl.Visibility = Visibility.Visible;
 
-            //ShowGarland();
+            _ = App.WinterUpdateCoordinator.ScheduleNextEvent(5);
 
             //RightPanel_Moving();
+        }
+
+        public void ShowGarland()
+        {
+            GarlandControl.Opacity = 0;
+            GarlandControl.Visibility = Visibility.Visible;
+
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(200),
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
         }
         private async void MainWindow_ContentRendered(object? sender, EventArgs e)
         {
@@ -267,7 +311,6 @@ namespace AstrumApp
             }
         }
 
-
         public void Lock()
         {
             LockScreenControl.Visibility = Visibility.Visible;
@@ -295,26 +338,8 @@ namespace AstrumApp
                     break;
             }
         }
-        /*
-        private void ShowGarland()
-        {
-            GarlandControl.Opacity = 0;
-            GarlandControl.Visibility = Visibility.Visible; 
-
-            DoubleAnimation animation = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromMilliseconds(200),
-                EasingFunction = new SineEase
-                {
-                    EasingMode = EasingMode.EaseInOut
-                }
-            };
-
-            GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
-        }
-        */
+        
+        
         private void OpenUrl(string parameter)
         {
             if (!Uri.TryCreate(parameter, UriKind.Absolute, out var uri))
@@ -375,11 +400,6 @@ namespace AstrumApp
         private void UnLoad(object sender, RoutedEventArgs e)
         {
             widget?.Close();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            App.WinterUpdateCoordinator.StartEvent(Events.GarlandEvent);
         }
     }
 }

@@ -50,15 +50,17 @@
     <!-- Особое правило для аватара, у вас там стояло Always -->
   </ItemGroup>
   <ItemGroup>
+    <Content Remove="Assets\AvatarDecorations\winter_frost.png" />
     <Content Remove="Assets\AvatarDecorations\winter_wreath.png" />
     <Content Remove="Assets\user\default_avatar.png" />
+    <Content Remove="Assets\Winter\astri_greeting.png" />
     <Content Remove="Assets\Winter\card_snow_left.png" />
     <Content Remove="Assets\Winter\card_snow_middle.png" />
     <Content Remove="Assets\Winter\card_snow_right.png" />
-    <Content Remove="Assets\Winter\garland_switch_off.png" />
-    <Content Remove="Assets\Winter\garland_switch_on.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Assets\AvatarDecorations\winter_frost.png" />
+    <Resource Include="Assets\Winter\astri_greeting.png" />
     <Resource Include="Assets\Winter\card_snow_left.png" />
   </ItemGroup>
 
@@ -78,8 +80,6 @@
     </Resource>
     <Resource Include="Assets\Winter\card_snow_middle.png" />
     <Resource Include="Assets\Winter\card_snow_right.png" />
-    <Resource Include="Assets\Winter\garland_switch_off.png" />
-    <Resource Include="Assets\Winter\garland_switch_on.png" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Apps\Authentication\SelectProfilePage.xaml.cs">

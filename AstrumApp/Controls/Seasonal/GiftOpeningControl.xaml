@@ -1,0 +1,1291 @@
+<UserControl x:Class="AstrumApp.Controls.Seasonal.GiftOpeningControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <!--  Синий корпус  -->
+        <LinearGradientBrush x:Key="GiftBodyBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#648BCC"
+                          Offset="0" />
+            <GradientStop Color="#476BAA"
+                          Offset="0.5" />
+            <GradientStop Color="#304A7D"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <!--  Синяя крышка  -->
+        <LinearGradientBrush x:Key="GiftLidBrush"
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#8CACE5"
+                          Offset="0" />
+            <GradientStop Color="#759BDA"
+                          Offset="0.35" />
+            <GradientStop Color="#5278B9"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <!--  Золотая лента  -->
+        <LinearGradientBrush x:Key="GiftRibbonBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,0">
+            <GradientStop Color="#C69A54"
+                          Offset="0" />
+            <GradientStop Color="#FFE5AA"
+                          Offset="0.5" />
+            <GradientStop Color="#DBB16B"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <!--  Фирменная звёздочка  -->
+        <PathGeometry x:Key="GiftStarGeometry"
+                      Figures="M 7,0                                Q 8,6 14,7                                Q 8,8 7,14                                Q 6,8 0,7                                Q 6,6 7,0 Z" />
+
+        <Storyboard x:Key="IdleAnimation"
+                    RepeatBehavior="Forever"
+                    Duration="0:0:2.8">
+
+            <!--  Масштаб X  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.35"
+                                      Value="1.025" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.7"
+                                      Value="1.025" />
+                <EasingDoubleKeyFrame KeyTime="0:0:1.4"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Масштаб Y  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.35"
+                                      Value="1.025" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.7"
+                                      Value="1.025" />
+                <EasingDoubleKeyFrame KeyTime="0:0:1.4"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Покачивание коробки  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(RotateTransform.Angle)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.35"
+                                      Value="-4">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <SineEase EasingMode="EaseInOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.7"
+                                      Value="4">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <SineEase EasingMode="EaseInOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:1.05"
+                                      Value="-2">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <SineEase EasingMode="EaseInOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:1.4"
+                                      Value="0">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <SineEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+            </DoubleAnimationUsingKeyFrames>
+
+        </Storyboard>
+
+        <Storyboard x:Key="AnticipationAnimation"
+                    Duration="0:0:0.95">
+
+            <!--  Горизонтальная деформация  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.2"
+                                      Value="1.10" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="0.96" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.6"
+                                      Value="1.05" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.8"
+                                      Value="0.96" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Вертикальная деформация  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.2"
+                                      Value="0.90" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="1.05" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.6"
+                                      Value="0.96" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.8"
+                                      Value="1.04" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Нарастающее покачивание  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftRoot"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(RotateTransform.Angle)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.2"
+                                      Value="-3" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="4" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.55"
+                                      Value="-5" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.7"
+                                      Value="6" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.8"
+                                      Value="-4" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.9"
+                                      Value="2" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="0" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Нарастающее магическое свечение  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftGlow"
+                                           Storyboard.TargetProperty="Opacity">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.3"
+                                      Value="0.1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.6"
+                                      Value="0.25" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="0.45">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseIn" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+            </DoubleAnimationUsingKeyFrames>
+
+        </Storyboard>
+
+        <Storyboard x:Key="LidOpeningAnimation"
+                    Duration="0:0:0.75">
+
+            <!--  Полёт вверх  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftLid"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="-75">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.75"
+                                      Value="-80" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Смещение вправо  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftLid"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="22" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.75"
+                                      Value="100" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Вращение крышки  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftLid"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(RotateTransform.Angle)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="24" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.75"
+                                      Value="65" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Исчезновение крышки  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftLid"
+                                           Storyboard.TargetProperty="Opacity">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.75"
+                                      Value="0" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+        </Storyboard>
+
+        <Storyboard x:Key="MagicBurstAnimation"
+                    Duration="0:0:1.2">
+
+            <!--  Вспышка света  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftGlow"
+                                           Storyboard.TargetProperty="Opacity">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0.45" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.18"
+                                      Value="1" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:1.2"
+                                      Value="0.4">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Расширение свечения  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftGlow"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="1" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="1.25">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:1.2"
+                                      Value="1.1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GiftGlow"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="1" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4"
+                                      Value="1.25">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:1.2"
+                                      Value="1.1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+        </Storyboard>
+
+        <Storyboard x:Key="RewardRevealAnimation"
+                    BeginTime="0:0:0.27"
+                    Duration="0:0:0.95">
+
+            <!--  Подъём из коробки  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RewardHost"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="65" />
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.65"
+                                      Value="-72">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="-64">
+                    <EasingDoubleKeyFrame.EasingFunction>
+                        <SineEase EasingMode="EaseInOut" />
+                    </EasingDoubleKeyFrame.EasingFunction>
+                </EasingDoubleKeyFrame>
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Масштаб X  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RewardHost"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0.4" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.65"
+                                      Value="1.08" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Масштаб Y  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RewardHost"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0.4" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.65"
+                                      Value="1.08" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.95"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+            <!--  Появление  -->
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RewardHost"
+                                           Storyboard.TargetProperty="Opacity">
+
+                <EasingDoubleKeyFrame KeyTime="0:0:0"
+                                      Value="0" />
+                <EasingDoubleKeyFrame KeyTime="0:0:0.35"
+                                      Value="1" />
+
+            </DoubleAnimationUsingKeyFrames>
+
+        </Storyboard>
+
+
+        <!--  Финальный акцент на награде после её появления  -->
+        <Storyboard x:Key="RewardPresentationAnimation"
+                    Duration="0:0:0.65">
+            <DoubleAnimation Storyboard.TargetName="GiftInterior"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftInterior"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftInterior"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)"
+                             From="0"
+                             To="10"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftBody"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftBody"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftBody"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)"
+                             From="0"
+                             To="10"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftShadow"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftShadow"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                             From="1"
+                             To="0.65"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftShadow"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)"
+                             From="0"
+                             To="10"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="RewardHost"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)"
+                             From="1"
+                             To="1.3"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="RewardHost"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)"
+                             From="1"
+                             To="1.3"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="RewardHost"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)"
+                             From="-64"
+                             To="-60"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <DoubleAnimation Storyboard.TargetName="GiftGlow"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0.4"
+                             To="0.12"
+                             Duration="0:0:0.65">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <!--  Текст и кнопка появляются ближе к концу перехода  -->
+            <DoubleAnimation Storyboard.TargetName="RewardUi"
+                             Storyboard.TargetProperty="Opacity"
+                             From="0"
+                             To="1"
+                             BeginTime="0:0:0.25"
+                             Duration="0:0:0.4" />
+        </Storyboard>
+
+        <!--  Неспешное парение, не затрагивающее размер награды  -->
+        <Storyboard x:Key="RewardFloatAnimation"
+                    RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="RewardHost"
+                             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)"
+                             From="-60"
+                             To="-66"
+                             Duration="0:0:1.6"
+                             AutoReverse="True">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut" />
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+
+        <!-- Красный корпус -->
+        <LinearGradientBrush x:Key="WinterRedGiftBodyBrush"
+                     StartPoint="0,0"
+                     EndPoint="1,1">
+            <GradientStop Color="#B95B68" Offset="0"/>
+            <GradientStop Color="#963F4D" Offset="0.5"/>
+            <GradientStop Color="#702937" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Красная крышка -->
+        <LinearGradientBrush x:Key="WinterRedGiftLidBrush"
+                     StartPoint="0,0"
+                     EndPoint="0,1">
+            <GradientStop Color="#D77C85" Offset="0"/>
+            <GradientStop Color="#B3505E" Offset="0.5"/>
+            <GradientStop Color="#8C3442" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Внутренняя часть -->
+        <LinearGradientBrush x:Key="WinterRedGiftInteriorBrush"
+                     StartPoint="0,0"
+                     EndPoint="0,1">
+            <GradientStop Color="#4A1725" Offset="0"/>
+            <GradientStop Color="#8E3847" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Свечение -->
+        <RadialGradientBrush x:Key="WinterRedGiftGlowBrush">
+            <GradientStop Color="#B0FFBC9C" Offset="0"/>
+            <GradientStop Color="#60E86B79" Offset="0.45"/>
+            <GradientStop Color="#00E86B79" Offset="1"/>
+        </RadialGradientBrush>
+
+        <!-- Зелёный корпус -->
+        <LinearGradientBrush x:Key="WinterGreenGiftBodyBrush"
+                     StartPoint="0,0"
+                     EndPoint="1,1">
+            <GradientStop Color="#52957B" Offset="0"/>
+            <GradientStop Color="#326B57" Offset="0.5"/>
+            <GradientStop Color="#214D40" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Зелёная крышка -->
+        <LinearGradientBrush x:Key="WinterGreenGiftLidBrush"
+                     StartPoint="0,0"
+                     EndPoint="0,1">
+            <GradientStop Color="#78B89D" Offset="0"/>
+            <GradientStop Color="#4E9075" Offset="0.5"/>
+            <GradientStop Color="#30634F" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Серебряная лента -->
+        <LinearGradientBrush x:Key="WinterGreenGiftRibbonBrush"
+                     StartPoint="0,0"
+                     EndPoint="1,1">
+            <GradientStop Color="#F5F8FF" Offset="0"/>
+            <GradientStop Color="#D3DFED" Offset="0.3"/>
+            <GradientStop Color="#9BAEC5" Offset="0.7"/>
+            <GradientStop Color="#DCE6F2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Внутренняя часть -->
+        <LinearGradientBrush x:Key="WinterGreenGiftInteriorBrush"
+                     StartPoint="0,0"
+                     EndPoint="0,1">
+            <GradientStop Color="#123A30" Offset="0"/>
+            <GradientStop Color="#326B57" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Свечение -->
+        <RadialGradientBrush x:Key="WinterGreenGiftGlowBrush">
+            <GradientStop Color="#B0D8FFEB" Offset="0"/>
+            <GradientStop Color="#6075DDB1" Offset="0.45"/>
+            <GradientStop Color="#0075DDB1" Offset="1"/>
+        </RadialGradientBrush>
+
+        <!--  Исходная синяя палитра  -->
+
+        <LinearGradientBrush x:Key="WinterBlueGiftBodyBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#648BCC"
+                          Offset="0" />
+            <GradientStop Color="#476BAA"
+                          Offset="0.5" />
+            <GradientStop Color="#304A7D"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WinterBlueGiftLidBrush"
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#8CACE5"
+                          Offset="0" />
+            <GradientStop Color="#759BDA"
+                          Offset="0.35" />
+            <GradientStop Color="#5278B9"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WinterBlueGiftRibbonBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,0">
+            <GradientStop Color="#C69A54"
+                          Offset="0" />
+            <GradientStop Color="#FFE5AA"
+                          Offset="0.5" />
+            <GradientStop Color="#DBB16B"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="GiftInteriorBrush" Color="#172A4C" />
+
+        <SolidColorBrush x:Key="GiftInteriorRimBrush" Color="#789CD5" />
+
+        <RadialGradientBrush x:Key="GiftGlowBrush">
+            <GradientStop Color="#DFFFF0B5" Offset="0" />
+            <GradientStop Color="#66FFD58A" Offset="0.4" />
+            <GradientStop Color="#00FFD58A" Offset="1" />
+        </RadialGradientBrush>
+
+        <SolidColorBrush x:Key="WinterBlueGiftInteriorBrush" Color="#172A4C" />
+
+        <SolidColorBrush x:Key="WinterBlueGiftInteriorRimBrush" Color="#789CD5" />
+
+        <RadialGradientBrush x:Key="WinterBlueGiftGlowBrush">
+            <GradientStop Color="#DFFFF0B5" Offset="0" />
+            <GradientStop Color="#66FFD58A" Offset="0.4" />
+            <GradientStop Color="#00FFD58A" Offset="1" />
+        </RadialGradientBrush>
+
+        <SolidColorBrush x:Key="WinterRedGiftInteriorRimBrush" Color="#BC6974" />
+
+        <SolidColorBrush x:Key="WinterGreenGiftInteriorRimBrush" Color="#68A58B" />
+
+        <!--  Исходные цвета обводок и деталей  -->
+
+        <SolidColorBrush x:Key="GiftBodyStrokeBrush" Color="#90ADDF" />
+
+        <SolidColorBrush x:Key="GiftLidStrokeBrush" Color="#A7BFE9" />
+
+        <SolidColorBrush x:Key="GiftBodyShadeBrush" Color="#163365" />
+
+        <SolidColorBrush x:Key="GiftStarBrush" Color="#BCD8FF" />
+
+        <SolidColorBrush x:Key="GiftBowStrokeBrush" Color="#FFE5AA" />
+
+        <SolidColorBrush x:Key="GiftBowFoldBrush" Color="#AD793D" />
+
+        <SolidColorBrush x:Key="GiftRibbonStrokeBrush" Color="#EAC787" />
+
+        <SolidColorBrush x:Key="GiftLidShadowBrush" Color="#400F2448" />
+
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid RenderTransformOrigin="0.5,0.5">
+
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform x:Name="DeliveryScale" />
+                    <TranslateTransform x:Name="DeliveryTranslate" />
+                </TransformGroup>
+            </Grid.RenderTransform>
+
+            <Viewbox Stretch="Uniform"
+                     MaxWidth="384"
+                     MaxHeight="384"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center">
+
+                <Canvas Width="320"
+                        Height="320"
+                        ClipToBounds="False">
+
+                    <!--  Тень под подарком  -->
+                    <Ellipse x:Name="GiftShadow"
+                             Width="142"
+                             Height="16"
+                             Canvas.Left="89"
+                             Canvas.Top="247"
+                             Fill="#30000000"
+                             RenderTransformOrigin="0.5,0.5"
+                             IsHitTestVisible="False">
+                        <Ellipse.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                            </TransformGroup>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <!--  Общий контейнер подарка  -->
+                    <Canvas x:Name="GiftRoot"
+                            Width="220"
+                            Height="205"
+                            Canvas.Left="50"
+                            Canvas.Top="65"
+                            Background="Transparent"
+                            RenderTransformOrigin="0.5,0.85"
+                            Cursor="Hand"
+                            MouseLeftButtonDown="GiftRoot_MouseLeftButtonDown"
+                            UseLayoutRounding="False"
+                            SnapsToDevicePixels="False">
+
+                        <Canvas.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform />
+                                <RotateTransform />
+                                <TranslateTransform />
+                            </TransformGroup>
+                        </Canvas.RenderTransform>
+
+                        <!--  Магическое свечение  -->
+                        <Ellipse x:Name="GiftGlow"
+                                 Fill="{DynamicResource GiftGlowBrush}"
+                                 Width="260"
+                                 Height="260"
+                                 Canvas.Left="-20"
+                                 Canvas.Top="-50"
+                                 Opacity="0"
+                                 IsHitTestVisible="False"
+                                 RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <ScaleTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+
+                        <!--  Внутренняя часть коробки  -->
+                        <Canvas x:Name="GiftInterior"
+                                Width="220"
+                                Height="94"
+                                IsHitTestVisible="False">
+
+                            <Canvas.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform CenterX="110"
+                                                    CenterY="191" />
+                                    <TranslateTransform />
+                                </TransformGroup>
+                            </Canvas.RenderTransform>
+
+                            <!--  Верхний край коробки  -->
+                            <Path Data="M 47,83                 C 47,80 49,75 51,72                 Q 53,69 60,69                 L 160,69                 Q 167,69 169,72                 C 171,75 173,80 173,83 Z"
+                                  Fill="{DynamicResource GiftInteriorRimBrush}"
+                                  Stroke="{DynamicResource GiftBodyStrokeBrush}"
+                                  StrokeThickness="1.2" />
+
+                            <!--  Внутреннее пространство  -->
+                            <Path Data="M 52,82                 Q 53,73 60,73                 L 160,73                 Q 167,73 168,82 Z"
+                                  Fill="{DynamicResource GiftInteriorBrush}" />
+
+                        </Canvas>
+
+                        <!--  Предпросмотр полученного украшения  -->
+                        <Grid x:Name="RewardHost"
+                              Width="112"
+                              Height="112"
+                              Canvas.Left="54"
+                              Canvas.Top="17"
+                              Opacity="0"
+                              IsHitTestVisible="False"
+                              RenderTransformOrigin="0.5,0.5">
+
+                            <Grid.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform />
+                                    <TranslateTransform />
+                                </TransformGroup>
+                            </Grid.RenderTransform>
+
+                            <!--  Мягкое свечение за наградой  -->
+                            <Ellipse Width="152"
+                                     Height="152"
+                                     Margin="-20"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     IsHitTestVisible="False">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="#BFFFF1BD"
+                                                      Offset="0" />
+                                        <GradientStop Color="#66BBDFFF"
+                                                      Offset="0.55" />
+                                        <GradientStop Color="#00BBDFFF"
+                                                      Offset="1" />
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+
+                            <!--  Аватарка пользователя  -->
+                            <Ellipse Width="80"
+                                     Height="80"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center">
+
+                                <Ellipse.Fill>
+                                    <ImageBrush x:Name="RewardAvatarBrush"
+                                                Stretch="UniformToFill" />
+                                </Ellipse.Fill>
+
+                            </Ellipse>
+
+                            <!--  Полученное украшение  -->
+                            <Image x:Name="RewardDecoration"
+                                   Width="112"
+                                   Height="112"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Stretch="Uniform">
+                                <Image.RenderTransform>
+                                    <TranslateTransform Y="3" />
+                                </Image.RenderTransform>
+                            </Image>
+
+                        </Grid>
+
+
+                        <Grid x:Name="MessageRewardHost"
+                              Width="260"
+                              Canvas.Left="-20"
+                              Canvas.Bottom="142"
+                              Visibility="Collapsed"
+                              RenderTransformOrigin="0.5,1"
+                              UseLayoutRounding="False"
+                              SnapsToDevicePixels="False">
+
+                            <Grid.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform x:Name="MessageScale"
+                                                    ScaleX="0"
+                                                    ScaleY="0" />
+
+                                    <TranslateTransform x:Name="MessageTranslate" />
+                                </TransformGroup>
+                            </Grid.RenderTransform>
+
+                            <!--  Мягкое свечение  -->
+                            <Ellipse Width="340"
+                                     Height="260"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Margin="-40,-30"
+                                     IsHitTestVisible="False">
+
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="#66E7C58A"
+                                                      Offset="0" />
+                                        <GradientStop Color="#226FA8FF"
+                                                      Offset="0.5" />
+                                        <GradientStop Color="#006FA8FF"
+                                                      Offset="1" />
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+
+                            </Ellipse>
+
+                            <!--  Основа открытки  -->
+                            <Border CornerRadius="16"
+                                    BorderThickness="1.2"
+                                    Padding="18">
+
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0"
+                                                         EndPoint="1,1">
+                                        <GradientStop Color="#304B78"
+                                                      Offset="0" />
+                                        <GradientStop Color="#243B62"
+                                                      Offset="0.5" />
+                                        <GradientStop Color="#192B4B"
+                                                      Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+
+                                <Border.BorderBrush>
+                                    <LinearGradientBrush StartPoint="0,0"
+                                                         EndPoint="1,1">
+                                        <GradientStop Color="#FFE6B2"
+                                                      Offset="0" />
+                                        <GradientStop Color="#AD8D58"
+                                                      Offset="0.5" />
+                                        <GradientStop Color="#DEC28F"
+                                                      Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.BorderBrush>
+
+                                <StackPanel>
+
+                                    <!--  Верхняя часть  -->
+                                    <Grid Margin="0,0,0,16">
+
+                                        <Path Width="18"
+                                              Height="18"
+                                              HorizontalAlignment="Left"
+                                              Stretch="Uniform"
+                                              Fill="#F1D49E"
+                                              Data="M 7,0 Q 8,6 14,7                             Q 8,8 7,14 Q 6,8 0,7                             Q 6,6 7,0 Z" />
+
+                                        <TextBlock Text="ASTRUM · WINTER EDITION"
+                                                   FontSize="9"
+                                                   Foreground="#A5BBDC"
+                                                   HorizontalAlignment="Right"
+                                                   VerticalAlignment="Center" />
+
+                                    </Grid>
+
+                                    <!--  Заголовок  -->
+                                    <TextBlock x:Name="MessageTitleText"
+                                               Text="У тебя всё получится!"
+                                               Foreground="#F6DCA9"
+                                               FontSize="19"
+                                               FontWeight="SemiBold"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,12" />
+
+                                    <!--  Пожелание  -->
+                                    <TextBlock x:Name="MessageBodyText"
+                                               Text="Даже самые яркие звёзды когда-то только начинали сиять. Не переставай верить в себя!"
+                                               Foreground="#E0E9FC"
+                                               FontSize="13"
+                                               LineHeight="19"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center" />
+
+                                    <!--  Декоративный разделитель  -->
+                                    <Grid Margin="0,16,0,12">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Rectangle Height="1"
+                                                   Fill="#456087"
+                                                   VerticalAlignment="Center" />
+
+                                        <Path Grid.Column="1"
+                                              Width="8"
+                                              Height="8"
+                                              Margin="8,0"
+                                              Fill="#DCC18D"
+                                              Stretch="Uniform"
+                                              Data="M 7,0 Q 8,6 14,7                             Q 8,8 7,14 Q 6,8 0,7                             Q 6,6 7,0 Z" />
+
+                                        <Rectangle Grid.Column="2"
+                                                   Height="1"
+                                                   Fill="#456087"
+                                                   VerticalAlignment="Center" />
+
+                                    </Grid>
+
+                                    <!--  Подпись  -->
+                                    <TextBlock x:Name="MessageSignatureText"
+                                               Text="С теплом, Астри ♡"
+                                               Foreground="#A5BBDC"
+                                               FontSize="12"
+                                               FontStyle="Italic"
+                                               HorizontalAlignment="Right" />
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!--  КОРПУС  -->
+                        <Canvas x:Name="GiftBody"
+                                Width="220"
+                                Height="205"
+                                IsHitTestVisible="False">
+
+                            <Canvas.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform CenterX="110"
+                                                    CenterY="191" />
+                                    <TranslateTransform />
+                                </TransformGroup>
+                            </Canvas.RenderTransform>
+
+                            <!--  Основная часть  -->
+                            <Path Data="M 47,83             L 173,83             L 173,182             Q 173,191 164,191             L 56,191             Q 47,191 47,182 Z"
+                                  Fill="{DynamicResource GiftBodyBrush}"
+                                  Stroke="{DynamicResource GiftBodyStrokeBrush}"
+                                  StrokeThickness="1.2" />
+
+                            <!--  Нижнее затемнение  -->
+                            <Path Data="M 48,177                                     Q 110,185 172,177                                     L 172,182                                     Q 172,190 164,190                                     L 56,190                                     Q 48,190 48,182 Z"
+                                  Fill="{DynamicResource GiftBodyShadeBrush}"
+                                  Opacity="0.25" />
+
+                            <!--  Вертикальная лента  -->
+                            <Rectangle Width="24"
+                                       Height="108"
+                                       Canvas.Left="98"
+                                       Canvas.Top="83"
+                                       Fill="{DynamicResource GiftRibbonBrush}" />
+
+                            <!--  Декоративные звёздочки  -->
+                            <Path Width="14"
+                                  Height="14"
+                                  Canvas.Left="63"
+                                  Canvas.Top="110"
+                                  Stretch="Uniform"
+                                  Fill="{DynamicResource GiftStarBrush}"
+                                  Opacity="0.6"
+                                  Data="{StaticResource GiftStarGeometry}" />
+
+                            <Path Width="14"
+                                  Height="14"
+                                  Canvas.Left="141"
+                                  Canvas.Top="136"
+                                  Stretch="Uniform"
+                                  Fill="{DynamicResource GiftStarBrush}"
+                                  Opacity="0.6"
+                                  Data="{StaticResource GiftStarGeometry}" />
+
+                            <Path Width="10"
+                                  Height="10"
+                                  Canvas.Left="68"
+                                  Canvas.Top="163"
+                                  Stretch="Uniform"
+                                  Fill="{DynamicResource GiftStarBrush}"
+                                  Opacity="0.45"
+                                  Data="{StaticResource GiftStarGeometry}" />
+
+                            <Path Width="9"
+                                  Height="9"
+                                  Canvas.Left="144"
+                                  Canvas.Top="104"
+                                  Stretch="Uniform"
+                                  Fill="{DynamicResource GiftStarBrush}"
+                                  Opacity="0.45"
+                                  Data="{StaticResource GiftStarGeometry}" />
+
+                        </Canvas>
+
+                        <!--  КРЫШКА  -->
+                        <Canvas x:Name="GiftLid"
+                                Width="220"
+                                Height="94"
+                                RenderTransformOrigin="0.5,0.8"
+                                IsHitTestVisible="False">
+
+                            <Canvas.RenderTransform>
+                                <TransformGroup>
+                                    <RotateTransform />
+                                    <TranslateTransform />
+                                </TransformGroup>
+                            </Canvas.RenderTransform>
+
+                            <!--  Тень крышки  -->
+                            <Rectangle Width="136"
+                                       Height="8"
+                                       Canvas.Left="42"
+                                       Canvas.Top="89"
+                                       RadiusX="4"
+                                       RadiusY="4"
+                                       Fill="{DynamicResource GiftLidShadowBrush}" />
+
+                            <!--  Основа крышки  -->
+                            <Rectangle Width="142"
+                                       Height="33"
+                                       Canvas.Left="39"
+                                       Canvas.Top="61"
+                                       RadiusX="7"
+                                       RadiusY="7"
+                                       Fill="{DynamicResource GiftLidBrush}"
+                                       Stroke="{DynamicResource GiftLidStrokeBrush}"
+                                       StrokeThickness="1.3" />
+
+                            <!--  Верхний блик  -->
+                            <Rectangle Width="130"
+                                       Height="2"
+                                       Canvas.Left="45"
+                                       Canvas.Top="64"
+                                       RadiusX="1"
+                                       RadiusY="1"
+                                       Fill="#55FFFFFF" />
+
+                            <!--  Лента крышки  -->
+                            <Rectangle Width="24"
+                                       Height="33"
+                                       Canvas.Left="98"
+                                       Canvas.Top="61"
+                                       Fill="{DynamicResource GiftRibbonBrush}" />
+
+                            <!--  БАНТ  -->
+                            <Canvas x:Name="GiftBow"
+                                    Width="220"
+                                    Height="94">
+
+                                <!--  Левая петля  -->
+                                <Path Data="M 110,57                                         C 66,62 57,20 79,25                                         Q 99,29 110,57 Z"
+                                      Fill="{DynamicResource GiftRibbonBrush}"
+                                      Stroke="{DynamicResource GiftBowStrokeBrush}"
+                                      StrokeThickness="1.3" />
+
+                                <!--  Правая петля  -->
+                                <Path Data="M 110,57                                         C 154,62 163,20 141,25                                         Q 121,29 110,57 Z"
+                                      Fill="{DynamicResource GiftRibbonBrush}"
+                                      Stroke="{DynamicResource GiftBowStrokeBrush}"
+                                      StrokeThickness="1.3" />
+
+                                <!--  Внутренние складки банта  -->
+                                <Path Data="M 103,53                                         Q 80,47 74,33                                         Q 66,46 103,53 Z"
+                                      Fill="{DynamicResource GiftBowFoldBrush}"
+                                      Opacity="0.6" />
+
+                                <Path Data="M 117,53                                         Q 140,47 146,33                                         Q 154,46 117,53 Z"
+                                      Fill="{DynamicResource GiftBowFoldBrush}"
+                                      Opacity="0.6" />
+
+                                <!--  Левая свисающая лента  -->
+                                <Path Data="M 109,56                                         L 85,83                                         L 99,78                                         L 105,85                                         L 116,59 Z"
+                                      Fill="{DynamicResource GiftRibbonBrush}"
+                                      Stroke="{DynamicResource GiftRibbonStrokeBrush}"
+                                      StrokeThickness="0.7" />
+
+                                <!--  Правая свисающая лента  -->
+                                <Path Data="M 114,55                                         L 139,78                                         L 126,75                                         L 123,83                                         L 108,60 Z"
+                                      Fill="{DynamicResource GiftRibbonBrush}"
+                                      Stroke="{DynamicResource GiftRibbonStrokeBrush}"
+                                      StrokeThickness="0.7" />
+
+                                <!--  Центральный узел  -->
+                                <Rectangle Width="18"
+                                           Height="15"
+                                           Canvas.Left="101"
+                                           Canvas.Top="49"
+                                           RadiusX="5"
+                                           RadiusY="5"
+                                           Fill="{DynamicResource GiftRibbonBrush}"
+                                           Stroke="{DynamicResource GiftBowStrokeBrush}"
+                                           StrokeThickness="1" />
+
+                            </Canvas>
+                        </Canvas>
+
+                        <Canvas x:Name="ParticlesCanvas"
+                                Width="220"
+                                Height="205"
+                                ClipToBounds="False"
+                                IsHitTestVisible="False"
+                                Panel.ZIndex="10" />
+
+                    </Canvas>
+
+                    <!--  Финальный экран награды; отдельный слой поверх подарка  -->
+                    <Canvas x:Name="RewardUi"
+                            Width="320"
+                            Height="320"
+                            Visibility="Collapsed"
+                            Opacity="0"
+                            IsHitTestVisible="False"
+                            Panel.ZIndex="20">
+
+                        <TextBlock x:Name="RewardHeaderText"
+                                   Text="Новая награда!"
+                                   Width="320"
+                                   Canvas.Top="-3"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#FFF4E4"
+                                   TextAlignment="Center"
+                                   IsHitTestVisible="False" />
+
+                        <StackPanel Width="320"
+                                    Canvas.Top="137"
+                                    IsHitTestVisible="False">
+                            <TextBlock x:Name="RewardNameText"
+                                       Text="Морозная рамка"
+                                       FontSize="17"
+                                       FontWeight="SemiBold"
+                                       Foreground="White"
+                                       TextAlignment="Center" />
+                            <TextBlock x:Name="RewardTypeText"
+                                       Text="Украшение аватарки"
+                                       FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#DCE8FF"
+                                       TextAlignment="Center"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <Button x:Name="ClaimRewardButton"
+                                Content="Забрать"
+                                Width="126"
+                                Height="32"
+                                Canvas.Left="97"
+                                Canvas.Top="280"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="#FFF8EA"
+                                Cursor="Hand"
+                                Background="#384C72"
+                                BorderBrush="#DFC58D"
+                                BorderThickness="1"
+                                Style="{x:Null}"
+                                Click="ClaimRewardButton_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="ClaimSurface"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="16">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                            <Setter TargetName="ClaimSurface"
+                                                    Property="Background"
+                                                    Value="#526A98" />
+                                            <Setter TargetName="ClaimSurface"
+                                                    Property="BorderBrush"
+                                                    Value="#FFE5AA" />
+                                        </Trigger>
+                                        <Trigger Property="IsPressed"
+                                                 Value="True">
+                                            <Setter TargetName="ClaimSurface"
+                                                    Property="Background"
+                                                    Value="#273B61" />
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled"
+                                                 Value="False">
+                                            <Setter TargetName="ClaimSurface"
+                                                    Property="Opacity"
+                                                    Value="0.55" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Canvas>
+                </Canvas>
+            </Viewbox>
+        </Grid>
+    </Grid>
+</UserControl>

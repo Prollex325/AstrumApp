@@ -29,42 +29,6 @@ namespace AstrumApp.Controls.Seasonal
             Placeholder = placeholder;
         }
     }
-    /*
- * TODO: Реализовать переход Unlit -> Lit
- *
- * 1. Доработать CreateBulb():
- *    - Создавать glow даже в режиме Unlit.
- *    - У выключенных лампочек glow.Opacity = 0.
- *    - Колба выключенной лампочки имеет тёмную заливку.
- *
- * 2. Создать коллекцию лампочек внутри GarlandSegment:
- *    - Хранить ссылки на glass и glow каждой лампочки.
- *    - Сохранять порядок лампочек слева направо.
- *
- * 3. Реализовать метод TurnOnAsync():
- *    - Плавно менять внешний вид колбы.
- *    - Плавно увеличивать Opacity свечения до 1.
- *    - Зажигать лампочки с задержкой 40-60 мс.
- *    - После включения запускать обычное мерцание.
- *    - Изменить Mode на Lit.
- *
- * 4. Доработать GarlandEvent:
- *    - После установки всех четырёх сегментов
- *      показывать кнопку включения гирлянды.
- *    - Зажигать сегменты слева направо независимо
- *      от порядка их установки.
- *
- * 5. После завершения включения:
- *    - Появление Астри с подарком.
- *    - Анимация открытия подарка.
- *    - Получение украшения через RPC.
- *    - Сохранение состояния завершённого события.
- *
- * ВАЖНО:
- * Не пересоздавать сегменты при включении!
- * Работать с уже существующими визуальными элементами.
- * Не смешивать логику мини-игры с GarlandSegment.
- */
 
     public partial class GarlandEvent : UserControl
     {
@@ -75,6 +39,8 @@ namespace AstrumApp.Controls.Seasonal
         private GarlandSlot? targetedSlot;
         private GarlandSegment Segment;
         private List<Point> points = [new(250, 300), new(563, 300), new(250, 385), new(563, 385)];
+        private bool _segmentsInitialized;
+
         public GarlandEvent()
         {
             InitializeComponent();
@@ -83,19 +49,35 @@ namespace AstrumApp.Controls.Seasonal
             {
                 _slots.Add(new GarlandSlot(segment));
             }
+        }
+
+        public void InitializeSegments()
+        {
+            if (_segmentsInitialized)
+                return;
+
+            var placeholder = (GarlandSegment)PlaceholderGrid.Children[0];
+
+            double width = placeholder.ActualWidth;
+            double height = placeholder.ActualHeight;
+
+            if (width <= 0 || height <= 0)
+                return;
 
             foreach (Point point in points)
             {
-                CreateSegment(point.X, point.Y);
+                CreateSegment(point.X, point.Y, width, height);
             }
+
+            _segmentsInitialized = true;
         }
 
         private void Segment_MouseDown(object sender, MouseButtonEventArgs e)
         {
+            if (sender is not GarlandSegment) return;
+
             _drag = true;
             _startMouse = e.GetPosition(null);
-
-            if (sender is not GarlandSegment) return;
 
             Segment = (GarlandSegment)sender;
 
@@ -159,13 +141,15 @@ namespace AstrumApp.Controls.Seasonal
         {
             _drag = false;
             Mouse.Capture(null);
+            var currentSlot = targetedSlot;
+            var currentSegment = Segment;
 
-            if (targetedSlot != null)
+            if (currentSlot != null)
             {
-                targetedSlot.IsOccupied = true;
-                targetedSlot.Placeholder.Visibility = Visibility.Hidden;
+                currentSlot.IsOccupied = true;
+                currentSlot.Placeholder.Visibility = Visibility.Hidden;
 
-                Point slotPoint = targetedSlot.Placeholder.TranslatePoint(new(0, 0), EventField);
+                Point slotPoint = currentSlot.Placeholder.TranslatePoint(new(0, 0), EventField);
 
                 DoubleAnimation animationX = new DoubleAnimation
                 {
@@ -189,20 +173,20 @@ namespace AstrumApp.Controls.Seasonal
 
                 animationY.Completed += (s, e) =>
                 {
-                    Canvas.SetLeft(Segment, slotPoint.X);
-                    Canvas.SetTop(Segment, slotPoint.Y);
+                    Canvas.SetLeft(currentSegment, slotPoint.X);
+                    Canvas.SetTop(currentSegment, slotPoint.Y);
 
-                    if (targetedSlot != null) targetedSlot.InstalledSegment = Segment;
+                    if (currentSlot != null) currentSlot.InstalledSegment = currentSegment;
 
-                    Segment.BeginAnimation(Canvas.LeftProperty, null);
-                    Segment.BeginAnimation(Canvas.TopProperty, null);
+                    currentSegment.BeginAnimation(Canvas.LeftProperty, null);
+                    currentSegment.BeginAnimation(Canvas.TopProperty, null);
                 };
 
-                Segment.IsHitTestVisible = false;
-                Segment.Cursor = Cursors.Arrow;
+                currentSegment.IsHitTestVisible = false;
+                currentSegment.Cursor = Cursors.Arrow;
 
-                Segment.BeginAnimation(Canvas.LeftProperty, animationX);
-                Segment.BeginAnimation(Canvas.TopProperty, animationY);
+                currentSegment.BeginAnimation(Canvas.LeftProperty, animationX);
+                currentSegment.BeginAnimation(Canvas.TopProperty, animationY);
             } else
             {
                 Point slotPoint = _startCoords;
@@ -229,17 +213,17 @@ namespace AstrumApp.Controls.Seasonal
 
                 animationY.Completed += (s, e) =>
                 {
-                    Canvas.SetLeft(Segment, slotPoint.X);
-                    Canvas.SetTop(Segment, slotPoint.Y);
+                    Canvas.SetLeft(currentSegment, slotPoint.X);
+                    Canvas.SetTop(currentSegment, slotPoint.Y);
 
-                    Segment.BeginAnimation(Canvas.LeftProperty, null);
-                    Segment.BeginAnimation(Canvas.TopProperty, null);
+                    currentSegment.BeginAnimation(Canvas.LeftProperty, null);
+                    currentSegment.BeginAnimation(Canvas.TopProperty, null);
                 };
 
-                Segment.IsHitTestVisible = true;
+                currentSegment.IsHitTestVisible = true;
 
-                Segment.BeginAnimation(Canvas.LeftProperty, animationX);
-                Segment.BeginAnimation(Canvas.TopProperty, animationY);
+                currentSegment.BeginAnimation(Canvas.LeftProperty, animationX);
+                currentSegment.BeginAnimation(Canvas.TopProperty, animationY);
             }
 
             var freeSlots = _slots.Where(slot => !slot.IsOccupied);
@@ -250,7 +234,7 @@ namespace AstrumApp.Controls.Seasonal
                     From = 0,
                     To = 1,
                     Duration = TimeSpan.FromMilliseconds(250),
-                    BeginTime = TimeSpan.FromMilliseconds(300),
+                    BeginTime = TimeSpan.FromMilliseconds(100),
                 };
 
                 animation.Completed += async (s, e) =>
@@ -266,13 +250,13 @@ namespace AstrumApp.Controls.Seasonal
             }
         }
 
-        private GarlandSegment CreateSegment(double x, double y)
+        private GarlandSegment CreateSegment(double x, double y, double width, double height)
         {
             GarlandSegment segment = new()
             {
                 Mode = GarlandMode.Unlit,
-                Width = 283,
-                Height = 65
+                Width = width,
+                Height = height
             };
 
             segment.MouseLeftButtonDown += Segment_MouseDown;
@@ -303,11 +287,12 @@ namespace AstrumApp.Controls.Seasonal
                 From = 1,
                 To = 0,
                 Duration = TimeSpan.FromMilliseconds(250),
-                BeginTime = TimeSpan.FromMilliseconds(1000),
+                BeginTime = TimeSpan.FromMilliseconds(300),
             };
             animation.Completed += (s, e) =>
             {
                 TurnOnBox.Visibility = Visibility.Collapsed;
+                App.WinterUpdateCoordinator.CompleteGameplay();
             };
 
             TurnOnBox.BeginAnimation(UIElement.OpacityProperty, animation);

@@ -8,6 +8,16 @@
              d:DesignHeight="450"
              d:DesignWidth="800">
 
-    <Canvas x:Name="GarlandCanvas"/>
+    <UniformGrid Rows="1"
+             Columns="4"
+             Height="60"
+             IsHitTestVisible="False">
+
+        <local:GarlandSegment Mode="Lit"/>
+        <local:GarlandSegment Mode="Lit"/>
+        <local:GarlandSegment Mode="Lit"/>
+        <local:GarlandSegment Mode="Lit"/>
+
+    </UniformGrid>
 
 </UserControl>

@@ -16,6 +16,12 @@ using System.Windows.Shapes;
 
 namespace AstrumApp.Controls.Seasonal
 {
+    public enum GarlandMode
+    {
+        Placeholder,
+        Unlit,
+        Lit
+    }
     internal class GarlandBulb
     {
         public Path Glass { get; set; } = new();
@@ -56,22 +62,7 @@ namespace AstrumApp.Controls.Seasonal
                 await Task.Delay(40);
             }
 
-            // Дожидаемся включения последней лампочки
-            //await Task.Delay(150);
-
-            // Этап 2. Запуск обычного мерцания
-            int counter = 0;
-
-            foreach (GarlandBulb bulb in Bulbs)
-            {
-                bool isEven = counter % 2 == 0;
-
-                AnimateOpacity(bulb.Glass, isEven, 0.65);
-                AnimateOpacity(bulb.Glow, isEven, 0.05);
-
-                counter++;
-            }
-
+            await Task.Delay(120);
             Mode = GarlandMode.Lit;
         }
 
@@ -102,13 +93,13 @@ namespace AstrumApp.Controls.Seasonal
                 GarlandWire.StrokeThickness = 1.5;
                 GarlandWire.StrokeDashArray = new DoubleCollection { 4, 4 };
                 SegmentCanvas.Opacity = 0.4;
-            } else
+            } else if (Mode == GarlandMode.Unlit)
             {
                 SegmentCanvas.Cursor = Cursors.Hand;
             }
 
             double width = SegmentCanvas.ActualWidth;
-            int bulbsPerSegment = 8;
+                int bulbsPerSegment = 8;
 
             double segmentWidth = width;
 

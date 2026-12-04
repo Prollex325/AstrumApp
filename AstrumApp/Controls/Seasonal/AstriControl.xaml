@@ -1,0 +1,256 @@
+﻿<UserControl x:Class="AstrumApp.Controls.Seasonal.AstriControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:AstrumApp.Controls.Seasonal"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
+    <Grid x:Name="AstriMain"
+          Width="640"
+          Height="340"
+          HorizontalAlignment="Right"
+          VerticalAlignment="Bottom"
+          Margin="0,0,-10,0"
+          ClipToBounds="False"
+          Visibility="Collapsed"
+          Opacity="0">
+
+
+        <Grid x:Name="DialogueContainer"
+              Width="320"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Top"
+              Visibility="Visible">
+
+            <Border Background="#22364B"
+                    BorderBrush="#50657B"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    Padding="18,16"
+                    Margin="0,0,12,0">
+
+                <StackPanel>
+
+                    <!--  Имя персонажа  -->
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,0,12">
+
+                        <TextBlock Text="✦"
+                                   FontSize="16"
+                                   Foreground="#F1D394"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0" />
+
+                        <TextBlock Text="Астри"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F1D394"
+                                   VerticalAlignment="Center" />
+
+                    </StackPanel>
+
+                    <!--  Текст диалога  -->
+                    <TextBlock x:Name="DialogueText"
+                               Text=""
+                               Foreground="#E1E9F2"
+                               FontSize="14"
+                               TextWrapping="Wrap"
+                               LineHeight="21" />
+
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0,18,0,0">
+
+                        <Button x:Name="DialogueCancelButton"
+                                Content="Позже"
+                                Width="85"
+                                Height="34"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Padding="16,7"
+                                Background="Transparent"
+                                BorderBrush="#50657B"
+                                BorderThickness="1"
+                                Foreground="#B5C6D8"
+                                FontSize="13"
+                                FontWeight="Medium"
+                                Cursor="Hand"
+                                Click="DenyEvent">
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+
+                                    <Border x:Name="ButtonBorder"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8"
+                                            Padding="{TemplateBinding Padding}">
+
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+
+                                    </Border>
+
+                                    <ControlTemplate.Triggers>
+
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Background"
+                                                    Value="#30465C" />
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="BorderBrush"
+                                                    Value="#6C8299" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsPressed"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Background"
+                                                    Value="#192B3D" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsKeyboardFocused"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="BorderBrush"
+                                                    Value="#A5C9E8" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsEnabled"
+                                                 Value="False">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Opacity"
+                                                    Value="0.45" />
+                                        </Trigger>
+
+                                    </ControlTemplate.Triggers>
+
+                                </ControlTemplate>
+                            </Button.Template>
+
+                        </Button>
+
+
+                        <Button x:Name="DialogueButton"
+                                Content="Конечно!"
+                                HorizontalAlignment="Right"
+                                Width="130"
+                                Height="34"
+                                Margin="0"
+                                VerticalAlignment="Center"
+                                Padding="16,7"
+                                Background="#365775"
+                                BorderBrush="#567C9E"
+                                BorderThickness="1"
+                                Foreground="#F1F6FC"
+                                FontSize="13"
+                                FontWeight="Medium"
+                                Cursor="Hand"
+                                Click="AcceptEvent">
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+
+                                    <Border x:Name="ButtonBorder"
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8"
+                                            Padding="{TemplateBinding Padding}">
+
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center" />
+
+                                    </Border>
+
+                                    <ControlTemplate.Triggers>
+
+                                        <Trigger Property="IsMouseOver"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Background"
+                                                    Value="#426B8E" />
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="BorderBrush"
+                                                    Value="#80ACD1" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsKeyboardFocused"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="BorderBrush"
+                                                    Value="#A5C9E8" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsPressed"
+                                                 Value="True">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Background"
+                                                    Value="#29445D" />
+                                        </Trigger>
+
+                                        <Trigger Property="IsEnabled"
+                                                 Value="False">
+                                            <Setter TargetName="ButtonBorder"
+                                                    Property="Opacity"
+                                                    Value="0.45" />
+                                        </Trigger>
+
+                                    </ControlTemplate.Triggers>
+
+                                </ControlTemplate>
+                            </Button.Template>
+
+                        </Button>
+
+                    </StackPanel>
+
+
+                </StackPanel>
+
+            </Border>
+
+            <!--  Хвостик диалогового облачка  -->
+            <Grid Width="14"
+                  Height="24"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Bottom"
+                  Margin="0,0,0,35"
+                  IsHitTestVisible="False">
+
+                <Path Data="M 0,1 L 13,12 L 0,23 Z"
+                      Fill="#22364B" />
+
+                <Path Data="M 0,1 L 13,12 L 0,23"
+                      Stroke="#50657B"
+                      StrokeThickness="1"
+                      StrokeLineJoin="Round" />
+
+            </Grid>
+
+        </Grid>
+
+
+        <Image x:Name="AstriImage"
+               Stretch="Uniform"
+               HorizontalAlignment="Right" />
+
+        <ContentControl x:Name="GiftHost"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                Visibility="Collapsed">
+
+            <ContentControl.RenderTransform>
+                <TranslateTransform X="90" Y="0"/>
+            </ContentControl.RenderTransform>
+
+        </ContentControl>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,250 @@
+﻿<UserControl x:Class="AstrumApp.Controls.Seasonal.OrnamentControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="18"
+             Height="22"
+             Cursor="Hand"
+             UseLayoutRounding="False"
+             SnapsToDevicePixels="False">
+
+    <UserControl.Resources>
+        <!--  Активная палитра: по умолчанию красная  -->
+        <RadialGradientBrush x:Key="OrnamentBodyBrush"
+                             Center="0.5,0.5"
+                             GradientOrigin="0.3,0.25"
+                             RadiusX="0.75"
+                             RadiusY="0.75">
+            <GradientStop Color="#FFC2C6"
+                          Offset="0" />
+            <GradientStop Color="#D66172"
+                          Offset="0.35" />
+            <GradientStop Color="#A13148"
+                          Offset="0.75" />
+            <GradientStop Color="#641C32"
+                          Offset="1" />
+        </RadialGradientBrush>
+        <SolidColorBrush x:Key="OrnamentStrokeBrush"
+                         Color="#EB9FA7" />
+        <SolidColorBrush x:Key="OrnamentStarBrush"
+                         Color="#FFE3A6" />
+
+        <!--  Палитра Red  -->
+        <RadialGradientBrush x:Key="RedOrnamentBodyBrush"
+                             Center="0.5,0.5"
+                             GradientOrigin="0.3,0.25"
+                             RadiusX="0.75"
+                             RadiusY="0.75">
+            <GradientStop Color="#FFC2C6"
+                          Offset="0" />
+            <GradientStop Color="#D66172"
+                          Offset="0.35" />
+            <GradientStop Color="#A13148"
+                          Offset="0.75" />
+            <GradientStop Color="#641C32"
+                          Offset="1" />
+        </RadialGradientBrush>
+        <SolidColorBrush x:Key="RedOrnamentStrokeBrush"
+                         Color="#EB9FA7" />
+        <SolidColorBrush x:Key="RedOrnamentStarBrush"
+                         Color="#FFE3A6" />
+
+        <!--  Палитра Blue  -->
+        <RadialGradientBrush x:Key="BlueOrnamentBodyBrush"
+                             Center="0.5,0.5"
+                             GradientOrigin="0.3,0.25"
+                             RadiusX="0.75"
+                             RadiusY="0.75">
+            <GradientStop Color="#D6F1FF"
+                          Offset="0" />
+            <GradientStop Color="#6EA9E6"
+                          Offset="0.35" />
+            <GradientStop Color="#3C70B1"
+                          Offset="0.75" />
+            <GradientStop Color="#203C70"
+                          Offset="1" />
+        </RadialGradientBrush>
+        <SolidColorBrush x:Key="BlueOrnamentStrokeBrush"
+                         Color="#A9D4FF" />
+        <SolidColorBrush x:Key="BlueOrnamentStarBrush"
+                         Color="#E4F3FF" />
+
+        <!--  Палитра Gold  -->
+        <RadialGradientBrush x:Key="GoldOrnamentBodyBrush"
+                             Center="0.5,0.5"
+                             GradientOrigin="0.3,0.25"
+                             RadiusX="0.75"
+                             RadiusY="0.75">
+            <GradientStop Color="#FFF6CF"
+                          Offset="0" />
+            <GradientStop Color="#E8C06C"
+                          Offset="0.35" />
+            <GradientStop Color="#B7843E"
+                          Offset="0.75" />
+            <GradientStop Color="#785022"
+                          Offset="1" />
+        </RadialGradientBrush>
+        <SolidColorBrush x:Key="GoldOrnamentStrokeBrush"
+                         Color="#F9D995" />
+        <SolidColorBrush x:Key="GoldOrnamentStarBrush"
+                         Color="#FFF6DC" />
+
+        <!--  Общее золотое крепление  -->
+        <LinearGradientBrush x:Key="OrnamentCapBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,0">
+            <GradientStop Color="#A68142"
+                          Offset="0" />
+            <GradientStop Color="#FFE7AC"
+                          Offset="0.5" />
+            <GradientStop Color="#B08A48"
+                          Offset="1" />
+        </LinearGradientBrush>
+
+        <RadialGradientBrush x:Key="OrnamentHighlightBrush">
+            <GradientStop Color="#AAFFFFFF"
+                          Offset="0" />
+            <GradientStop Color="#00FFFFFF"
+                          Offset="1" />
+        </RadialGradientBrush>
+
+        <PathGeometry x:Key="OrnamentStarGeometry"
+                      Figures="M 7,0 Q 8,6 14,7 Q 8,8 7,14 Q 6,8 0,7 Q 6,6 7,0 Z" />
+
+        <!--  Верхушка ёлки: отдельная золотая геометрия  -->
+        <LinearGradientBrush x:Key="TreeTopperBrush"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#FFF9DC"
+                          Offset="0" />
+            <GradientStop Color="#F9D98B"
+                          Offset="0.35" />
+            <GradientStop Color="#E4AF53"
+                          Offset="0.72" />
+            <GradientStop Color="#A97632"
+                          Offset="1" />
+        </LinearGradientBrush>
+        <RadialGradientBrush x:Key="TreeTopperGlowBrush">
+            <GradientStop Color="#80FFE3A6"
+                          Offset="0" />
+            <GradientStop Color="#38FFE3A6"
+                          Offset="0.5" />
+            <GradientStop Color="#00FFE3A6"
+                          Offset="1" />
+        </RadialGradientBrush>
+    </UserControl.Resources>
+
+    <Grid Background="Transparent">
+        <!--  Шарик: исходные размеры и геометрия сохранены  -->
+        <Viewbox x:Name="BallVisual"
+                 Stretch="Uniform">
+            <Canvas x:Name="OrnamentRoot"
+                    Width="90"
+                    Height="110"
+                    Background="Transparent"
+                    RenderTransformOrigin="0.5,0.5">
+                <Ellipse Width="12"
+                         Height="14"
+                         Canvas.Left="39"
+                         Canvas.Top="3"
+                         Stroke="#E8C787"
+                         StrokeThickness="2" />
+
+                <Rectangle Width="22"
+                           Height="14"
+                           Canvas.Left="34"
+                           Canvas.Top="15"
+                           RadiusX="3"
+                           RadiusY="3"
+                           Fill="{DynamicResource OrnamentCapBrush}"
+                           Stroke="#E8C787"
+                           StrokeThickness="0.8" />
+
+                <Ellipse Width="74"
+                         Height="74"
+                         Canvas.Left="8"
+                         Canvas.Top="26"
+                         Fill="{DynamicResource OrnamentBodyBrush}"
+                         Stroke="{DynamicResource OrnamentStrokeBrush}"
+                         StrokeThickness="1" />
+
+                <Path Data="M 15,79 Q 45,105 75,79 Q 66,98 45,99 Q 24,98 15,79 Z"
+                      Fill="#FFFFFF"
+                      Opacity="0.08" />
+
+                <Ellipse Width="28"
+                         Height="13"
+                         Canvas.Left="13"
+                         Canvas.Top="35"
+                         Fill="{StaticResource OrnamentHighlightBrush}"
+                         RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <RotateTransform Angle="-40" />
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <Path Width="20"
+                      Height="20"
+                      Canvas.Left="45"
+                      Canvas.Top="42"
+                      Stretch="Uniform"
+                      Fill="{DynamicResource OrnamentStarBrush}"
+                      Data="{StaticResource OrnamentStarGeometry}"
+                      Opacity="0.9" />
+                <Path Width="12"
+                      Height="12"
+                      Canvas.Left="20"
+                      Canvas.Top="64"
+                      Stretch="Uniform"
+                      Fill="{DynamicResource OrnamentStarBrush}"
+                      Data="{StaticResource OrnamentStarGeometry}"
+                      Opacity="0.75" />
+                <Path Width="10"
+                      Height="10"
+                      Canvas.Left="56"
+                      Canvas.Top="77"
+                      Stretch="Uniform"
+                      Fill="{DynamicResource OrnamentStarBrush}"
+                      Data="{StaticResource OrnamentStarGeometry}"
+                      Opacity="0.65" />
+            </Canvas>
+        </Viewbox>
+
+        <!--  Верхушка: собственная геометрия, не зависит от палитры шарика  -->
+        <Viewbox x:Name="StarVisual"
+                 Stretch="Uniform"
+                 Visibility="Collapsed">
+            <Canvas Width="100"
+                    Height="100"
+                    Background="Transparent">
+                <Ellipse Width="100"
+                         Height="100"
+                         Fill="{StaticResource TreeTopperGlowBrush}"
+                         IsHitTestVisible="False" />
+
+                <Path Data="M 50,5 Q 56,39 95,50 Q 56,61 50,95 Q 44,61 5,50 Q 44,39 50,5 Z"
+                      Fill="{StaticResource TreeTopperBrush}"
+                      Stroke="#FFEBC2"
+                      StrokeThickness="1.7"
+                      StrokeLineJoin="Round" />
+
+                <!--  Грани звезды  -->
+                <Path Data="M 50,5 L 50,50 L 5,50 Q 44,39 50,5 Z"
+                      Fill="#FFF9DE"
+                      Opacity="0.65" />
+                <Path Data="M 50,5 Q 56,39 95,50 L 50,50 Z"
+                      Fill="#FFEDB7"
+                      Opacity="0.25" />
+                <Path Data="M 50,50 L 95,50 Q 56,61 50,95 Z"
+                      Fill="#99642D"
+                      Opacity="0.28" />
+                <Path Data="M 5,50 L 50,50 L 50,95 Q 44,61 5,50 Z"
+                      Fill="#F8D38B"
+                      Opacity="0.30" />
+
+                <Path Data="M 50,31 Q 53,47 69,50 Q 53,53 50,69 Q 47,53 31,50 Q 47,47 50,31 Z"
+                      Fill="#FFF9E8"
+                      Opacity="0.68" />
+            </Canvas>
+        </Viewbox>
+    </Grid>
+</UserControl>

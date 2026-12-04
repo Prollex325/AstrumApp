@@ -40,15 +40,6 @@ namespace AstrumApp
 
     public class AccountManager
     {
-        //private SessionStorage storage = new();
-
-        /*
-         Проверяем active
-         Если нету активного - на экран выбора сессий (если нет сессий на авторизацию)
-         Если есть проверяем есть ли сессия этого пользователя
-         Если нет его сессии отправляем на выбор аккаунта
-         Иначе создаем хранилище и передаем путь
-         */
 
         public bool RememberMe 
         { 
@@ -80,8 +71,6 @@ namespace AstrumApp
             _activeID = LoadActiveAccount();
         }
 
-        
-
         public void DeleteAccount()
         {
             string authAccountPath = Path.Combine(AppPaths.AuthFolder, $"{_activeID}.dat");
@@ -107,6 +96,8 @@ namespace AstrumApp
             // если null - добавить новый аккаунт
             _activeID = userId;
             bool res = await App.Supabase.ActivateAccountAsync(userId, "");
+
+            App.WinterUpdateCoordinator.ScheduleReset();
 
             if (res)
             {
@@ -251,26 +242,29 @@ namespace AstrumApp
 
             string activeIdCacheJson = Path.Combine(cachePath, _activeID, "profile.json");
             string activeIdCacheAvatar = Path.Combine(cachePath, _activeID, "avatar.png");
+            string winterAvatar = Path.Combine(AppPaths.WinterFolder, _activeID, "gifts.json");
 
             string username = string.Empty, email = string.Empty;
-            string? decorationEquipped = null;
             HashSet<string> decorationsUnlocked = new();
             if (Path.Exists(activeIdCacheJson)) {
                 var data = JObject.Parse(File.ReadAllText(activeIdCacheJson));
 
                 username = data["username"]?.ToString() ?? string.Empty;
                 email = data["email"]?.ToString() ?? string.Empty;
-
-                decorationEquipped = data["decoration_equipped"]?.ToString();
-                decorationEquipped = decorationEquipped != "none" ? decorationEquipped : null;
-
-                decorationsUnlocked = data["decorations_unlocked"]?.ToObject<HashSet<string>>() ?? new();
             }
 
             BitmapSource? avatar = null;
             if (Path.Exists(activeIdCacheAvatar))
             {
                 avatar = FrozenImage.CreateFromUri(activeIdCacheAvatar)!;
+            }
+
+            string? decorationEquipped = null;
+            if (Path.Exists(winterAvatar))
+            {
+                var data = JObject.Parse(File.ReadAllText(winterAvatar));
+                decorationEquipped = data["decoration_equipped"]?.ToString();
+                decorationsUnlocked = data["decorations_unlocked"]?.ToObject<HashSet<string>>() ?? new HashSet<string>();
             }
 
             App.Session.SetProfileFromCache(_activeID, username, email, decorationEquipped, decorationsUnlocked, avatar);
@@ -304,26 +298,15 @@ namespace AstrumApp
         {
             if (_activeID == null) return;
 
-            string profilePath = Path.Combine(AppPaths.CacheFolder, _activeID, "profile.json");
-            if (!File.Exists(profilePath)) return;
+            Directory.CreateDirectory(Path.Combine(AppPaths.WinterFolder, _activeID));
+            string profilePath = Path.Combine(AppPaths.WinterFolder, _activeID, "gifts.json");
+
+            if (!File.Exists(profilePath))
+                File.WriteAllText(profilePath, "{}");
 
             var data = JObject.Parse(File.ReadAllText(profilePath));
 
             data["decoration_equipped"] = value;
-
-            File.WriteAllText(profilePath, data.ToString());
-        }
-
-        public void SaveUnlockedDecorationsToCache(HashSet<string> unlocked)
-        {
-            if (_activeID == null) return;
-
-            string profilePath = Path.Combine(AppPaths.CacheFolder, _activeID, "profile.json");
-            if (!File.Exists(profilePath)) return;
-
-            var data = JObject.Parse(File.ReadAllText(profilePath));
-
-            data["decorations_unlocked"] = JArray.FromObject(unlocked);
 
             File.WriteAllText(profilePath, data.ToString());
         }

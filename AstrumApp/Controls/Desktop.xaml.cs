@@ -64,7 +64,7 @@ namespace AstrumApp.Controls
         {
             DateTime now = DateTime.Now;
             Clock.Text = now.ToString("HH:mm");
-            Date.Text = now.ToString("dddd, dd MMMM");
+            Date.Text = now.ToString("dddd, d MMMM");
         }
 
         private void MeteorCanvas_Loaded(object sender, RoutedEventArgs e)

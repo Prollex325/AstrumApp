@@ -12,6 +12,7 @@ namespace AstrumApp
         public static string AppFolder { get; } = CreateDirectory(Path.Combine(LocalAppDataFolder, "AstrumData"));
         public static string CacheFolder { get; } = CreateDirectory(Path.Combine(AppFolder, "Cache"));
         public static string AuthFolder { get; } = CreateDirectory(Path.Combine(AppFolder, "Auth"));
+        public static string WinterFolder { get; } = CreateDirectory(Path.Combine(AppFolder, "Winter"));
         public static string AnnouncementsCache { get; } = CreateDirectory(Path.Combine(CacheFolder, "Announcements"));
         public static string SecurityFile { get; } = Path.Combine(AppFolder, "security.json");
         public static string DefaultAvatarPath { get; } = "pack://application:,,,/Assets/user/default_avatar.png";

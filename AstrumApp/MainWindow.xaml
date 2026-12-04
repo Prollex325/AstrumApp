@@ -22,8 +22,22 @@
     <Grid x:Name="Main">
         <controls:Desktop x:Name="DesktopControl"
                           Visibility="Visible" />
-        
-        <seasonal:GarlandEvent x:Name="GarlandEventControl" Visibility="Collapsed"/>
+
+        <seasonal:GarlandControl x:Name="GarlandControl"
+                                 Width="Auto"
+                                 Height="60"
+                                 VerticalAlignment="Top"
+                                 Visibility="Collapsed" />
+
+        <seasonal:WinterTreeControl x:Name="WinterTreeControl" />
+
+        <seasonal:GarlandEvent x:Name="GarlandEventControl"
+                               Visibility="Collapsed" />
+
+        <seasonal:AstriControl x:Name="AstriControl"
+                               Visibility="Visible"
+                               Opacity="1"
+                               State="Dialogue" />
 
         <controls:LeftPanel x:Name="LeftPanelControl"
                             Visibility="Visible" />
@@ -70,7 +84,5 @@
                    Fill="Black"
                    Opacity="0.5"
                    Visibility="Hidden" />
-
-        <Button Content="Start event" Click="Button_Click" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
     </Grid>
 </Window>
