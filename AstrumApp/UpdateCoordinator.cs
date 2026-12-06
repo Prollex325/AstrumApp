@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using Velopack;
 
@@ -72,8 +73,32 @@ namespace AstrumApp
             }
             catch (Exception ex)
             {
-                StatusUpdate(UpdateStatus.Failed);
                 LastError = ex.Message;
+                StatusUpdate(UpdateStatus.Failed);
+
+                try
+                {
+                    string logFolder = Path.Combine(
+                        Environment.GetFolderPath(
+                            Environment.SpecialFolder.LocalApplicationData),
+                        "AstrumData",
+                        "Logs");
+
+                    Directory.CreateDirectory(logFolder);
+
+                    string logPath = Path.Combine(
+                        logFolder, "updates.log");
+
+                    File.AppendAllText(
+                        logPath,
+                        $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}]{Environment.NewLine}" +
+                        $"{ex}{Environment.NewLine}" +
+                        $"{new string('-', 60)}{Environment.NewLine}");
+                }
+                catch (Exception logEx)
+                {
+                    System.Diagnostics.Debug.WriteLine(logEx);
+                }
             }
         }
 
