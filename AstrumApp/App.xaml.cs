@@ -55,12 +55,11 @@ namespace AstrumApp
                 await SettingsService.LoadAsync();
         }
 
-        private static GithubSource GetSource()
+        private static IUpdateSource GetSource()
         {
-            return new GithubSource("https://github.com/Prollex325/AstrumApp",
-                                    accessToken: null,
-                                    prerelease: true
-                                    );
+            return new SimpleWebSource(
+                "https://github.com/Prollex325/AstrumApp/releases/latest/download/"
+            );
         }
     }
 }
