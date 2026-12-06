@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using Velopack;
 
@@ -72,10 +73,39 @@ namespace AstrumApp
             }
             catch (Exception ex)
             {
+<<<<<<< HEAD
                 LastError = ex.ToString();
                 StatusUpdate(UpdateStatus.Failed);
 
                 System.Windows.MessageBox.Show(ex.ToString());
+=======
+                LastError = ex.Message;
+                StatusUpdate(UpdateStatus.Failed);
+
+                try
+                {
+                    string logFolder = Path.Combine(
+                        Environment.GetFolderPath(
+                            Environment.SpecialFolder.LocalApplicationData),
+                        "AstrumData",
+                        "Logs");
+
+                    Directory.CreateDirectory(logFolder);
+
+                    string logPath = Path.Combine(
+                        logFolder, "updates.log");
+
+                    File.AppendAllText(
+                        logPath,
+                        $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}]{Environment.NewLine}" +
+                        $"{ex}{Environment.NewLine}" +
+                        $"{new string('-', 60)}{Environment.NewLine}");
+                }
+                catch (Exception logEx)
+                {
+                    System.Diagnostics.Debug.WriteLine(logEx);
+                }
+>>>>>>> main
             }
         }
 
@@ -138,14 +168,13 @@ namespace AstrumApp
             var policy = await _policyService.GetPolicyAsync();
 
             var current = _service.CurrentVersion
-                ?? throw new InvalidOperationException("Не удалось определить версию Astrum.");
+                ?? throw new InvalidOperationException(
+                    "Не удалось определить версию Astrum.");
 
-            var minimum = SemanticVersion.Parse(policy.MinimumSupportedVersion);
+            MinimumSupportedVersion =
+                SemanticVersion.Parse(policy.MinimumSupportedVersion);
 
-            MinimumSupportedVersion = SemanticVersion.Parse(policy.MinimumSupportedVersion);
-
-            IsRequired = _service.CurrentVersion != null &&
-                         _service.CurrentVersion.CompareTo(MinimumSupportedVersion) < 0;
+            IsRequired = current.CompareTo(MinimumSupportedVersion) < 0;
         }
 
         private void StatusUpdate(UpdateStatus status)
