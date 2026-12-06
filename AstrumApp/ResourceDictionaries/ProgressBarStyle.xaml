@@ -18,9 +18,12 @@
 
         <Setter Property="Foreground">
             <Setter.Value>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#397CC5" Offset="0"/>
-                    <GradientStop Color="#77B8FF" Offset="1"/>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,0">
+                    <GradientStop Color="#397CC5"
+                                  Offset="0" />
+                    <GradientStop Color="#77B8FF"
+                                  Offset="1" />
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>

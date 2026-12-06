@@ -35,6 +35,7 @@ namespace AstrumApp.Controls.Seasonal
     public partial class WinterTreeControl : UserControl
     {
         public bool isBig = false;
+        public event EventHandler? RewardClaimRequested;
 
         private Point _startMouse;
         private Point _startCoords;
@@ -42,14 +43,21 @@ namespace AstrumApp.Controls.Seasonal
         private OrnamentControl Ornament;
         private HashSet<OrnamentControl> _placedOrnaments = new();
         private int _activeAnimations = 0;
-        public WinterTreeControl()
+        private List<Point> _giftPoints = new()
+        {
+            new Point(-33, 146),
+            new Point(77, 146),
+            new Point(22, 157),
+        };
+
+        public WinterTreeControl() 
         {
             InitializeComponent();
         }
 
         public async Task StartEvent()
         {
-            TreeCanvas.IsHitTestVisible = false;
+            TreeCanvas.IsHitTestVisible = true;
 
             await AnimateTreeSize(true);
 
@@ -76,7 +84,7 @@ namespace AstrumApp.Controls.Seasonal
 
         public async Task CompleteEvent()
         {
-            TreeCanvas.IsHitTestVisible = false;
+            TreeCanvas.IsHitTestVisible = true;
 
             await Task.WhenAll(
                 AnimateProperty(OrnamentTray, OpacityProperty, 0, 250),
@@ -94,6 +102,43 @@ namespace AstrumApp.Controls.Seasonal
         public async Task Show()
         {
             await LoadFromFile();
+        }
+
+        public void CreateGifts(List<GiftData> gifts)
+        {
+            foreach (GiftOpeningControl gift in GiftCanvas.Children.OfType<GiftOpeningControl>().ToList())
+            {
+                GiftCanvas.Children.Remove(gift);
+            }
+
+            int pointCounter = 0;
+            foreach (var gift in gifts.Take(3))
+            {
+                var giftControl = new GiftOpeningControl
+                {
+                    Mode = GiftMode.UnderTree
+                };
+
+                giftControl.SetGift(gift);
+
+                giftControl.Width = 136;
+                giftControl.Height = 136;
+
+                giftControl.MouseDown += TreeGift_MouseDown;
+                giftControl.RewardClaimRequested += OnRewardClaimRequested;
+
+                Canvas.SetLeft(giftControl, _giftPoints[pointCounter].X);
+                Canvas.SetTop(giftControl, _giftPoints[pointCounter].Y);
+
+                GiftCanvas.Children.Add(giftControl);
+
+                pointCounter++;
+            }
+        }
+
+        private void OnRewardClaimRequested(object? sender, EventArgs e)
+        {
+            RewardClaimRequested?.Invoke(sender, e);
         }
 
         private Task AnimateTreeSize(bool enlarged)
@@ -365,10 +410,7 @@ namespace AstrumApp.Controls.Seasonal
             return true;
         }
 
-        private Task AnimateProperty(FrameworkElement element,
-                                     DependencyProperty property,
-                                     double target,
-                                     int duration)
+        private Task AnimateProperty(FrameworkElement element, DependencyProperty property, double target, int duration)
         {
             var tcs = new TaskCompletionSource<bool>();
 
@@ -394,6 +436,36 @@ namespace AstrumApp.Controls.Seasonal
             element.BeginAnimation(property, animation);
 
             return tcs.Task;
+        }
+
+        private void TreeGift_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is not GiftOpeningControl gift || gift.Mode != GiftMode.UnderTree)
+                return;
+
+            if (!App.WinterUpdateCoordinator.CanOpenGift) return;
+
+            if (!GiftCanvas.Children.Contains(gift)) return;
+
+            if (App.Current.MainWindow is MainWindow mainWindow)
+            {
+                App.WinterUpdateCoordinator.CanOpenGift = false;
+                Point giftPosition = gift.TranslatePoint(new Point(gift.ActualWidth / 2, gift.ActualHeight / 2), mainWindow.Main);
+                double width = gift.ActualWidth, height = gift.ActualHeight;
+
+                GiftCanvas.Children.Remove(gift);
+                mainWindow.Main.Children.Add(gift);
+                gift.Width = 340;
+                gift.Height = 340;
+
+                mainWindow.Main.UpdateLayout();
+
+                Point currentPosition = gift.TranslatePoint(new Point(gift.ActualWidth / 2, gift.ActualHeight / 2), mainWindow.Main);
+                
+                gift.RenderTransform = new TranslateTransform(giftPosition.X - currentPosition.X, giftPosition.Y - currentPosition.Y);
+
+                gift.Mode = GiftMode.Opening;
+            }
         }
     }
 }

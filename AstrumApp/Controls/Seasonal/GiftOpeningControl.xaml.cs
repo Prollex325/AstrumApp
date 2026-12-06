@@ -18,6 +18,7 @@ namespace AstrumApp.Controls.Seasonal
 {
     public enum GiftMode
     {
+        UnderTree,
         Delivery,
         Opening
     }
@@ -38,6 +39,7 @@ namespace AstrumApp.Controls.Seasonal
 
     public class GiftData
     {
+        public Guid Id { get; set; }
         public GiftType Type { get; set; }
         public RewardType RewardType { get; set; }
         public string RewardId { get; set; } = string.Empty;
@@ -51,6 +53,7 @@ namespace AstrumApp.Controls.Seasonal
         private bool _isOpening;
         private bool _isRewardPresented;
         private GiftData _giftData = new GiftData();
+        private GiftMode _previousMode;
         public GiftOpeningControl()
         {
             InitializeComponent();
@@ -76,6 +79,11 @@ namespace AstrumApp.Controls.Seasonal
             };
 
             ApplyGiftStyle(GiftType.WinterBlue);
+        }
+
+        public GiftData GetData()
+        {
+            return _giftData;
         }
 
         public void StartIdleAnimation()
@@ -178,10 +186,10 @@ namespace AstrumApp.Controls.Seasonal
         }
 
         public static readonly DependencyProperty ModeProperty = DependencyProperty.Register(
-        nameof(Mode),
-        typeof(GiftMode),
-        typeof(GiftOpeningControl),
-        new PropertyMetadata(GiftMode.Opening, OnModeChanged));
+                    nameof(Mode),
+                    typeof(GiftMode),
+                    typeof(GiftOpeningControl),
+                    new PropertyMetadata(GiftMode.Opening, OnModeChanged));
 
         public GiftMode Mode
         {
@@ -203,7 +211,10 @@ namespace AstrumApp.Controls.Seasonal
         private static void OnModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is GiftOpeningControl gift)
+            {
+                gift._previousMode = (GiftMode)e.OldValue;
                 gift.ApplyMode();
+            }
         }
 
         private void ApplyMode()
@@ -211,16 +222,23 @@ namespace AstrumApp.Controls.Seasonal
             if (DeliveryScale == null)
                 return;
 
-            bool isDelivery = Mode == GiftMode.Delivery;
+            bool isDelivery = Mode == GiftMode.Delivery || Mode == GiftMode.UnderTree;
 
             if (isDelivery)
             {
                 DeliveryScale.ScaleX = 0.55;
                 DeliveryScale.ScaleY = 0.55;
-            } else
+            } else if (_previousMode == GiftMode.UnderTree)
             {
+                DeliveryScale.ScaleX = 0.22;
+                DeliveryScale.ScaleY = 0.22;
                 TransferGift();
             }
+            else
+            {
+                TransferGift(); 
+            }
+
 
             GiftShadow.Visibility = isDelivery
                 ? Visibility.Collapsed
@@ -231,7 +249,7 @@ namespace AstrumApp.Controls.Seasonal
             if (!IsLoaded || DesignerProperties.GetIsInDesignMode(this))
                 return;
 
-            if (isDelivery)
+            if (Mode == GiftMode.Delivery)
             {
                 StopIdleAnimation();
                 StartDeliveryIdleAnimation();
@@ -339,14 +357,17 @@ namespace AstrumApp.Controls.Seasonal
                     startY,
                     KeyTime.FromPercent(0)));
 
-            translateYAnimation.KeyFrames.Add(
-                new EasingDoubleKeyFrame(
-                    (startY + targetY) / 2 - 50,
-                    KeyTime.FromPercent(0.5),
-                    new SineEase
-                    {
-                        EasingMode = EasingMode.EaseOut
-                    }));
+            if (_previousMode == GiftMode.Delivery)
+            {
+                translateYAnimation.KeyFrames.Add(
+                    new EasingDoubleKeyFrame(
+                        (startY + targetY) / 2 - 50,
+                        KeyTime.FromPercent(0.5),
+                        new SineEase
+                        {
+                            EasingMode = EasingMode.EaseOut
+                        }));
+            }
 
             translateYAnimation.KeyFrames.Add(
                 new EasingDoubleKeyFrame(
@@ -444,7 +465,7 @@ namespace AstrumApp.Controls.Seasonal
 
         private void GiftRoot_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (Mode == GiftMode.Delivery)
+            if (Mode == GiftMode.Delivery || Mode == GiftMode.UnderTree)
                 return;
             if (_isOpening) return;
             StopDeliveryIdleAnimation();
@@ -570,7 +591,7 @@ namespace AstrumApp.Controls.Seasonal
                 transforms.Children.Add(rotate);
                 transforms.Children.Add(translate);
 
-                var particle = new System.Windows.Shapes.Path
+                var particle = new Path
                 {
                     Data = (Geometry)Resources["GiftStarGeometry"],
 

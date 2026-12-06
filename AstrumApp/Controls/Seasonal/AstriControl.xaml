@@ -242,12 +242,13 @@
                HorizontalAlignment="Right" />
 
         <ContentControl x:Name="GiftHost"
-                HorizontalContentAlignment="Stretch"
-                VerticalContentAlignment="Stretch"
-                Visibility="Collapsed">
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"
+                        Visibility="Collapsed">
 
             <ContentControl.RenderTransform>
-                <TranslateTransform X="90" Y="0"/>
+                <TranslateTransform X="90"
+                                    Y="0" />
             </ContentControl.RenderTransform>
 
         </ContentControl>

@@ -54,6 +54,8 @@
         <controls:NewsControl x:Name="NewsControl"
                               Visibility="Visible" />
 
+        <controls:MusicPlayerControl />
+
         <Frame x:Name="MainFrame"
                NavigationUIVisibility="Hidden" />
 

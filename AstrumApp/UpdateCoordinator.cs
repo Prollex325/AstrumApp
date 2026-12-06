@@ -72,8 +72,10 @@ namespace AstrumApp
             }
             catch (Exception ex)
             {
+                LastError = ex.ToString();
                 StatusUpdate(UpdateStatus.Failed);
-                LastError = ex.Message;
+
+                System.Windows.MessageBox.Show(ex.ToString());
             }
         }
 

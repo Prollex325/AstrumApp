@@ -545,80 +545,106 @@
             </DoubleAnimation>
         </Storyboard>
 
-        <!-- Красный корпус -->
+        <!--  Красный корпус  -->
         <LinearGradientBrush x:Key="WinterRedGiftBodyBrush"
-                     StartPoint="0,0"
-                     EndPoint="1,1">
-            <GradientStop Color="#B95B68" Offset="0"/>
-            <GradientStop Color="#963F4D" Offset="0.5"/>
-            <GradientStop Color="#702937" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#B95B68"
+                          Offset="0" />
+            <GradientStop Color="#963F4D"
+                          Offset="0.5" />
+            <GradientStop Color="#702937"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Красная крышка -->
+        <!--  Красная крышка  -->
         <LinearGradientBrush x:Key="WinterRedGiftLidBrush"
-                     StartPoint="0,0"
-                     EndPoint="0,1">
-            <GradientStop Color="#D77C85" Offset="0"/>
-            <GradientStop Color="#B3505E" Offset="0.5"/>
-            <GradientStop Color="#8C3442" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#D77C85"
+                          Offset="0" />
+            <GradientStop Color="#B3505E"
+                          Offset="0.5" />
+            <GradientStop Color="#8C3442"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Внутренняя часть -->
+        <!--  Внутренняя часть  -->
         <LinearGradientBrush x:Key="WinterRedGiftInteriorBrush"
-                     StartPoint="0,0"
-                     EndPoint="0,1">
-            <GradientStop Color="#4A1725" Offset="0"/>
-            <GradientStop Color="#8E3847" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#4A1725"
+                          Offset="0" />
+            <GradientStop Color="#8E3847"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Свечение -->
+        <!--  Свечение  -->
         <RadialGradientBrush x:Key="WinterRedGiftGlowBrush">
-            <GradientStop Color="#B0FFBC9C" Offset="0"/>
-            <GradientStop Color="#60E86B79" Offset="0.45"/>
-            <GradientStop Color="#00E86B79" Offset="1"/>
+            <GradientStop Color="#B0FFBC9C"
+                          Offset="0" />
+            <GradientStop Color="#60E86B79"
+                          Offset="0.45" />
+            <GradientStop Color="#00E86B79"
+                          Offset="1" />
         </RadialGradientBrush>
 
-        <!-- Зелёный корпус -->
+        <!--  Зелёный корпус  -->
         <LinearGradientBrush x:Key="WinterGreenGiftBodyBrush"
-                     StartPoint="0,0"
-                     EndPoint="1,1">
-            <GradientStop Color="#52957B" Offset="0"/>
-            <GradientStop Color="#326B57" Offset="0.5"/>
-            <GradientStop Color="#214D40" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#52957B"
+                          Offset="0" />
+            <GradientStop Color="#326B57"
+                          Offset="0.5" />
+            <GradientStop Color="#214D40"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Зелёная крышка -->
+        <!--  Зелёная крышка  -->
         <LinearGradientBrush x:Key="WinterGreenGiftLidBrush"
-                     StartPoint="0,0"
-                     EndPoint="0,1">
-            <GradientStop Color="#78B89D" Offset="0"/>
-            <GradientStop Color="#4E9075" Offset="0.5"/>
-            <GradientStop Color="#30634F" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#78B89D"
+                          Offset="0" />
+            <GradientStop Color="#4E9075"
+                          Offset="0.5" />
+            <GradientStop Color="#30634F"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Серебряная лента -->
+        <!--  Серебряная лента  -->
         <LinearGradientBrush x:Key="WinterGreenGiftRibbonBrush"
-                     StartPoint="0,0"
-                     EndPoint="1,1">
-            <GradientStop Color="#F5F8FF" Offset="0"/>
-            <GradientStop Color="#D3DFED" Offset="0.3"/>
-            <GradientStop Color="#9BAEC5" Offset="0.7"/>
-            <GradientStop Color="#DCE6F2" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#F5F8FF"
+                          Offset="0" />
+            <GradientStop Color="#D3DFED"
+                          Offset="0.3" />
+            <GradientStop Color="#9BAEC5"
+                          Offset="0.7" />
+            <GradientStop Color="#DCE6F2"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Внутренняя часть -->
+        <!--  Внутренняя часть  -->
         <LinearGradientBrush x:Key="WinterGreenGiftInteriorBrush"
-                     StartPoint="0,0"
-                     EndPoint="0,1">
-            <GradientStop Color="#123A30" Offset="0"/>
-            <GradientStop Color="#326B57" Offset="1"/>
+                             StartPoint="0,0"
+                             EndPoint="0,1">
+            <GradientStop Color="#123A30"
+                          Offset="0" />
+            <GradientStop Color="#326B57"
+                          Offset="1" />
         </LinearGradientBrush>
 
-        <!-- Свечение -->
+        <!--  Свечение  -->
         <RadialGradientBrush x:Key="WinterGreenGiftGlowBrush">
-            <GradientStop Color="#B0D8FFEB" Offset="0"/>
-            <GradientStop Color="#6075DDB1" Offset="0.45"/>
-            <GradientStop Color="#0075DDB1" Offset="1"/>
+            <GradientStop Color="#B0D8FFEB"
+                          Offset="0" />
+            <GradientStop Color="#6075DDB1"
+                          Offset="0.45" />
+            <GradientStop Color="#0075DDB1"
+                          Offset="1" />
         </RadialGradientBrush>
 
         <!--  Исходная синяя палитра  -->
@@ -656,47 +682,67 @@
                           Offset="1" />
         </LinearGradientBrush>
 
-        <SolidColorBrush x:Key="GiftInteriorBrush" Color="#172A4C" />
+        <SolidColorBrush x:Key="GiftInteriorBrush"
+                         Color="#172A4C" />
 
-        <SolidColorBrush x:Key="GiftInteriorRimBrush" Color="#789CD5" />
+        <SolidColorBrush x:Key="GiftInteriorRimBrush"
+                         Color="#789CD5" />
 
         <RadialGradientBrush x:Key="GiftGlowBrush">
-            <GradientStop Color="#DFFFF0B5" Offset="0" />
-            <GradientStop Color="#66FFD58A" Offset="0.4" />
-            <GradientStop Color="#00FFD58A" Offset="1" />
+            <GradientStop Color="#DFFFF0B5"
+                          Offset="0" />
+            <GradientStop Color="#66FFD58A"
+                          Offset="0.4" />
+            <GradientStop Color="#00FFD58A"
+                          Offset="1" />
         </RadialGradientBrush>
 
-        <SolidColorBrush x:Key="WinterBlueGiftInteriorBrush" Color="#172A4C" />
+        <SolidColorBrush x:Key="WinterBlueGiftInteriorBrush"
+                         Color="#172A4C" />
 
-        <SolidColorBrush x:Key="WinterBlueGiftInteriorRimBrush" Color="#789CD5" />
+        <SolidColorBrush x:Key="WinterBlueGiftInteriorRimBrush"
+                         Color="#789CD5" />
 
         <RadialGradientBrush x:Key="WinterBlueGiftGlowBrush">
-            <GradientStop Color="#DFFFF0B5" Offset="0" />
-            <GradientStop Color="#66FFD58A" Offset="0.4" />
-            <GradientStop Color="#00FFD58A" Offset="1" />
+            <GradientStop Color="#DFFFF0B5"
+                          Offset="0" />
+            <GradientStop Color="#66FFD58A"
+                          Offset="0.4" />
+            <GradientStop Color="#00FFD58A"
+                          Offset="1" />
         </RadialGradientBrush>
 
-        <SolidColorBrush x:Key="WinterRedGiftInteriorRimBrush" Color="#BC6974" />
+        <SolidColorBrush x:Key="WinterRedGiftInteriorRimBrush"
+                         Color="#BC6974" />
 
-        <SolidColorBrush x:Key="WinterGreenGiftInteriorRimBrush" Color="#68A58B" />
+        <SolidColorBrush x:Key="WinterGreenGiftInteriorRimBrush"
+                         Color="#68A58B" />
 
         <!--  Исходные цвета обводок и деталей  -->
 
-        <SolidColorBrush x:Key="GiftBodyStrokeBrush" Color="#90ADDF" />
+        <SolidColorBrush x:Key="GiftBodyStrokeBrush"
+                         Color="#90ADDF" />
 
-        <SolidColorBrush x:Key="GiftLidStrokeBrush" Color="#A7BFE9" />
+        <SolidColorBrush x:Key="GiftLidStrokeBrush"
+                         Color="#A7BFE9" />
 
-        <SolidColorBrush x:Key="GiftBodyShadeBrush" Color="#163365" />
+        <SolidColorBrush x:Key="GiftBodyShadeBrush"
+                         Color="#163365" />
 
-        <SolidColorBrush x:Key="GiftStarBrush" Color="#BCD8FF" />
+        <SolidColorBrush x:Key="GiftStarBrush"
+                         Color="#BCD8FF" />
 
-        <SolidColorBrush x:Key="GiftBowStrokeBrush" Color="#FFE5AA" />
+        <SolidColorBrush x:Key="GiftBowStrokeBrush"
+                         Color="#FFE5AA" />
 
-        <SolidColorBrush x:Key="GiftBowFoldBrush" Color="#AD793D" />
+        <SolidColorBrush x:Key="GiftBowFoldBrush"
+                         Color="#AD793D" />
 
-        <SolidColorBrush x:Key="GiftRibbonStrokeBrush" Color="#EAC787" />
+        <SolidColorBrush x:Key="GiftRibbonStrokeBrush"
+                         Color="#EAC787" />
 
-        <SolidColorBrush x:Key="GiftLidShadowBrush" Color="#400F2448" />
+        <SolidColorBrush x:Key="GiftLidShadowBrush"
+                         Color="#400F2448" />
 
     </UserControl.Resources>
 

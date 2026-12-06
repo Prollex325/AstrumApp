@@ -74,9 +74,9 @@
                             </Canvas>
                         </Grid>
                     </Border>
-                    <!-- Margin="0,0,0,10" -->
+                    <!--  Margin="0,0,0,10"  -->
                     <TextBlock Text="{Binding Username}"
-                               Margin="0, 13,0,10"
+                               Margin="0,13,0,10"
                                FontSize="26"
                                FontWeight="SemiBold"
                                Foreground="White"

@@ -1,0 +1,317 @@
+﻿<UserControl x:Class="AstrumApp.Controls.MusicPlayerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:AstrumApp.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
+    <Grid>
+        <Grid x:Name="Trigger"
+              Background="Transparent"
+              Width="250"
+              Height="50"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom"
+              MouseEnter="Trigger_MouseEnter"
+              MouseLeave="Trigger_MouseLeave"
+              Margin="0,0,30,30" />
+
+
+        <Border x:Name="MusicPlayer"
+                Width="290"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,12,12"
+                Padding="14"
+                CornerRadius="22"
+                Background="#DDE5EDF8"
+                BorderBrush="#80FFFFFF"
+                BorderThickness="1"
+                MouseLeave="MusicPlayer_MouseLeave">
+
+            <Border.RenderTransform>
+                <TranslateTransform Y="0" />
+            </Border.RenderTransform>
+
+            <StackPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Иконка музыки  -->
+                    <Border Width="46"
+                            Height="46"
+                            CornerRadius="13"
+                            Background="#B8CBDF">
+
+                        <TextBlock Text="&#xE189;"
+                                   FontFamily="Segoe MDL2 Assets"
+                                   FontSize="23"
+                                   Foreground="#42658F"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+
+                    <!--  Информация о композиции  -->
+                    <StackPanel Grid.Column="1"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center">
+
+                        <TextBlock x:Name="MusicState"
+                                   Text="СЕЙЧАС ИГРАЕТ"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="#607C9E" />
+
+                        <TextBlock x:Name="TrackName"
+                                   Text="Silent Night"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="#263D59"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="0,2,0,0" />
+
+                        <TextBlock x:Name="TrackAuthor"
+                                   Text="Kevin MacLeod"
+                                   FontSize="11"
+                                   Foreground="#657D99"
+                                   TextTrimming="CharacterEllipsis" />
+
+                    </StackPanel>
+                </Grid>
+
+                <!--  Разделитель  -->
+                <Border Height="1"
+                        Background="#2542658F"
+                        Margin="0,12,0,8" />
+
+                <!--  Управление  -->
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+
+                    <Button x:Name="PreviousTrackButton"
+                            Width="36"
+                            Height="36"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#486789"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="18"
+                            Content="&#xE892;"
+                            Click="PreviousTrackButton_Click" />
+
+                    <Button x:Name="PlaybackButton"
+                            Width="40"
+                            Height="40"
+                            Margin="20,0"
+                            Background="#52759C"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="18"
+                            Content="&#xE769;"
+                            Click="ToggleButton_Click">
+
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="20">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+
+                    </Button>
+
+                    <Button x:Name="NextTrackButton"
+                            Width="36"
+                            Height="36"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#486789"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="18"
+                            Content="&#xE893;"
+                            Click="NextTrackButton_Click" />
+
+                    <Grid x:Name="VolumeHost"
+                          Width="36"
+                          Height="40"
+                          Background="Transparent"
+                          ClipToBounds="False"
+                          VerticalAlignment="Center">
+
+                        <!--  Здесь оставляем твой Grid.Resources  -->
+
+                        <Grid.Resources>
+                            <Style TargetType="Border"
+                                   x:Key="VolumePopupStyle">
+                                <Setter Property="Opacity"
+                                        Value="0" />
+                                <Setter Property="IsHitTestVisible"
+                                        Value="False" />
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <TranslateTransform Y="12" />
+                                    </Setter.Value>
+                                </Setter>
+
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=VolumeHost}"
+                                                 Value="True">
+                                        <Setter Property="Opacity"
+                                                Value="1" />
+                                        <Setter Property="IsHitTestVisible"
+                                                Value="True" />
+                                        <Setter Property="RenderTransform">
+                                            <Setter.Value>
+                                                <TranslateTransform Y="0" />
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+
+                            <Style x:Key="MusicVolumeSliderStyle"
+                                   TargetType="Slider">
+
+                                <Setter Property="Width"
+                                        Value="24" />
+                                <Setter Property="Height"
+                                        Value="84" />
+                                <Setter Property="Orientation"
+                                        Value="Vertical" />
+                                <Setter Property="IsMoveToPointEnabled"
+                                        Value="True" />
+
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Slider">
+
+                                            <Track x:Name="PART_Track"
+                                                   Orientation="Vertical"
+                                                   IsDirectionReversed="False">
+
+                                                <Track.DecreaseRepeatButton>
+                                                    <RepeatButton Command="Slider.DecreaseLarge"
+                                                                  Focusable="False">
+                                                        <RepeatButton.Template>
+                                                            <ControlTemplate TargetType="RepeatButton">
+                                                                <Border Width="4"
+                                                                        CornerRadius="2"
+                                                                        Background="#52759C" />
+                                                            </ControlTemplate>
+                                                        </RepeatButton.Template>
+                                                    </RepeatButton>
+                                                </Track.DecreaseRepeatButton>
+
+                                                <Track.IncreaseRepeatButton>
+                                                    <RepeatButton Command="Slider.IncreaseLarge"
+                                                                  Focusable="False">
+                                                        <RepeatButton.Template>
+                                                            <ControlTemplate TargetType="RepeatButton">
+                                                                <Border Width="4"
+                                                                        CornerRadius="2"
+                                                                        Background="#91A9C3" />
+                                                            </ControlTemplate>
+                                                        </RepeatButton.Template>
+                                                    </RepeatButton>
+                                                </Track.IncreaseRepeatButton>
+
+                                                <Track.Thumb>
+                                                    <Thumb Width="12"
+                                                           Height="12"
+                                                           Cursor="Hand">
+
+                                                        <Thumb.Template>
+                                                            <ControlTemplate TargetType="Thumb">
+                                                                <Ellipse Fill="#52759C" />
+                                                            </ControlTemplate>
+                                                        </Thumb.Template>
+
+                                                    </Thumb>
+                                                </Track.Thumb>
+
+                                            </Track>
+
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+
+                            </Style>
+                        </Grid.Resources>
+
+                        <!--  Кнопка громкости  -->
+
+                        <!--  Контейнер ползунка  -->
+                        <Canvas ClipToBounds="False">
+
+                            <Border Width="36"
+                                    Height="148"
+                                    Canvas.Bottom="0"
+                                    Canvas.Right="0"
+                                    CornerRadius="12"
+                                    Background="#B8CBDF"
+                                    Style="{StaticResource VolumePopupStyle}">
+
+                                <Slider x:Name="VolumeSlider"
+                                        Style="{StaticResource MusicVolumeSliderStyle}"
+                                        Minimum="0"
+                                        Maximum="1"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Margin="0,14,0,0"
+                                        FocusVisualStyle="{x:Null}" 
+                                        ValueChanged="VolumeSlider_ValueChanged"/>
+
+                            </Border>
+                        </Canvas>
+
+                        <Button x:Name="VolumeButton"
+                                Width="36"
+                                Height="40"
+                                Panel.ZIndex="1"
+                                Background="Transparent"
+                                Foreground="#486789"
+                                BorderThickness="0"
+                                Cursor="Hand">
+
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="Transparent">
+
+                                        <Path Width="19"
+                                              Height="19"
+                                              Stretch="Uniform"
+                                              Stroke="{TemplateBinding Foreground}"
+                                              StrokeThickness="1.8"
+                                              StrokeLineJoin="Round"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Data="M 2,8 L 6,8 L 11,4 L 11,20                             L 6,16 L 2,16 Z                             M 15,8 Q 20,12 15,16                             M 18,5 Q 26,12 18,19" >
+                                            <Path.RenderTransform>
+                                                <TranslateTransform Y="-6"/>
+                                            </Path.RenderTransform>
+                                        </Path>
+
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</UserControl>

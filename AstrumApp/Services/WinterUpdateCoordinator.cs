@@ -1,4 +1,5 @@
 ﻿using AstrumApp.Controls.Seasonal;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,8 @@ namespace AstrumApp.Services
     }
     public class WinterUpdateCoordinator
     {
+        public bool CanOpenGift { get; set; } = true;
+        public List<GiftData> AvailableGifts { get; private set; } = new List<GiftData>();
         private MainWindow MainWindow => App.Current.MainWindow as MainWindow ?? throw new InvalidOperationException("MainWindow ещё не создано");
 
         private DecorationService _decorationService = new();
@@ -24,15 +27,26 @@ namespace AstrumApp.Services
         private Events _pendingEvent = Events.None;
         private bool _isEventScheduled = false;
 
-        public void Initialize()
+        public async Task Initialize()
         {
             var astri = MainWindow.AstriControl;
 
             astri.EventAccepted += (s, e) => { StartEvent(_pendingEvent); };
-            astri.EventDeclined += (s, e) => { HideAstri(astri); };
+            astri.EventDeclined += (s, e) => 
+            {
+                HideAstri(astri);
+                CanOpenGift = true;
+            };
             astri.RewardClaimRequested += OnRewardClaimRequested;
+            MainWindow.WinterTree.RewardClaimRequested += OnWinterGiftClaimRequested;
 
             if (IsWinterAvailable()) RestoreWinterState();
+        }
+
+        public async Task LoadGifts()
+        {
+            AvailableGifts = await LoadGiftsFromSupabase();
+            MainWindow.WinterTree.CreateGifts(AvailableGifts);
         }
 
         public void EquipDecoration(string? value)
@@ -44,8 +58,15 @@ namespace AstrumApp.Services
         {
             if (_isEventScheduled) return;
 
+            if (!CanOpenGift)
+            {
+                _ = ScheduleNextEvent(20);
+                return;
+            }
+
             Events nextEvent = GetNextEvent();
             if (nextEvent == Events.None) return;
+            CanOpenGift = false;
 
             string dialogueText = string.Empty;
             string buttonText = string.Empty;
@@ -73,6 +94,7 @@ namespace AstrumApp.Services
                 return;
             }
             _activeEvent = wEvent;
+            CanOpenGift = false;
 
             MainWindow.StartEvent();
             HideAstri(MainWindow.AstriControl);
@@ -144,6 +166,7 @@ namespace AstrumApp.Services
         public void ScheduleReset()
         {
             _isEventScheduled = false;
+            CanOpenGift = true;
         }
 
         public async Task ScheduleNextEvent(long delay)
@@ -157,6 +180,34 @@ namespace AstrumApp.Services
             _isEventScheduled = false;
 
             CheckForEvent();
+        }
+
+        private async Task<List<GiftData>> LoadGiftsFromSupabase()
+        {
+            var gifts = await App.Supabase.GetWinterGiftsAsync();
+            List<GiftData> giftDataList = new List<GiftData>();
+
+            foreach (var gift in gifts)
+            {
+                if (!Enum.TryParse<RewardType>(gift.RewardType, true, out var rewardType))
+                {
+                    Debug.WriteLine($"Неизвестный тип награды: {gift.RewardType}");
+                    continue;
+                }
+
+                GiftData giftData = new GiftData
+                {
+                    Id = gift.Id,
+                    Type = Enum.TryParse<GiftType>(gift.Type, true, out var giftType) ? giftType : GiftType.WinterBlue,
+                    RewardType = rewardType,
+                    RewardId = gift.RewardId ?? string.Empty,
+                    RewardName = gift.RewardName,
+                    RewardDescription = gift.RewardDescription ?? string.Empty,
+                };
+
+                giftDataList.Add(giftData);
+            }
+            return giftDataList;
         }
 
         private bool IsWinterAvailable()
@@ -173,7 +224,7 @@ namespace AstrumApp.Services
         private void RestoreWinterState()
         {
             if (HasReward("winter_frost")) MainWindow.ShowGarland();
-            //MainWindow.ShowTree();
+            if (HasReward("winter_wreath")) MainWindow.ShowTree();
         }
 
         private void ShowEventDialogue(string dialogueText, string buttonText, bool cancelButton = true)
@@ -199,6 +250,7 @@ namespace AstrumApp.Services
         private void EndEvent()
         {
             MainWindow.EndEvent();
+            CanOpenGift = true;
 
             if (_activeEvent == Events.GarlandEvent)
             {
@@ -221,6 +273,47 @@ namespace AstrumApp.Services
                 //astri.Visibility = Visibility.Collapsed;
                 //astri.Opacity = 0;
             };
+        }
+
+        private async void OnWinterGiftClaimRequested(object? sender, EventArgs e)
+        {
+            if (sender is GiftOpeningControl gift)
+            {
+                try
+                {
+                    GiftData data = gift.GetData();
+                    var result = await App.Supabase.ClaimWinterGiftAsync(data.Id);
+
+                    bool success = result["success"]?.Value<bool>() ?? false;
+
+                    var decorations = result["avatar_decorations_unlocked"]?.ToObject<HashSet<string>>();
+
+                    if (success)
+                    {
+                        if (decorations == null)
+                            throw new InvalidOperationException("Награда не получена");
+
+                        App.Session.Profile.AvatarDecorationsUnlocked = decorations;
+                        SaveUnlockedDecorationsToCache(decorations);
+
+                        await gift.CompleteClaimAsync();
+
+                        MainWindow.Main.Children.Remove(gift);
+
+                        AvailableGifts.RemoveAll(g => g.Id == data.Id);
+
+                        MainWindow.WinterTree.CreateGifts(AvailableGifts);
+                        CanOpenGift = true;
+                    }
+                    else
+                    {
+                        gift.FailedClaim();
+                    }
+                } catch
+                {
+                    gift.FailedClaim();
+                }
+            }
         }
 
         private async void OnRewardClaimRequested(object? sender, EventArgs e)

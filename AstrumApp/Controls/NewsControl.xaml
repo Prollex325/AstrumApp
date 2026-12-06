@@ -5,8 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:AstrumApp.Controls"
              mc:Ignorable="d"
-             d:DesignHeight="450"
-             d:DesignWidth="800">
+             d:DesignHeight="648"
+             d:DesignWidth="1152">
 
     <UserControl.Resources>
         <Style x:Key="TextButtonStyle"
@@ -86,14 +86,14 @@
     <Grid Width="450"
           HorizontalAlignment="Right"
           VerticalAlignment="Stretch"
-          Margin="0,12,12,12">
+          Margin="0">
 
         <Grid x:Name="Trigger"
-              Background="Transparent"
+              Background="Black"
               Width="100"
-              Height="550"
+              Height="500"
               HorizontalAlignment="Right"
-              VerticalAlignment="Center"
+              VerticalAlignment="Top"
               MouseEnter="Trigger_MouseEnter"
               MouseLeave="Trigger_MouseLeave" />
 

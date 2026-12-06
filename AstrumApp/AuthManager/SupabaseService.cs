@@ -2,6 +2,8 @@ using AstrumApp.Models;
 using AstrumApp.Profile;
 using AstrumApp.Services;
 using AstrumApp.Services.Configuration;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Supabase;
 using Supabase.Gotrue;
 using Supabase.Gotrue.Exceptions;
@@ -134,5 +136,26 @@ namespace AstrumApp.AuthManager
             else return false;
         }
 
+        public async Task<List<WinterGiftModel>> GetWinterGiftsAsync()
+        {
+            if (Client == null) return new List<WinterGiftModel>();
+
+            var response = await Client.Rpc("get_available_winter_gifts", null);
+
+            return JsonConvert.DeserializeObject<List<WinterGiftModel>>(response.Content ?? "[]") ?? new List<WinterGiftModel>();
+        }
+
+        public async Task<JObject> ClaimWinterGiftAsync(Guid giftId)
+        {
+            var response = await Client.Rpc(
+                "claim_winter_gift",
+                new Dictionary<string, object>
+                {
+            { "p_gift_id", giftId.ToString() }
+                });
+
+            return JObject.Parse(response.Content
+                ?? throw new Exception("Пустой ответ сервера"));
+        }
     }
 }

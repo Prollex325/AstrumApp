@@ -7,6 +7,7 @@ using AstrumApp.Services.Updates;
 using AstrumApp.Views;
 using SharpVectors.Dom;
 using Superpower.Model;
+using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,7 +16,9 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using System.IO;
 using static System.Windows.Forms.AxHost;
+using static System.Windows.Media.MediaPlayer;
 using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
 using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 
@@ -53,17 +56,23 @@ namespace AstrumApp
                 }, DispatcherPriority.Background); // чтоб мыла не было
             };
 
-            Loaded += (s, e) =>
+            Loaded += async (s, e) =>
             {
-                Dispatcher.BeginInvoke(new Action(() =>
+                /*Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    //widget = new DesktopWidget();
-                    //widget.Show();
-                }));
-                MainWindow_ContentRendered(new(), new());
+                    widget = new DesktopWidget();
+                    widget.Show();
+                }));*/
+
+                App.MusicService.StartMusic(); // позже перенести под MainWindow_ContentRendered
+
+                await MainWindow_ContentRendered(new(), new());
+
+
+                await App.WinterUpdateCoordinator.LoadGifts();
             };
 
-            App.WinterUpdateCoordinator.Initialize();
+            _ = App.WinterUpdateCoordinator.Initialize();
 
             LockScreenControl.Unlocked += Unlock;
             LockScreenControl.Locked += CloseSettings;
@@ -282,7 +291,7 @@ namespace AstrumApp
 
             GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
         }
-        private async void MainWindow_ContentRendered(object? sender, EventArgs e)
+        private async Task MainWindow_ContentRendered(object? sender, EventArgs e)
         {
             if (_startupStarted) return;
             _startupStarted = true;

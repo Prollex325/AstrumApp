@@ -33,6 +33,8 @@ namespace AstrumApp
         public static AppSettingsService SettingsService { get; } = new();
         public static WinterUpdateCoordinator WinterUpdateCoordinator { get; } = new();
 
+        public static MusicService MusicService { get; } = new();
+
 
         public static void InitializeUpdates()
         {

@@ -14,7 +14,7 @@
              Stretch="Uniform"
              HorizontalAlignment="Center"
              VerticalAlignment="Bottom"
-             Margin="0,0,0,30">
+             Margin="0,0,0,40">
 
         <Canvas x:Name="TreeCanvas"
                 Width="180"
@@ -209,6 +209,16 @@
                 </Button.Template>
 
             </Button>
+
+            <Canvas x:Name="GiftCanvas"
+                    Width="180"
+                    Height="250"
+                    Canvas.Left="0"
+                    Canvas.Top="0"
+                    ClipToBounds="False"
+                    Panel.ZIndex="10">
+
+            </Canvas>
         </Canvas>
 
     </Viewbox>
