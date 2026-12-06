@@ -161,14 +161,13 @@ namespace AstrumApp
             var policy = await _policyService.GetPolicyAsync();
 
             var current = _service.CurrentVersion
-                ?? throw new InvalidOperationException("Не удалось определить версию Astrum.");
+                ?? throw new InvalidOperationException(
+                    "Не удалось определить версию Astrum.");
 
-            var minimum = SemanticVersion.Parse(policy.MinimumSupportedVersion);
+            MinimumSupportedVersion =
+                SemanticVersion.Parse(policy.MinimumSupportedVersion);
 
-            MinimumSupportedVersion = SemanticVersion.Parse(policy.MinimumSupportedVersion);
-
-            IsRequired = _service.CurrentVersion != null &&
-                         _service.CurrentVersion.CompareTo(MinimumSupportedVersion) < 0;
+            IsRequired = current.CompareTo(MinimumSupportedVersion) < 0;
         }
 
         private void StatusUpdate(UpdateStatus status)
