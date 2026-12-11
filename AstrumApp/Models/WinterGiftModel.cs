@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace AstrumApp.Services
+namespace AstrumApp.Models
 {
     using Newtonsoft.Json;
 

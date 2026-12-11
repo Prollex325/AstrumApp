@@ -1,48 +1,58 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Text;
 using System.Windows.Media;
+using System.Runtime.InteropServices;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using System.Diagnostics;
 
 namespace AstrumApp.Services
 {
+    public class TrackInfo
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Author { get; set; } = string.Empty;
+        public string FilePath { get; set; } = string.Empty;
+        public string License { get; set; } = string.Empty;
+        public string SourceUrl { get; set; } = string.Empty;
+    }
+
     public class MusicService
     {
-        public bool HasTracks => Playlist.Length > 0;
-        public bool IsPlaying { get; private set; }
-        public bool CanNextTrack => _currentTrackIndex + 1 < Playlist.Length;
+        public bool HasTracks => Playlist.Count > 0;
+        public bool IsPlaying { get; private set; } = false;
+        public bool CanNextTrack => _currentTrackIndex + 1 < Playlist.Count;
         public bool CanPreviousTrack => HasTracks && _currentTrackIndex > 0;
         public double Volume => Music.Volume;
+        public bool CanPlay => App.SettingsService.MusicEnabled && HasTracks;
 
-        public string CurrentTrack => HasTracks
-            ? Uri.UnescapeDataString(Path.GetFileNameWithoutExtension(Playlist[_currentTrackIndex]))
-            : string.Empty;
-        public IReadOnlyList<string> Tracks => Array.AsReadOnly(Playlist);
+        public LocalMusicTrack? CurrentTrack =>
+            _currentTrackIndex >= 0 && _currentTrackIndex < Playlist.Count
+                ? Playlist[_currentTrackIndex]
+                : null;
+
+        public ObservableCollection<TrackInfo> Tracks { get; private set; } = new();
+        public List<LocalMusicTrack> Playlist { get; set; } = new();
         public int CurrentTrackIndex => _currentTrackIndex;
 
         public event Action? PlaybackChanged;
+        public event Action<double>? VolumeChanged;
 
         private MediaPlayer Music { get; set; } = new();
-        private string[] Playlist { get; set; } = [];
         private int _currentTrackIndex = 0;
+        private bool _musicEnabled;
 
-        public void StartMusic()
+        public void Initialize()
         {
-            Playlist = LoadFromFile();
-            if (Playlist.Length == 0)
-            {
-                return;
-            }
+            App.SettingsService.SettingsSaved += OnSettingsChanged;
+            _musicEnabled = App.SettingsService.MusicEnabled;
 
-            Random.Shared.Shuffle(Playlist);
-
-            Music.Volume = 0.2;
+            Music.Volume = App.SettingsService.MusicVolume;
             Music.MediaEnded += Music_MediaEnded;
-
-            PlayCurrentTrack();
-
-            IsPlaying = true;
         }
+       
         public void NextTrack()
         {
             if (CanNextTrack)
@@ -63,6 +73,8 @@ namespace AstrumApp.Services
 
         public void TogglePlayback()
         {
+            if (!CanPlay) return;
+
             if (IsPlaying) Pause();
             else Resume();
 
@@ -76,16 +88,51 @@ namespace AstrumApp.Services
             if (Music.Volume == newVol) return;
 
             Music.Volume = newVol;
-            PlaybackChanged?.Invoke();
-        }
 
+            VolumeChanged?.Invoke(newVol);
+        }
+     
         public void ChangeMusic(int index)
         {
-            if (index != _currentTrackIndex && index >= 0 && index < Playlist.Length)
+            if (index != _currentTrackIndex && index >= 0 && index < Playlist.Count)
             {
                 _currentTrackIndex = index;
                 PlayCurrentTrack();
             }
+        }
+
+        public void SetPlaylist(List<LocalMusicTrack> localMusicTracks)
+        {
+            Playlist = localMusicTracks;
+
+            _currentTrackIndex = 0;
+
+            Random.Shared.Shuffle(CollectionsMarshal.AsSpan(Playlist));
+
+            if (HasTracks)
+                PlayCurrentTrack();
+        }
+
+        public void CloseMusic()
+        {
+            Music.Close();
+            IsPlaying = false;
+        }
+
+        private void PlayCurrentTrack()
+        {
+            Music.IsMuted = true;
+            Music.Open(new Uri(Playlist[_currentTrackIndex].LocalPath));
+
+            if (CanPlay)
+            {
+                Music.IsMuted = false;
+                Music.Play();
+
+                IsPlaying = true;
+            }
+
+            PlaybackChanged?.Invoke();
         }
 
         private void Pause()
@@ -96,6 +143,8 @@ namespace AstrumApp.Services
 
         private void Resume()
         {
+            if (!CanPlay) return;
+
             Music.Play();
             IsPlaying = true;
         }
@@ -103,34 +152,30 @@ namespace AstrumApp.Services
         private void Music_MediaEnded(object? sender, EventArgs e)
         {
             _currentTrackIndex++;
-            if (_currentTrackIndex >= Playlist.Length)
+            if (_currentTrackIndex >= Playlist.Count)
             {
-                Random.Shared.Shuffle(Playlist);
+                Random.Shared.Shuffle(CollectionsMarshal.AsSpan(Playlist));
                 _currentTrackIndex = 0;
             }
 
             PlayCurrentTrack();
         }
 
-        private void PlayCurrentTrack()
+        private void OnSettingsChanged()
         {
-            Music.Open(new Uri(Playlist[_currentTrackIndex]));
-            Music.Play();
+            bool enabled = App.SettingsService.MusicEnabled;
 
-            IsPlaying = true;
-            PlaybackChanged?.Invoke();
-        }
+            if (_musicEnabled == enabled) return;
 
+            _musicEnabled = enabled;
+            Music.IsMuted = !enabled;
 
-        private string[] LoadFromFile()
-        {
-            if (!Directory.Exists(AppPaths.MusicFolder)) Directory.CreateDirectory(AppPaths.MusicFolder);
-            return Directory.GetFiles(AppPaths.MusicFolder, "*.mp3");
-        }
+            if (!CanPlay && IsPlaying)
+                Pause();
+            else if (CanPlay && !IsPlaying)
+                Resume();
 
-        private async Task LoadFromSupabase()
-        {
-
+            PlaybackChanged?.Invoke();  
         }
     }
 }

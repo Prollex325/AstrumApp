@@ -1,6 +1,5 @@
 using AstrumApp.Models;
 using AstrumApp.Profile;
-using AstrumApp.Services;
 using AstrumApp.Services.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -18,6 +17,7 @@ using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using static Supabase.Postgrest.Constants;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using AuthUser = Supabase.Gotrue.User;
 using SupabaseClient = Supabase.Client;
@@ -156,6 +156,19 @@ namespace AstrumApp.AuthManager
 
             return JObject.Parse(response.Content
                 ?? throw new Exception("Пустой ответ сервера"));
+        }
+
+        public async Task<List<MusicTrack>> GetTracksAsync()
+        {
+            if (Client == null) return new();
+
+            var response = await Client
+                .From<MusicTrack>()
+                .Where(x => x.IsActive == true)
+                .Order(x => x.SortOrder, Ordering.Ascending)
+                .Get();
+
+            return response.Models;
         }
     }
 }

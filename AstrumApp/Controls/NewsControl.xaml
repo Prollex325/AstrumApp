@@ -89,7 +89,7 @@
           Margin="0">
 
         <Grid x:Name="Trigger"
-              Background="Black"
+              Background="Transparent"
               Width="100"
               Height="500"
               HorizontalAlignment="Right"

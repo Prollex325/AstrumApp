@@ -143,7 +143,9 @@ public partial class StartupView : UserControl
 
     private void StartupView_Loaded(object sender, RoutedEventArgs e)
     {
-        SnowControl.Start();
+        if (App.SettingsService.SnowEnabled) SnowControl.Start();
+        else SceneRoot.Children.Remove(SnowControl);
+
         if (!_ready && !_notReady && _loadingStoryboard is null)
             StartLoadingAnimation();
     }

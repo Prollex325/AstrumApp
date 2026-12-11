@@ -75,6 +75,10 @@ namespace AstrumApp.Apps.Settings
         {
             App.Navigation.NavigateMenu(NavigationPage.UpdatesPage);
         }
+        private void WinterUpdateButton_Click(object sender, RoutedEventArgs e)
+        {
+            App.Navigation.NavigateMenu(NavigationPage.WinterUpdatePage);
+        }
 
         private void Border_MouseDown(object sender, MouseButtonEventArgs e)
         {

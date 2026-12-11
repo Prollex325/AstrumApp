@@ -2,12 +2,24 @@
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Windows.Threading;
 
 namespace AstrumApp.SettingsManager;
 
 public class AppSettingsService
 {
+    public Action? SettingsSaved;
+
+    public bool SnowEnabled => Settings.SnowEnabled;
+    public bool GarlandEnabled => Settings.GarlandEnabled;
+    public bool MusicEnabled => Settings.MusicEnabled;
+    public double MusicVolume => Settings.MusicVolume;
     private readonly string _filePath;
+    private readonly SemaphoreSlim _saveSemaphore = new(1, 1);
+    private readonly DispatcherTimer _volumeSaveTimer = new()
+    {
+        Interval = TimeSpan.FromMilliseconds(500)
+    };
 
     private readonly JsonSerializerOptions _jsonOptions = new()
     {
@@ -23,6 +35,42 @@ public class AppSettingsService
         string directory = AppPaths.AppFolder;
 
         _filePath = Path.Combine(directory, "settings.json");
+
+        _volumeSaveTimer.Tick += async (s, e) =>
+        {
+            _volumeSaveTimer.Stop();
+            await SaveAsync();
+        };
+    }
+
+    public async Task SetSnowEnabled(bool enabled)
+    {
+        Settings.SnowEnabled = enabled;
+        await SaveAsync();
+    }
+
+    public async Task SetGarlandEnabled(bool enabled)
+    {
+        Settings.GarlandEnabled = enabled;
+        await SaveAsync();
+    }
+
+    public async Task SetMusicEnabled(bool enabled)
+    {
+        Settings.MusicEnabled = enabled;
+        await SaveAsync();
+    }
+
+    public void SetMusicVolume(double volume)
+    {
+        volume = Math.Clamp(volume, 0.0, 1.0);
+
+        if (Settings.MusicVolume == volume) return;
+
+        Settings.MusicVolume = volume;
+
+        _volumeSaveTimer.Stop();
+        _volumeSaveTimer.Start();
     }
 
     public async Task LoadAsync()
@@ -40,6 +88,8 @@ public class AppSettingsService
             Settings = JsonSerializer.Deserialize<AppSettings>(
                 json, _jsonOptions
             ) ?? new AppSettings();
+
+            await SaveAsync();
         }
         catch (JsonException)
         {
@@ -49,15 +99,32 @@ public class AppSettingsService
 
     public async Task SaveAsync()
     {
-        string directory = Path.GetDirectoryName(_filePath)!;
-        Directory.CreateDirectory(directory);
+        await _saveSemaphore.WaitAsync();
 
-        string json = JsonSerializer.Serialize(Settings, _jsonOptions);
+        try
+        {
+            string directory = Path.GetDirectoryName(_filePath)!;
+            Directory.CreateDirectory(directory);
 
-        string tempPath = _filePath + ".tmp";
+            string json = JsonSerializer.Serialize(Settings, _jsonOptions);
 
-        await File.WriteAllTextAsync(tempPath, json);
+            string tempPath = _filePath + ".tmp";
 
-        File.Move(tempPath, _filePath, true);
+            await File.WriteAllTextAsync(tempPath, json);
+
+            File.Move(tempPath, _filePath, true);
+        }
+        finally
+        {
+            _saveSemaphore.Release();
+        }
+
+        SettingsSaved?.Invoke();
+    }
+    public async Task FlushAsync()
+    {
+        _volumeSaveTimer.Stop();
+
+        await SaveAsync();
     }
 }

@@ -59,6 +59,8 @@ namespace AstrumApp.Services
 
         private static void AnimateSwitch(ToggleButton btn, bool isOn)
         {
+            if (btn == null || !btn.IsLoaded) return;
+
             AnimatePosition(btn, isOn);
             AnimateColor(btn, isOn);
         }
@@ -85,6 +87,12 @@ namespace AstrumApp.Services
 
             if (bg == null || thumb == null) return;
 
+            if (bg.Background is SolidColorBrush bgBrush && bgBrush.IsFrozen)
+                bg.Background = bgBrush.Clone();
+
+            if (thumb.Background is SolidColorBrush thumbBrush && thumbBrush.IsFrozen)
+                thumb.Background = thumbBrush.Clone();
+
             var bgColor = new ColorAnimation
             {
                 To = isOn ? GetActiveBackground(btn) : GetInActiveBackground(btn),
@@ -103,15 +111,35 @@ namespace AstrumApp.Services
 
         private static void Update(ToggleButton btn)
         {
-            if (btn == null) return;
+            if (btn == null || !btn.IsLoaded) return;
 
-            var transform = btn.Template.FindName("ThumbTransform", btn) as TranslateTransform;
-            if (transform == null) return;
+            btn.ApplyTemplate();
 
-            double offset = btn.ActualWidth - btn.ActualHeight;
+            var transform = btn.Template?.FindName("ThumbTransform", btn) as TranslateTransform;
 
-            // запоминаем где "включено"
-            btn.Tag = offset;
+            var bg = btn.Template?.FindName("SwitchBackground", btn) as Border;
+
+            var thumb = btn.Template?.FindName("SwitchThumb", btn) as Border;
+
+            if (transform == null || bg == null || thumb == null)
+                return;
+
+            bool isOn = btn.IsChecked == true;
+
+            double offset = Math.Max(0, btn.ActualWidth - btn.ActualHeight);
+
+            // Отменяем предыдущую анимацию положения
+            transform.BeginAnimation(TranslateTransform.XProperty, null);
+
+            // Устанавливаем положение без анимации
+            transform.X = isOn ? offset : 0;
+
+            // Устанавливаем цвета без анимации
+            bg.Background = new SolidColorBrush(
+                isOn ? GetActiveBackground(btn) : GetInActiveBackground(btn));
+
+            thumb.Background = new SolidColorBrush(
+                isOn ? GetActiveThumb(btn) : GetInActiveThumb(btn));
         }
 
         public static readonly DependencyProperty ActiveBackgroundProperty = DependencyProperty.RegisterAttached(

@@ -223,7 +223,7 @@ namespace AstrumApp.Services
 
         private void RestoreWinterState()
         {
-            if (HasReward("winter_frost")) MainWindow.ShowGarland();
+            if (HasReward("winter_frost") && App.SettingsService.GarlandEnabled) MainWindow.ShowGarland();
             if (HasReward("winter_wreath")) MainWindow.ShowTree();
         }
 

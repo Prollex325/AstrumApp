@@ -8,7 +8,9 @@ using AstrumApp.Views;
 using SharpVectors.Dom;
 using Superpower.Model;
 using System;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -16,7 +18,6 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
-using System.IO;
 using static System.Windows.Forms.AxHost;
 using static System.Windows.Media.MediaPlayer;
 using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
@@ -42,6 +43,9 @@ namespace AstrumApp
         private MainAuthWindow? authWindow;
         private MainSettingsPage settingsPage;
 
+        private bool _isClosing;
+        private bool _canClose;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -64,10 +68,13 @@ namespace AstrumApp
                     widget.Show();
                 }));*/
 
-                App.MusicService.StartMusic(); // позже перенести под MainWindow_ContentRendered
+                App.MusicService.Initialize();
+
+                _ = App.MusicLibrary.InitializeAsync();
 
                 await MainWindow_ContentRendered(new(), new());
 
+                _ = App.MusicLibrary.GetTracks();
 
                 await App.WinterUpdateCoordinator.LoadGifts();
             };
@@ -86,10 +93,10 @@ namespace AstrumApp
 
             //ContentRendered += MainWindow_ContentRendered;
 
-            #if DEBUG // в main добавить
-                CloseStartupView();
-                Unlock(); // уведомление обновление доступно или скачано
-                //OpenSettings();
+#if DEBUG // в main добавить
+            CloseStartupView();
+            Unlock(); // уведомление обновление доступно или скачано
+            OpenSettings();
             #endif 
         }
 
@@ -291,6 +298,13 @@ namespace AstrumApp
 
             GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
         }
+
+        public void HideGarland()
+        {
+            GarlandControl.Visibility = Visibility.Collapsed;
+            GarlandControl.Opacity = 0;
+        }
+
         private async Task MainWindow_ContentRendered(object? sender, EventArgs e)
         {
             if (_startupStarted) return;
@@ -409,6 +423,36 @@ namespace AstrumApp
         private void UnLoad(object sender, RoutedEventArgs e)
         {
             widget?.Close();
+        }
+
+        private async void Window_Closing(object sender, CancelEventArgs e)
+        {
+            if (_canClose) return;
+
+            e.Cancel = true;
+
+            if (_isClosing) return;
+
+            _isClosing = true;
+            IsEnabled = false;
+
+            try
+            {
+                await App.SettingsService.FlushAsync();
+
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    _canClose = true;
+                    Close();
+                }));
+            }
+            catch (Exception ex)
+            {
+                _isClosing = false;
+                IsEnabled = true;
+
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

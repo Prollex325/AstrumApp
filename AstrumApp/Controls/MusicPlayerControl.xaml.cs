@@ -17,10 +17,16 @@ namespace AstrumApp.Controls
 {
     public partial class MusicPlayerControl : UserControl
     {
-        private MusicService Music = App.MusicService;
+        private readonly MusicService Music = App.MusicService;
+        private bool _isUpdatingVolume = true;
+
         public MusicPlayerControl()
         {
             InitializeComponent();
+
+            VolumeSlider.Value = App.SettingsService.MusicVolume;
+
+            _isUpdatingVolume = false;
 
             Loaded += async (s, e) =>
             {
@@ -29,23 +35,41 @@ namespace AstrumApp.Controls
             };
 
             Music.PlaybackChanged += OnPlaybackChanged;
+            Music.VolumeChanged += OnVolumeChanged;
         }
 
         private void OnPlaybackChanged()
         {
-            TrackName.Text = Music.CurrentTrack;
+            if (Music == null) return;
+
+            TrackName.Text = Music.CurrentTrack?.Title;
 
             PreviousTrackButton.IsEnabled = Music.CanPreviousTrack;
             NextTrackButton.IsEnabled = Music.CanNextTrack;
 
-            PlaybackButton.Content = App.MusicService.IsPlaying
-                ? "\uE769"  // Pause
-                : "\uE768"; // Play
-            MusicState.Text = App.MusicService.IsPlaying
-                ? "СЕЙЧАС ИГРАЕТ"
-                : "НА ПАУЗЕ";
+            PlaybackButton.Content = Music.IsPlaying
+                ? "\uE769"
+                : "\uE768";
 
-            VolumeSlider.Value = Music.Volume;
+            MusicState.Text = !Music.CanPlay
+                ? "МУЗЫКА ВЫКЛЮЧЕНА"
+                : Music.IsPlaying
+                    ? "СЕЙЧАС ИГРАЕТ"
+                    : "НА ПАУЗЕ";
+        }
+
+        private void OnVolumeChanged(double volume)
+        {
+            _isUpdatingVolume = true;
+
+            try
+            {
+                VolumeSlider.Value = volume;
+            }
+            finally
+            {
+                _isUpdatingVolume = false;
+            }
         }
 
         private void Trigger_MouseEnter(object sender, MouseEventArgs e)
@@ -122,7 +146,10 @@ namespace AstrumApp.Controls
 
         private void VolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
+            if (_isUpdatingVolume) return;
+
             Music.ChangeVolume(e.NewValue);
+            App.SettingsService.SetMusicVolume(e.NewValue);
         }
     }
 }

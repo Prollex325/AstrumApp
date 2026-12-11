@@ -33,6 +33,7 @@ namespace AstrumApp
         public static AppSettingsService SettingsService { get; } = new();
         public static WinterUpdateCoordinator WinterUpdateCoordinator { get; } = new();
 
+        public static MusicLibraryService MusicLibrary { get; } = new();
         public static MusicService MusicService { get; } = new();
 
 
@@ -58,6 +59,9 @@ namespace AstrumApp
 
             if (SettingsService != null)
                 await SettingsService.LoadAsync();
+
+            MainWindow = new MainWindow();
+            MainWindow.Show();
         }
 
         private static IUpdateSource GetSource()

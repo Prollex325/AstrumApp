@@ -73,12 +73,6 @@ namespace AstrumApp
             }
             catch (Exception ex)
             {
-<<<<<<< HEAD
-                LastError = ex.ToString();
-                StatusUpdate(UpdateStatus.Failed);
-
-                System.Windows.MessageBox.Show(ex.ToString());
-=======
                 LastError = ex.Message;
                 StatusUpdate(UpdateStatus.Failed);
 
@@ -105,7 +99,6 @@ namespace AstrumApp
                 {
                     System.Diagnostics.Debug.WriteLine(logEx);
                 }
->>>>>>> main
             }
         }
 

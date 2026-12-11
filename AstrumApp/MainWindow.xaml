@@ -15,9 +15,10 @@
         Width="1152"
         WindowStartupLocation="CenterScreen"
         Unloaded="UnLoad"
-        ResizeMode="NoResize"
+        ResizeMode="CanMinimize"
         SnapsToDevicePixels="True"
-        UseLayoutRounding="True">
+        UseLayoutRounding="True"
+        Closing="Window_Closing">
 
     <Grid x:Name="Main">
         <controls:Desktop x:Name="DesktopControl"

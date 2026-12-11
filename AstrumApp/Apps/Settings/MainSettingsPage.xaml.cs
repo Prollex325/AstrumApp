@@ -10,7 +10,7 @@ namespace AstrumApp.Apps.Settings
         {
             InitializeComponent();
 
-            App.Navigation.Initialize(MenuPageHost, NavigationPage.Profile);
+            App.Navigation.Initialize(MenuPageHost, NavigationPage.MusicSettingsPage);
         }
         
         public void OpenStartPage(NavigationPage startPage = NavigationPage.None)
