@@ -9,6 +9,7 @@
         xmlns:services="clr-namespace:AstrumApp.Services"
         xmlns:settings="clr-namespace:AstrumApp.Apps.Settings"
         xmlns:seasonal="clr-namespace:AstrumApp.Controls.Seasonal"
+        xmlns:astrigame="clr-namespace:AstrumApp.Games.AstriPuzzle"
         mc:Ignorable="d"
         Title="Astrum"
         Height="648"
@@ -87,5 +88,8 @@
                    Fill="Black"
                    Opacity="0.5"
                    Visibility="Hidden" />
+
+        <astrigame:AstriPuzzleView x:Name="Puzzle"
+                                   Visibility="Collapsed" />
     </Grid>
 </Window>

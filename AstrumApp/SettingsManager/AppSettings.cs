@@ -9,6 +9,7 @@ namespace AstrumApp.SettingsManager
         public bool SnowEnabled { get; set; } = true;
         public bool GarlandEnabled { get; set; } = true;
         public bool MusicEnabled { get; set; } = true;
+        public int CompletedLevels { get; set; } = 4;
         public double MusicVolume { get; set; } = 0.2;
         public int OnboardingVersion { get; set; } = 0;
     }

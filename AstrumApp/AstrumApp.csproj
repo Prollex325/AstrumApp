@@ -57,6 +57,14 @@
     <Content Remove="Assets\Winter\card_snow_left.png" />
     <Content Remove="Assets\Winter\card_snow_middle.png" />
     <Content Remove="Assets\Winter\card_snow_right.png" />
+    <Content Remove="Assets\Winter\game_gift.jpg" />
+    <Content Remove="Assets\Winter\game_gift.png" />
+    <Content Remove="Assets\Winter\game_snowflake.jpg" />
+    <Content Remove="Assets\Winter\game_snowflake.png" />
+    <Content Remove="Assets\Winter\game_star.jpg" />
+    <Content Remove="Assets\Winter\game_star.png" />
+    <Content Remove="Assets\Winter\game_tree.jpg" />
+    <Content Remove="Assets\Winter\game_tree.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\AvatarDecorations\winter_frost.png" />
@@ -80,6 +88,10 @@
     </Resource>
     <Resource Include="Assets\Winter\card_snow_middle.png" />
     <Resource Include="Assets\Winter\card_snow_right.png" />
+    <Resource Include="Assets\Winter\game_gift.png" />
+    <Resource Include="Assets\Winter\game_snowflake.png" />
+    <Resource Include="Assets\Winter\game_star.png" />
+    <Resource Include="Assets\Winter\game_tree.png" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Apps\Authentication\SelectProfilePage.xaml.cs">

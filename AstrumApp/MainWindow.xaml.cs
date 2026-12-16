@@ -70,11 +70,11 @@ namespace AstrumApp
 
                 App.MusicService.Initialize();
 
-                _ = App.MusicLibrary.InitializeAsync();
+                //_ = App.MusicLibrary.InitializeAsync();
 
                 await MainWindow_ContentRendered(new(), new());
 
-                _ = App.MusicLibrary.GetTracks();
+                //_ = App.MusicLibrary.GetTracks();
 
                 await App.WinterUpdateCoordinator.LoadGifts();
             };
@@ -96,7 +96,7 @@ namespace AstrumApp
 #if DEBUG // в main добавить
             CloseStartupView();
             Unlock(); // уведомление обновление доступно или скачано
-            OpenSettings();
+            //OpenSettings();
             #endif 
         }
 
@@ -129,6 +129,11 @@ namespace AstrumApp
             GarlandEventControl.Visibility = Visibility.Visible;
 
             GarlandEventControl.BeginAnimation(UIElement.OpacityProperty, animation);*/
+        }
+
+        public void OpenPuzzle()
+        {
+            Puzzle.Visibility = Visibility.Visible;
         }
 
         public void EndEvent()

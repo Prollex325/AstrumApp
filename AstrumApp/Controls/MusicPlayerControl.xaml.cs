@@ -30,6 +30,10 @@ namespace AstrumApp.Controls
 
             Loaded += async (s, e) =>
             {
+                PlaybackButton.Content = Music.IsPlaying
+                ? "\uE769"
+                : "\uE768";
+
                 await Task.Delay(1000);
                 CloseMusicPlayer();
             };

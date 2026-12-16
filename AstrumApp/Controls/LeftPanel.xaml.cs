@@ -22,16 +22,23 @@ namespace AstrumApp.Controls
 {
     public partial class LeftPanel : UserControl
     {
-        DispatcherTimer hideTimer = new DispatcherTimer();
+        // -500 -40 0
+        // -340 0
+        private enum States
+        {
+            Hidden,
+            Preview,
+            Navigation,
+            Games
+        }
+
         public ObservableCollection<NavButton> Items { get; set; }
-        bool opened = false;
+        private States state = States.Hidden;
+        private bool _isTriggerBlocked;
 
         public LeftPanel()
         {
             InitializeComponent();
-
-            hideTimer.Interval = TimeSpan.FromMilliseconds(700);
-            hideTimer.Tick += HideTimer_Tick;
 
             Items = new ObservableCollection<NavButton>
             {
@@ -55,32 +62,52 @@ namespace AstrumApp.Controls
             };
 
             DataContext = this;
+
+            Loaded += (s, e) =>
+            {
+                int progress = App.SettingsService.CompletedLevels;
+                PuzzleProgressText.Text = $"{progress} из 3";
+                string[] passed =
+                {
+                    "Normal",
+                    "Hard",
+                    "Impossible"
+                };
+
+                for (int i = 0; i < 3; i++)
+                {
+                    if (progress <= i) break;
+
+                    Border border = (Border) FindName($"PuzzleProgress{passed[i]}");
+                    border.Tag = "active";
+                }
+            };
         }
 
         private void Trigger_MouseEnter(object sender, MouseEventArgs e)
         {
-            double to = -340;
-            LeftPanel_Moving(to);
+            if (!_isTriggerBlocked) ChangeState(States.Preview);
         }
 
         private void Trigger_MouseLeave(object sender, MouseEventArgs e)
         {
-            hideTimer.Start();
+            _isTriggerBlocked = false;
+            ChangeState(States.Hidden);
         }
 
         private void LeftPanel_MouseEnter(object sender, MouseEventArgs e)
         {
-            opened = true;
-            double to = -40;
-            LeftPanel_Moving(to);
+            ChangeState(States.Navigation);
         }
 
-        private void LeftPanel_MouseLeave(object sender, MouseEventArgs e)
+        private async void LeftPanel_MouseLeave(object sender, MouseEventArgs e)
         {
-            opened = false;
-            double to = -340;
-            LeftPanel_Moving(to);
-            hideTimer.Start();
+            if (state != States.Games) ChangeState(States.Hidden);
+        }
+
+        private void GamesPanelContent_MouseLeave(object sender, MouseEventArgs e)
+        {
+            ChangeState(States.Hidden);
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -88,16 +115,20 @@ namespace AstrumApp.Controls
             ((Border)sender).Opacity = 0.7;
         }
 
-        private void Border_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private async void Border_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             ((Border)sender).Opacity = 1;
-            if (((Border)sender).Name != "SettingsButton") return;
-
-            if (App.Current.MainWindow is MainWindow _mainWindow)
-                _mainWindow.OpenSettings();
+            if (((Border)sender).Name == "SettingsButton")
+            {
+                if (App.Current.MainWindow is MainWindow _mainWindow)
+                    _mainWindow.OpenSettings();
+            } else if (((Border)sender).Name == "GamesButton")
+            {
+                ChangeState(States.Games);
+            }
         }
 
-        private void LeftPanel_Moving(double to)
+        private void LeftPanel_Moving(TranslateTransform transform, double to)
         {
             DoubleAnimation animation = new DoubleAnimation
             {
@@ -109,16 +140,54 @@ namespace AstrumApp.Controls
                 }
             };
 
-            LeftPanelContent_Transform.BeginAnimation(TranslateTransform.XProperty, animation);
+            transform.BeginAnimation(TranslateTransform.XProperty, animation);
         }
 
-        private void HideTimer_Tick(object? sender, EventArgs e)
+        private void PlayPuzzleButton_Click(object sender, RoutedEventArgs e)
         {
-            hideTimer.Stop();
+            if (App.Current.MainWindow is MainWindow _mainWindow)
+                _mainWindow.OpenPuzzle();
+        }
 
-            if (!opened)
+        private async void GamesBackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ChangeState(States.Hidden);
+            _isTriggerBlocked = true;
+        }
+
+        private void ChangeState(States newState)
+        {
+            switch (newState)
             {
-                LeftPanel_Moving(-500);
+                case States.Hidden:
+                    if (state != States.Hidden)
+                    {
+                        if (state == States.Games) LeftPanel_Moving(GamesPanelContent_Transform, -360);
+                        else LeftPanel_Moving(NavigationPanelContent_Transform, -500);
+
+
+                        state = States.Hidden;
+                    }
+                    break;
+                case States.Preview:
+                    LeftPanel_Moving(NavigationPanelContent_Transform, -320);
+                    LeftPanel_Moving(GamesPanelContent_Transform, -360);
+                    state = States.Preview;
+                    break;
+
+                case States.Navigation:
+                    LeftPanel_Moving(NavigationPanelContent_Transform, -40);
+                    LeftPanel_Moving(GamesPanelContent_Transform, -360);
+                    state = States.Navigation;
+                    break;
+
+                case States.Games:
+                    state = States.Games;
+
+                    LeftPanel_Moving(NavigationPanelContent_Transform, -500);
+                    LeftPanel_Moving(GamesPanelContent_Transform, 0);
+
+                    break;
             }
         }
     }

@@ -14,6 +14,7 @@ public class AppSettingsService
     public bool GarlandEnabled => Settings.GarlandEnabled;
     public bool MusicEnabled => Settings.MusicEnabled;
     public double MusicVolume => Settings.MusicVolume;
+    public int CompletedLevels => Settings.CompletedLevels;
     private readonly string _filePath;
     private readonly SemaphoreSlim _saveSemaphore = new(1, 1);
     private readonly DispatcherTimer _volumeSaveTimer = new()
@@ -71,6 +72,12 @@ public class AppSettingsService
 
         _volumeSaveTimer.Stop();
         _volumeSaveTimer.Start();
+    }
+
+    public async Task SetCompletedLevels(int level)
+    {
+        Settings.CompletedLevels = level;
+        await SaveAsync();
     }
 
     public async Task LoadAsync()
