@@ -96,12 +96,23 @@ namespace AstrumApp
                 NewsControl.ActionRequested += ExecuteAnnouncementAction;
 
                 var countdown = await App.Supabase.GetCountdown();
-                DesktopControl.StartCountdown(countdown);
+                WinterCountdown.StartCountdown(countdown);
+
+                WinterCountdown.CountdownCompleted += EndCountdown;
             }
             catch (Exception ex)
             {
                 // Здесь обработка ошибки запуска
             }
+        }
+
+        public void EndCountdown()
+        {
+            WinterCountdown.CountdownCompleted -= EndCountdown;
+
+            OpenSettings(SettingsPage.UpdatesPage);
+
+            CheckForUpdates();
         }
 
         public void CloseSettings()

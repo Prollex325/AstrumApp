@@ -33,6 +33,12 @@
             </controls:RightPanel.RenderTransform>
         </controls:RightPanel>
 
+
+        <controls:CountdownTimerControl x:Name="WinterCountdown"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" 
+                                        Margin="0,0,0,40"/>
+
         <controls:NewsControl x:Name="NewsControl" Visibility="Visible"/>
 
         <Frame x:Name="MainFrame"

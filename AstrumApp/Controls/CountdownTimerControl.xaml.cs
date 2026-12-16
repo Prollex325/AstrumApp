@@ -17,6 +17,7 @@ namespace AstrumApp.Controls
 {
     public partial class CountdownTimerControl : UserControl
     {
+        public event Action CountdownCompleted;
         private DateTimeOffset targetDate;
         private DispatcherTimer _countdown = new();
  
@@ -33,10 +34,10 @@ namespace AstrumApp.Controls
             };
         }
 
-        public void StartCountDown(CountdownInfo countdown)
+        public void StartCountdown(CountdownInfo countdown)
         {
             TitleText.Text = countdown.Title;
-            targetDate = countdown.TargetDate;
+            targetDate = DateTimeOffset.UtcNow.AddSeconds(30); //countdown.TargetDate;
             _countdown.Start();
         }
 
@@ -58,7 +59,7 @@ namespace AstrumApp.Controls
 
                 _countdown.Stop();
 
-                //CountdownCompleted?.Invoke(this, EventArgs.Empty);
+                CountdownCompleted?.Invoke();
                 return;
             }
 

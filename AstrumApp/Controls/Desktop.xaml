@@ -33,10 +33,5 @@
                    Margin="0,150,0,0"
                    Visibility="Visible" />
 
-        <controls:CountdownTimerControl x:Name="WinterCountdown"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center" 
-                                        Margin="0,0,0,40"/>
-
     </Grid>
 </UserControl>

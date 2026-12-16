@@ -32,11 +32,6 @@ namespace AstrumApp.Controls
             clock.Start();
         }
 
-        public void StartCountdown(CountdownInfo countdown)
-        {
-            WinterCountdown.StartCountDown(countdown);
-        }
-
         private void Clock_Tick(object? sender, EventArgs e)
         {
             DateTime now = DateTime.Now;
