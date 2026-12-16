@@ -21,6 +21,14 @@
     <Grid x:Name="Main">
         <controls:Desktop x:Name="DesktopControl"
                           Visibility="Visible" />
+
+
+        <controls:CountdownTimerControl x:Name="WinterCountdown"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" 
+                                        Margin="0,0,0,40"/>
+        
+        
         <controls:LeftPanel x:Name="LeftPanelControl"
                             Visibility="Visible" />
         <controls:RightPanel x:Name="RightPanelControl"
@@ -32,12 +40,6 @@
                                     Y="20" />
             </controls:RightPanel.RenderTransform>
         </controls:RightPanel>
-
-
-        <controls:CountdownTimerControl x:Name="WinterCountdown"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center" 
-                                        Margin="0,0,0,40"/>
 
         <controls:NewsControl x:Name="NewsControl" Visibility="Visible"/>
 
