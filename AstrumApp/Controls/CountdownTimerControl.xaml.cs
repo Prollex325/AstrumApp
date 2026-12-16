@@ -37,7 +37,7 @@ namespace AstrumApp.Controls
         public void StartCountdown(CountdownInfo countdown)
         {
             TitleText.Text = countdown.Title;
-            targetDate = DateTimeOffset.UtcNow.AddSeconds(30); //countdown.TargetDate;
+            targetDate = countdown.TargetDate;
             _countdown.Start();
         }
 
