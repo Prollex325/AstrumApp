@@ -8,6 +8,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
@@ -18,6 +19,7 @@ namespace AstrumApp.Controls
     public partial class CountdownTimerControl : UserControl
     {
         public event Action CountdownCompleted;
+        public event Action HideCoundown;
         private DateTimeOffset targetDate;
         private DispatcherTimer _countdown = new();
  
@@ -38,7 +40,14 @@ namespace AstrumApp.Controls
         {
             TitleText.Text = countdown.Title;
             targetDate = countdown.TargetDate;
-            _countdown.Start();
+            AnimateAppearance();
+            if (targetDate > DateTimeOffset.Now)
+            {
+                _countdown.Start();
+            } else
+            {
+                HideCoundown?.Invoke();
+            }
         }
 
         public void StopCountDown()
@@ -60,6 +69,7 @@ namespace AstrumApp.Controls
                 _countdown.Stop();
 
                 CountdownCompleted?.Invoke();
+                HideCoundown?.Invoke();
                 return;
             }
 
@@ -67,6 +77,24 @@ namespace AstrumApp.Controls
             HoursText.Text = remaining.Hours.ToString("D2");
             MinutesText.Text = remaining.Minutes.ToString("D2");
             SecondsText.Text = remaining.Seconds.ToString("D2");
+        }
+
+        private void AnimateAppearance()
+        {
+            Visibility = Visibility.Visible;
+
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(400),
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }
+            };
+
+            BeginAnimation(OpacityProperty, animation);
         }
     }
 }

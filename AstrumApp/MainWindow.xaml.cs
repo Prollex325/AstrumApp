@@ -13,6 +13,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
+using AstrumApp.Models;
 //TODO : консоль разработчика
 
 //TODO : возможно устройства <-- Пока не надо
@@ -30,6 +31,8 @@ namespace AstrumApp
         private StartupCoordinator? coordinator;
         private MainAuthWindow? authWindow;
         private MainSettingsPage settingsPage;
+
+        private CountdownInfo? _countdown;
 
         public MainWindow()
         {
@@ -90,15 +93,18 @@ namespace AstrumApp
                 if (!result)
                 {
                     Close();
+                    return;
                 }
 
                 NewsControl.UpdateNews(new(), new());
                 NewsControl.ActionRequested += ExecuteAnnouncementAction;
 
-                var countdown = await App.Supabase.GetCountdown();
-                WinterCountdown.StartCountdown(countdown);
+                _countdown = await App.Supabase.GetCountdown();
+
+                if (_countdown == null) return;
 
                 WinterCountdown.CountdownCompleted += EndCountdown;
+                WinterCountdown.HideCoundown += () => { WinterCountdown.Visibility = Visibility.Collapsed; };
             }
             catch (Exception ex)
             {
@@ -233,6 +239,8 @@ namespace AstrumApp
 
         public void Unlock()
         {
+            if (_countdown != null) WinterCountdown.StartCountdown(_countdown);
+
             CheckForUpdates();
             LockScreenControl.Visibility = Visibility.Collapsed;
 

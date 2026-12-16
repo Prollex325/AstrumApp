@@ -6,7 +6,9 @@
              xmlns:local="clr-namespace:AstrumApp.Controls"
              mc:Ignorable="d"
              d:DesignHeight="130"
-             d:DesignWidth="300">
+             d:DesignWidth="300"
+             Visibility="Collapsed"
+             Opacity="0">
 
     <UserControl.Resources>
 

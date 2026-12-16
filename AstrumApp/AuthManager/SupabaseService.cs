@@ -134,9 +134,9 @@ namespace AstrumApp.AuthManager
             else return false;
         }
 
-        public async Task<CountdownInfo> GetCountdown()
+        public async Task<CountdownInfo?> GetCountdown()
         {
-            if (Client == null) return new();
+            if (Client == null) return null;
 
             var response = await Client
                 .From<CountdownInfo>()
@@ -145,7 +145,7 @@ namespace AstrumApp.AuthManager
 
             var countdown = response.Models.FirstOrDefault();
 
-            return countdown ?? new();
+            return countdown;
         }
     }
 }
