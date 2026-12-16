@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AstrumApp.Models;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -17,9 +18,6 @@ using System.Windows.Threading;
 
 namespace AstrumApp.Controls
 {
-    /// <summary>
-    /// Логика взаимодействия для UserControl1.xaml
-    /// </summary>
     public partial class Desktop : UserControl
     {
 
@@ -32,6 +30,11 @@ namespace AstrumApp.Controls
             clock.Tick += Clock_Tick;
             clock.Interval = TimeSpan.FromSeconds(1);
             clock.Start();
+        }
+
+        public void StartCountdown(CountdownInfo countdown)
+        {
+            WinterCountdown.StartCountDown(countdown);
         }
 
         private void Clock_Tick(object? sender, EventArgs e)

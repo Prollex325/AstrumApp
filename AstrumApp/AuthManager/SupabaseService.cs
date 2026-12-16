@@ -134,5 +134,18 @@ namespace AstrumApp.AuthManager
             else return false;
         }
 
+        public async Task<CountdownInfo> GetCountdown()
+        {
+            if (Client == null) return new();
+
+            var response = await Client
+                .From<CountdownInfo>()
+                .Where(x => x.IsActive == true)
+                .Get();
+
+            var countdown = response.Models.FirstOrDefault();
+
+            return countdown ?? new();
+        }
     }
 }

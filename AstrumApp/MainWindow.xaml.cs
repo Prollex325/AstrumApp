@@ -68,7 +68,7 @@ namespace AstrumApp
             //ContentRendered += MainWindow_ContentRendered;
 
             #if DEBUG
-                //CloseStartupView();
+            //CloseStartupView();
                 //Unlock(); // уведомление обновление доступно или скачано
                 //OpenSettings();
             #endif
@@ -94,6 +94,9 @@ namespace AstrumApp
 
                 NewsControl.UpdateNews(new(), new());
                 NewsControl.ActionRequested += ExecuteAnnouncementAction;
+
+                var countdown = await App.Supabase.GetCountdown();
+                DesktopControl.StartCountdown(countdown);
             }
             catch (Exception ex)
             {
