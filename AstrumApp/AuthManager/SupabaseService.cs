@@ -135,7 +135,6 @@ namespace AstrumApp.AuthManager
             }
             else return false;
         }
-
         public async Task<List<WinterGiftModel>> GetWinterGiftsAsync()
         {
             if (Client == null) return new List<WinterGiftModel>();

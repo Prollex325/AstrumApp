@@ -46,7 +46,7 @@ namespace AstrumApp
         public static void Unlock()
         {
             if (Current.MainWindow is MainWindow main)
-                main.Unlock();
+                main.UnlockSession();
         }
 
         protected override async void OnStartup(StartupEventArgs e)

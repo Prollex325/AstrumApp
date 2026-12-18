@@ -20,8 +20,11 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using static System.Windows.Forms.AxHost;
 using static System.Windows.Media.MediaPlayer;
-using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
 using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
+using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
+using AstrumApp.Models;
+using AstrumApp.Games.AstriPuzzle;
+using AstrumApp.Games.AstriStarfall;
 
 //TODO : консоль разработчика
 
@@ -29,6 +32,9 @@ using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 //TODO : придумать как закрывать окно в приложении и подумать над ядром <-- Пока не надо
 
 //TODO : опустить сервис навигации до уровня приложения настроек
+
+//TODO : сделайть сначала смену аккаунта а потом блокировку сессии
+    
 namespace AstrumApp
 {
     public partial class MainWindow : Window
@@ -42,7 +48,8 @@ namespace AstrumApp
         private StartupCoordinator? coordinator;
         private MainAuthWindow? authWindow;
         private MainSettingsPage settingsPage;
-
+        private AstriPuzzleView puzzleGame;
+        private AstriStarfallView starfallGame;
         private bool _isClosing;
         private bool _canClose;
 
@@ -70,39 +77,44 @@ namespace AstrumApp
 
                 App.MusicService.Initialize();
 
-                //_ = App.MusicLibrary.InitializeAsync();
+                _ = App.MusicLibrary.InitializeAsync();
 
                 await MainWindow_ContentRendered(new(), new());
 
-                //_ = App.MusicLibrary.GetTracks();
+                _ = App.MusicLibrary.GetTracks();
 
                 await App.WinterUpdateCoordinator.LoadGifts();
             };
 
             _ = App.WinterUpdateCoordinator.Initialize();
 
-            LockScreenControl.Unlocked += Unlock;
+            LockScreenControl.Unlocked += UnlockSession;
             LockScreenControl.Locked += CloseSettings;
 
-            //LockScreenControl.Lock();
+            LockScreenControl.Lock();
 
             coordinator = new(StartupView, WelcomeView);
 
             authWindow = new MainAuthWindow();
             settingsPage = new MainSettingsPage();
+            puzzleGame = new AstriPuzzleView();
+            starfallGame = new AstriStarfallView();
 
             //ContentRendered += MainWindow_ContentRendered;
-
-#if DEBUG // в main добавить
+#if DEBUG
             CloseStartupView();
-            Unlock(); // уведомление обновление доступно или скачано
-            //OpenSettings();
-            #endif 
+            UnlockSession();
+                //OpenSettings();
+            #endif
         }
 
         public void ShowTree()
         {
             _ = WinterTreeControl.Show();
+        }
+        public void HideTree()
+        {
+            WinterTreeControl.Hide();
         }
 
         public void StartGarlandEvent()
@@ -119,21 +131,28 @@ namespace AstrumApp
             NewsControl.Visibility = Visibility.Collapsed;
 
             DesktopControl.HideCLockAndDate();
-            /*DoubleAnimation animation = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromMilliseconds(150),
-            };
+        }
 
-            GarlandEventControl.Visibility = Visibility.Visible;
+        public void OpenStarfall()
+        {
+            starfallGame.Open();
+            OpenApp(starfallGame);
+        }
 
-            GarlandEventControl.BeginAnimation(UIElement.OpacityProperty, animation);*/
+        public void CloseStarfall()
+        {
+            CloseApp();
         }
 
         public void OpenPuzzle()
         {
-            Puzzle.Visibility = Visibility.Visible;
+            puzzleGame.Start();
+            OpenApp(puzzleGame);
+        }
+
+        public void ClosePuzzle()
+        {
+            CloseApp();
         }
 
         public void EndEvent()
@@ -144,7 +163,7 @@ namespace AstrumApp
 
             DesktopControl.ShowCLockAndDate();
         }
-        
+
         public void ReplaceEventGarland()
         {
             GarlandControl.Visibility = Visibility.Visible;
@@ -153,17 +172,15 @@ namespace AstrumApp
             GarlandEventControl.Visibility = Visibility.Collapsed;
         }
 
-        public void CloseSettings()
-        {
-            //MainFrame.Visibility = Visibility.Collapsed;
-            MainFrame.Content = null;
-        }
-
         public void OpenSettings(SettingsPage startPage = SettingsPage.None)
         {
-            //MainFrame.Visibility = Visibility.Visible;
-            MainFrame.Navigate(settingsPage);
+            OpenApp(settingsPage);
             settingsPage.OpenStartPage(startPage);
+        }
+
+        public void CloseSettings()
+        {
+            CloseApp();
         }
 
         public void NavigateToMain(bool needsAuthFrameClearing = false)
@@ -202,7 +219,7 @@ namespace AstrumApp
             {
                 MainFrame.Content = null;
                 CloseSettings();
-                Lock();
+                LockSession();
             };
 
             AuthFrame.BeginAnimation(UIElement.OpacityProperty, animation);
@@ -270,7 +287,23 @@ namespace AstrumApp
             BlackoutMask.BeginAnimation(UIElement.OpacityProperty, animation);
         }
 
-        public void Unlock()
+        public void LockInteraction()
+        {
+            IsEnabled = false;
+        }
+
+        public void UnlockInteraction()
+        {
+            IsEnabled = true;
+        }
+
+        public void LockSession()
+        {
+            LockScreenControl.Visibility = Visibility.Visible;
+            LockScreenControl.Lock();
+        }
+
+        public void UnlockSession()
         {
             CheckForUpdates();
             LockScreenControl.Visibility = Visibility.Collapsed;
@@ -278,11 +311,8 @@ namespace AstrumApp
             DesktopControl.Visibility = Visibility.Visible;
             LeftPanelControl.Visibility = Visibility.Visible;
             NewsControl.Visibility = Visibility.Visible;
-            //RightPanelControl.Visibility = Visibility.Visible;
 
             _ = App.WinterUpdateCoordinator.ScheduleNextEvent(5);
-
-            //RightPanel_Moving();
         }
 
         public void ShowGarland()
@@ -339,10 +369,59 @@ namespace AstrumApp
             }
         }
 
-        public void Lock()
+        private void OpenApp(object content)
         {
-            LockScreenControl.Visibility = Visibility.Visible;
-            LockScreenControl.Lock();
+            MainFrame.Opacity = 0;
+            MainFrame.Navigate(content);
+
+
+            AnimateApp(true);
+        }
+
+        private void CloseApp()
+        {
+            AnimateApp(false);
+        }
+
+        private void AnimateApp(bool show)
+        {
+            var scale = new ScaleTransform(
+                show ? 0.96 : 1,
+                show ? 0.96 : 1);
+
+            MainFrame.RenderTransformOrigin = new Point(0.5, 0.5);
+            MainFrame.RenderTransform = scale;
+
+            DoubleAnimation opacityAnimation = new()
+            {
+                To = show ? 1 : 0,
+                Duration = TimeSpan.FromMilliseconds(250)
+            };
+
+            DoubleAnimation scaleAnimation = new()
+            {
+                To = show ? 1 : 0.96,
+                Duration = TimeSpan.FromMilliseconds(250),
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = show
+                        ? EasingMode.EaseOut
+                        : EasingMode.EaseIn
+                }
+            };
+
+            if (!show)
+            {
+                opacityAnimation.Completed += (s, e) =>
+                {
+                    MainFrame.Content = null;
+                };
+            }
+
+            MainFrame.BeginAnimation(UIElement.OpacityProperty, opacityAnimation);
+
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, scaleAnimation);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, scaleAnimation);
         }
 
         private void ExecuteAnnouncementAction(ActionTypes type, string parameter)

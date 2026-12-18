@@ -9,7 +9,8 @@
         xmlns:services="clr-namespace:AstrumApp.Services"
         xmlns:settings="clr-namespace:AstrumApp.Apps.Settings"
         xmlns:seasonal="clr-namespace:AstrumApp.Controls.Seasonal"
-        xmlns:astrigame="clr-namespace:AstrumApp.Games.AstriPuzzle"
+        xmlns:astripuzzle="clr-namespace:AstrumApp.Games.AstriPuzzle"
+        xmlns:astristarfall="clr-namespace:AstrumApp.Games.AstriStarfall"
         mc:Ignorable="d"
         Title="Astrum"
         Height="648"
@@ -43,6 +44,7 @@
 
         <controls:LeftPanel x:Name="LeftPanelControl"
                             Visibility="Visible" />
+
         <controls:RightPanel x:Name="RightPanelControl"
                              Visibility="Visible"
                              HorizontalAlignment="Right"
@@ -88,8 +90,5 @@
                    Fill="Black"
                    Opacity="0.5"
                    Visibility="Hidden" />
-
-        <astrigame:AstriPuzzleView x:Name="Puzzle"
-                                   Visibility="Collapsed" />
     </Grid>
 </Window>

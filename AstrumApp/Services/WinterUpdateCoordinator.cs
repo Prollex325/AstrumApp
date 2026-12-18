@@ -40,6 +40,11 @@ namespace AstrumApp.Services
             astri.RewardClaimRequested += OnRewardClaimRequested;
             MainWindow.WinterTree.RewardClaimRequested += OnWinterGiftClaimRequested;
 
+            Restore();
+        }
+
+        public void Restore()
+        {
             if (IsWinterAvailable()) RestoreWinterState();
         }
 
@@ -77,7 +82,7 @@ namespace AstrumApp.Services
             }
             else if (nextEvent == Events.WinterTreeEvent)
             {
-                dialogueText = "Как же уютно стало с гирляндой! Кстати, я нашла коробку с ёлочными игрушками. Давай украсим нашу ёлочку?";
+                dialogueText = "Как же уютно стало с гирляндой! Кстати, я нашел коробку с ёлочными игрушками. Давай украсим нашу ёлочку?";
                 buttonText = "Давай украсим!";
             }
 
@@ -223,8 +228,11 @@ namespace AstrumApp.Services
 
         private void RestoreWinterState()
         {
+            HideAstri(MainWindow.Astri);
             if (HasReward("winter_frost") && App.SettingsService.GarlandEnabled) MainWindow.ShowGarland();
+            else MainWindow.HideGarland();
             if (HasReward("winter_wreath")) MainWindow.ShowTree();
+            else MainWindow.HideTree();
         }
 
         private void ShowEventDialogue(string dialogueText, string buttonText, bool cancelButton = true)

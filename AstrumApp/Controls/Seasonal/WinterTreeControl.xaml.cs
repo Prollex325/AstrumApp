@@ -104,6 +104,15 @@ namespace AstrumApp.Controls.Seasonal
             await LoadFromFile();
         }
 
+        public void Hide()
+        {
+            foreach (var ornament in _placedOrnaments)
+            {
+                TreeCanvas.Children.Remove(ornament);
+            }
+            _placedOrnaments.Clear();
+        }
+
         public void CreateGifts(List<GiftData> gifts)
         {
             foreach (GiftOpeningControl gift in GiftCanvas.Children.OfType<GiftOpeningControl>().ToList())

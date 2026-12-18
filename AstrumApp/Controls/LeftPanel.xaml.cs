@@ -22,8 +22,6 @@ namespace AstrumApp.Controls
 {
     public partial class LeftPanel : UserControl
     {
-        // -500 -40 0
-        // -340 0
         private enum States
         {
             Hidden,
@@ -31,6 +29,8 @@ namespace AstrumApp.Controls
             Navigation,
             Games
         }
+
+        public event Action LeftPanelClosed;
 
         public ObservableCollection<NavButton> Items { get; set; }
         private States state = States.Hidden;
@@ -65,22 +65,15 @@ namespace AstrumApp.Controls
 
             Loaded += (s, e) =>
             {
-                int progress = App.SettingsService.CompletedLevels;
-                PuzzleProgressText.Text = $"{progress} из 3";
-                string[] passed =
-                {
-                    "Normal",
-                    "Hard",
-                    "Impossible"
-                };
+                LoadPuzzleGameStats();
 
-                for (int i = 0; i < 3; i++)
-                {
-                    if (progress <= i) break;
+                StarfallBestScoreText.Text = $"{App.SettingsService.StarfallBestScore}";
+            };
 
-                    Border border = (Border) FindName($"PuzzleProgress{passed[i]}");
-                    border.Tag = "active";
-                }
+            App.SettingsService.SettingsSaved += () =>
+            {
+                StarfallBestScoreText.Text = $"{App.SettingsService.StarfallBestScore}";
+                LoadPuzzleGameStats();
             };
         }
 
@@ -120,53 +113,55 @@ namespace AstrumApp.Controls
             ((Border)sender).Opacity = 1;
             if (((Border)sender).Name == "SettingsButton")
             {
-                if (App.Current.MainWindow is MainWindow _mainWindow)
-                    _mainWindow.OpenSettings();
+                if (App.Current.MainWindow is MainWindow mainWindow)
+                    ChangeState(States.Hidden, () =>
+                    {
+                        mainWindow.OpenSettings();
+                        _isTriggerBlocked = false;
+                    });
+                _isTriggerBlocked = true;
             } else if (((Border)sender).Name == "GamesButton")
             {
                 ChangeState(States.Games);
             }
         }
 
-        private void LeftPanel_Moving(TranslateTransform transform, double to)
-        {
-            DoubleAnimation animation = new DoubleAnimation
-            {
-                To = to,
-                Duration = TimeSpan.FromMilliseconds(500),
-                EasingFunction = new CubicEase
-                {
-                    EasingMode = EasingMode.EaseOut
-                }
-            };
-
-            transform.BeginAnimation(TranslateTransform.XProperty, animation);
-        }
-
         private void PlayPuzzleButton_Click(object sender, RoutedEventArgs e)
         {
-            if (App.Current.MainWindow is MainWindow _mainWindow)
-                _mainWindow.OpenPuzzle();
+            if (App.Current.MainWindow is MainWindow mainWindow)
+                ChangeState(States.Hidden, mainWindow.OpenPuzzle);
+        }
+
+        private void PlayStarfallButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.Current.MainWindow is MainWindow mainWindow)
+                ChangeState(States.Hidden, mainWindow.OpenStarfall);
         }
 
         private async void GamesBackButton_Click(object sender, RoutedEventArgs e)
         {
             ChangeState(States.Hidden);
             _isTriggerBlocked = true;
-        }
+        }   
 
-        private void ChangeState(States newState)
+        private void ChangeState(States newState, Action? onCompleted = null)
         {
             switch (newState)
             {
                 case States.Hidden:
                     if (state != States.Hidden)
                     {
-                        if (state == States.Games) LeftPanel_Moving(GamesPanelContent_Transform, -360);
-                        else LeftPanel_Moving(NavigationPanelContent_Transform, -500);
-
+                        int duration = onCompleted != null ? 200 : 500;
+                        if (state == States.Games)
+                            LeftPanel_Moving(GamesPanelContent_Transform, -360, onCompleted, duration);
+                        else
+                            LeftPanel_Moving(NavigationPanelContent_Transform, -500, onCompleted, duration);
 
                         state = States.Hidden;
+                    }
+                    else
+                    {
+                        onCompleted?.Invoke();
                     }
                     break;
                 case States.Preview:
@@ -185,10 +180,51 @@ namespace AstrumApp.Controls
                     state = States.Games;
 
                     LeftPanel_Moving(NavigationPanelContent_Transform, -500);
+
                     LeftPanel_Moving(GamesPanelContent_Transform, 0);
 
                     break;
             }
+        }
+
+        private void LoadPuzzleGameStats()
+        {
+            int progress = App.SettingsService.CompletedLevels;
+            PuzzleProgressText.Text = $"{progress} из 3";
+            string[] passed =
+            {
+                    "Normal",
+                    "Hard",
+                    "Impossible"
+                };
+
+            for (int i = 0; i < 3; i++)
+            {
+                if (progress <= i) break;
+
+                Border border = (Border)FindName($"PuzzleProgress{passed[i]}");
+                border.Tag = "active";
+            }
+        }
+
+        private void LeftPanel_Moving(TranslateTransform transform, double to, Action? onCompleted = null, int duration = 500)
+        {
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                To = to,
+                Duration = TimeSpan.FromMilliseconds(duration),
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }
+            };
+
+            animation.Completed += (s, e) =>
+            {
+                onCompleted?.Invoke();
+            };
+
+            transform.BeginAnimation(TranslateTransform.XProperty, animation);
         }
     }
     public class NavButton 

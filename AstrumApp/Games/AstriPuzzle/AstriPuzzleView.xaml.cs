@@ -32,12 +32,6 @@ namespace AstrumApp.Games.AstriPuzzle
 
             Loaded += (s, e) =>
             {
-                if (DesignerProperties.GetIsInDesignMode(this))
-                    return;
-
-                CreateItems();
-                StartGame();
-
                 NormalDifficulty.Checked += ChangeDifficulty_Click;
                 HardDifficulty.Checked += ChangeDifficulty_Click;
                 ImpossibleDifficulty.Checked += ChangeDifficulty_Click;
@@ -51,7 +45,13 @@ namespace AstrumApp.Games.AstriPuzzle
             };
         }
 
-        private void StartGame()
+        public void Start()
+        {
+            CreateItems();
+            StartGame(true);
+        }
+
+        private void StartGame(bool onStartUp = false)
         {
             HardDifficulty.Visibility = App.SettingsService.CompletedLevels < 1 ? Visibility.Collapsed : Visibility.Visible;
             ImpossibleDifficulty.Visibility = App.SettingsService.CompletedLevels < 2 ? Visibility.Collapsed : Visibility.Visible;
@@ -78,7 +78,7 @@ namespace AstrumApp.Games.AstriPuzzle
             }
             while (CountMatches(currentSequence) != 0);
 
-            ShuffleItems(currentSequence);
+            ShuffleItems(currentSequence, onStartUp);
 
             foreach (Border item in ItemSlots.Children)
             {
@@ -115,7 +115,7 @@ namespace AstrumApp.Games.AstriPuzzle
             return count;
         }
 
-        private void ShuffleItems(int[] positions)
+        private void ShuffleItems(int[] positions, bool onStartUp)
         {
             foreach (Border item in ItemsCanvas.Children)
             {
@@ -138,7 +138,7 @@ namespace AstrumApp.Games.AstriPuzzle
 
                 Canvas.SetLeft(item, newPos);
 
-                item.BeginAnimation(Canvas.LeftProperty, firstAnimation);
+                if (!onStartUp) item.BeginAnimation(Canvas.LeftProperty, firstAnimation);
             }
         }
 
@@ -227,6 +227,7 @@ namespace AstrumApp.Games.AstriPuzzle
             {
                 _ = App.SettingsService.SetCompletedLevels(3);
             }
+
             var items = ItemsCanvas.Children
                 .OfType<Border>()
                 .OrderBy(item => Canvas.GetLeft(item))
@@ -450,6 +451,7 @@ namespace AstrumApp.Games.AstriPuzzle
         {
             NormalDifficulty.IsEnabled = state;
             HardDifficulty.IsEnabled = state;
+            ImpossibleDifficulty.IsEnabled = state;
         }
 
         private void ChangeDifficulty_Click(object sender, RoutedEventArgs e)
@@ -464,6 +466,12 @@ namespace AstrumApp.Games.AstriPuzzle
                     StartGame();
                 }
             }
+        }
+
+        private void ClosePuzzle_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.Current.MainWindow is MainWindow window)
+                window.ClosePuzzle();
         }
     }
 }

@@ -89,21 +89,34 @@ namespace AstrumApp
 
         public async Task SwitchAccount(string? userId)
         {
-            if (App.Current.MainWindow is MainWindow window)
-            {
-                window.Lock();
-            }
-            // если null - добавить новый аккаунт
-            _activeID = userId;
-            bool res = await App.Supabase.ActivateAccountAsync(userId, "");
+            var window = App.Current.MainWindow as MainWindow;
 
-            App.WinterUpdateCoordinator.ScheduleReset();
+            window?.LockSession();
+            window?.LockInteraction();
 
-            if (res)
+            try
             {
-                if (_activeID != null) App.Notifications.Show("Успешный вход", CardTypes.Success);
+                _activeID = userId;
+
+                bool res = await App.Supabase.ActivateAccountAsync(userId, "");
+
+                if (res)
+                {
+                    if (_activeID != null)
+                        App.Notifications.Show("Успешный вход", CardTypes.Success);
+
+                    App.WinterUpdateCoordinator.ScheduleReset();
+                    App.WinterUpdateCoordinator.Restore();
+                }
+                else
+                {
+                    App.Notifications.Show("Произошла ошибка", CardTypes.Error);
+                }
             }
-            else App.Notifications.Show("Произошла ошибка", CardTypes.Error);
+            finally
+            {
+                window?.UnlockInteraction();
+            }
         }
 
         public async Task SelectAccount(string userId)

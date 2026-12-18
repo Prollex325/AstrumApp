@@ -27,7 +27,6 @@ namespace AstrumApp.Apps.Settings.MenuControls
                                                .Split('+')[0] ?? "0.0.0";
         private bool _starSpinning = false;
         private UpdateStatus? _lastVisualStatus;
-        private int _easterEggClicks = 0;
 
         public UpdatesPage()
         {
@@ -254,25 +253,6 @@ namespace AstrumApp.Apps.Settings.MenuControls
             {
                 ChangelogViewer.Markdown = "# История обновлений\n\nФайл не найден.";
             }
-        }
-
-        private void StarEasterEgg_Click(object sender, MouseButtonEventArgs e)
-        {
-            _easterEggClicks++;
-
-            if (_easterEggClicks < 5) return;
-
-            _easterEggClicks = 0;
-
-            MessageBox.Show(
-                "С каждым днём мы все ближе и ближе." +
-                "Как скоро наступит новогоднее чудо? ❄️",
-                "Маленькая тайна Astrum",
-                MessageBoxButton.OK,
-                MessageBoxType.Info
-            );
-
-            e.Handled = true;
         }
     }
 }

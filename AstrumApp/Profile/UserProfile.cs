@@ -38,9 +38,9 @@ namespace AstrumApp.Profile
                 if (_avatarDecoration == value) return;
 
                 _avatarDecoration = value;
+                
                 AvatarDecoration = FrozenImage.CreateFromUri($"pack://application:,,,/Assets/AvatarDecorations/{value}.png");
 
-                //OnPropertyChanged();
                 OnPropertyChanged(nameof(AvatarDecoration));
             }
         }

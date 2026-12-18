@@ -752,7 +752,8 @@
                                     <Button x:Name="PlayStarfallButton"
                                             Grid.Column="1"
                                             Style="{StaticResource GamePlayButton}"
-                                            VerticalAlignment="Bottom">
+                                            VerticalAlignment="Bottom"
+                                            Click="PlayStarfallButton_Click">
 
                                         <StackPanel Orientation="Horizontal">
 

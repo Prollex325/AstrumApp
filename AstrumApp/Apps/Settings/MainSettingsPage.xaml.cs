@@ -1,4 +1,5 @@
-﻿using AstrumApp.Apps.Settings.Navigation;
+﻿using AstrumApp.Apps.Settings.MenuControls;
+using AstrumApp.Apps.Settings.Navigation;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -10,7 +11,7 @@ namespace AstrumApp.Apps.Settings
         {
             InitializeComponent();
 
-            App.Navigation.Initialize(MenuPageHost, NavigationPage.MusicSettingsPage);
+            App.Navigation.Initialize(MenuPageHost, NavigationPage.Profile);
         }
         
         public void OpenStartPage(NavigationPage startPage = NavigationPage.None)

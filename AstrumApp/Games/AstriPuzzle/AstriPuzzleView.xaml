@@ -22,6 +22,20 @@
             </LinearGradientBrush>
         </Grid.Background>
 
+        <Button Content="✕"
+                Width="32"
+                Height="32"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,20,20,0"
+                Background="Transparent"
+                Foreground="#9FB3C8"
+                BorderThickness="0"
+                FontSize="18"
+                Cursor="Hand"
+                Panel.ZIndex="10"
+                Click="ClosePuzzle_Click" />
+
         <ScrollViewer x:Name="GameScrollViewer"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"

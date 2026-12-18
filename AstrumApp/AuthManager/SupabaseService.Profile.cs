@@ -45,6 +45,11 @@ namespace AstrumApp.AuthManager
 
             string? decorationEquipped = metadata?.GetValueOrDefault("avatar_decoration_equipped")?.ToString();
 
+            if (string.IsNullOrWhiteSpace(decorationEquipped) || decorationEquipped == "none")
+            {
+                decorationEquipped = null;
+            }
+
             long ReadTimestamp(string key) => long.TryParse(metadata?.GetValueOrDefault(key)?.ToString(), out var value) ? value : 0;
 
             string registeredAt = StringFormatService.FormatTimestamp(ReadTimestamp("registered_at"));
