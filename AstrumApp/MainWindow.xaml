@@ -8,29 +8,43 @@
         xmlns:controls="clr-namespace:AstrumApp.Controls"
         xmlns:services="clr-namespace:AstrumApp.Services"
         xmlns:settings="clr-namespace:AstrumApp.Apps.Settings"
+        xmlns:seasonal="clr-namespace:AstrumApp.Controls.Seasonal"
+        xmlns:astripuzzle="clr-namespace:AstrumApp.Games.AstriPuzzle"
+        xmlns:astristarfall="clr-namespace:AstrumApp.Games.AstriStarfall"
         mc:Ignorable="d"
         Title="Astrum"
         Height="648"
         Width="1152"
         WindowStartupLocation="CenterScreen"
         Unloaded="UnLoad"
-        ResizeMode="NoResize"
+        ResizeMode="CanMinimize"
         SnapsToDevicePixels="True"
-        UseLayoutRounding="True">
+        UseLayoutRounding="True"
+        Closing="Window_Closing">
 
     <Grid x:Name="Main">
         <controls:Desktop x:Name="DesktopControl"
                           Visibility="Visible" />
 
+        <seasonal:GarlandControl x:Name="GarlandControl"
+                                 Width="Auto"
+                                 Height="60"
+                                 VerticalAlignment="Top"
+                                 Visibility="Collapsed" />
 
-        <controls:CountdownTimerControl x:Name="WinterCountdown"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center" 
-                                        Margin="0,0,0,40"/>
-        
-        
+        <seasonal:WinterTreeControl x:Name="WinterTreeControl" />
+
+        <seasonal:GarlandEvent x:Name="GarlandEventControl"
+                               Visibility="Collapsed" />
+
+        <seasonal:AstriControl x:Name="AstriControl"
+                               Visibility="Visible"
+                               Opacity="1"
+                               State="Dialogue" />
+
         <controls:LeftPanel x:Name="LeftPanelControl"
                             Visibility="Visible" />
+
         <controls:RightPanel x:Name="RightPanelControl"
                              Visibility="Visible"
                              HorizontalAlignment="Right"
@@ -41,7 +55,10 @@
             </controls:RightPanel.RenderTransform>
         </controls:RightPanel>
 
-        <controls:NewsControl x:Name="NewsControl" Visibility="Visible"/>
+        <controls:NewsControl x:Name="NewsControl"
+                              Visibility="Visible" />
+
+        <controls:MusicPlayerControl />
 
         <Frame x:Name="MainFrame"
                NavigationUIVisibility="Hidden" />

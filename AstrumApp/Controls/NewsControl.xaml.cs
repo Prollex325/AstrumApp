@@ -63,7 +63,8 @@ namespace AstrumApp.Controls
                         Description = announcement.Description ?? string.Empty,
                         PublishedAt = announcement.PublishedAt,
                         ActionText = announcement.ActionText ?? string.Empty,
-                        ActionParameter = announcement.ActionParameter ?? string.Empty
+                        ActionParameter = announcement.ActionParameter ?? string.Empty,
+                        IsPinned = announcement.IsPinned
                     };
 
                     if (Enum.TryParse<AnnouncementCategory>(announcement.Category, true, out var category))
@@ -75,6 +76,10 @@ namespace AstrumApp.Controls
                     {
                         announcementCard.ActionType = actionType;
                     }
+
+                    announcementCard.HasImage = !string.IsNullOrWhiteSpace(announcement.ImagePath);
+
+                    announcementCard.IsImageLoading = announcementCard.HasImage;
 
                     NewsContainer.Children.Add(announcementCard);
 
@@ -88,12 +93,12 @@ namespace AstrumApp.Controls
                         ActionRequested?.Invoke(type, parameter);
                     };
                 }
-
-                await Task.WhenAll(imageTasks);
-
+                
                 NewsErrorState.Visibility = Visibility.Collapsed;
                 EmptyNewsState.Visibility = NewsContainer.Children.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
                 NewsContainer.Visibility = NewsContainer.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+                await Task.WhenAll(imageTasks);
             } catch (Exception ex)
             {
                 EmptyNewsState.Visibility = Visibility.Collapsed;
@@ -137,6 +142,10 @@ namespace AstrumApp.Controls
             catch (Exception ex)
             {
                 Debug.WriteLine($"Ошибка загрузки изображения: {ex.Message}");
+            }
+            finally
+            {
+                card.IsImageLoading = false;
             }
         }
 

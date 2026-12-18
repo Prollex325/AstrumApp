@@ -1,29 +1,46 @@
 ﻿using AstrumApp.Apps.Authentication;
 using AstrumApp.Apps.Settings;
 using AstrumApp.Controls;
+using AstrumApp.Controls.Seasonal;
 using AstrumApp.Services;
 using AstrumApp.Services.Updates;
 using AstrumApp.Views;
+using SharpVectors.Dom;
+using Superpower.Model;
+using System;
+using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shapes;
 using System.Windows.Threading;
+using static System.Windows.Forms.AxHost;
+using static System.Windows.Media.MediaPlayer;
 using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
 using AstrumApp.Models;
+using AstrumApp.Games.AstriPuzzle;
+using AstrumApp.Games.AstriStarfall;
+
 //TODO : консоль разработчика
 
 //TODO : возможно устройства <-- Пока не надо
 //TODO : придумать как закрывать окно в приложении и подумать над ядром <-- Пока не надо
 
 //TODO : опустить сервис навигации до уровня приложения настроек
+
+//TODO : сделайть сначала смену аккаунта а потом блокировку сессии
+    
 namespace AstrumApp
 {
     public partial class MainWindow : Window
     {
+        public AstriControl Astri => AstriControl;
+        public WinterTreeControl WinterTree => WinterTreeControl;
         private DesktopWidget? widget;
 
         private bool _startupStarted;
@@ -31,8 +48,10 @@ namespace AstrumApp
         private StartupCoordinator? coordinator;
         private MainAuthWindow? authWindow;
         private MainSettingsPage settingsPage;
-
-        private CountdownInfo? _countdown;
+        private AstriPuzzleView puzzleGame;
+        private AstriStarfallView starfallGame;
+        private bool _isClosing;
+        private bool _canClose;
 
         public MainWindow()
         {
@@ -48,17 +67,28 @@ namespace AstrumApp
                 }, DispatcherPriority.Background); // чтоб мыла не было
             };
 
-            Loaded += (s, e) =>
+            Loaded += async (s, e) =>
             {
-                Dispatcher.BeginInvoke(new Action(() =>
+                /*Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    //widget = new DesktopWidget();
-                    //widget.Show();
-                }));
-                MainWindow_ContentRendered(new(), new());
+                    widget = new DesktopWidget();
+                    widget.Show();
+                }));*/
+
+                App.MusicService.Initialize();
+
+                _ = App.MusicLibrary.InitializeAsync();
+
+                await MainWindow_ContentRendered(new(), new());
+
+                _ = App.MusicLibrary.GetTracks();
+
+                await App.WinterUpdateCoordinator.LoadGifts();
             };
 
-            LockScreenControl.Unlocked += Unlock;
+            _ = App.WinterUpdateCoordinator.Initialize();
+
+            LockScreenControl.Unlocked += UnlockSession;
             LockScreenControl.Locked += CloseSettings;
 
             LockScreenControl.Lock();
@@ -67,71 +97,90 @@ namespace AstrumApp
 
             authWindow = new MainAuthWindow();
             settingsPage = new MainSettingsPage();
+            puzzleGame = new AstriPuzzleView();
+            starfallGame = new AstriStarfallView();
 
             //ContentRendered += MainWindow_ContentRendered;
-
-            #if DEBUG
-            //CloseStartupView();
-                //Unlock(); // уведомление обновление доступно или скачано
+#if DEBUG
+            CloseStartupView();
+            UnlockSession();
                 //OpenSettings();
             #endif
         }
 
-        private async void MainWindow_ContentRendered(object? sender, EventArgs e)
+        public void ShowTree()
         {
-            if (_startupStarted) return;
-            _startupStarted = true;
-
-            try
-            {
-                // Даём загрузочному экрану немного времени появиться
-                await Task.Delay(200);
-
-                if (coordinator == null) return;
-
-                bool result = await coordinator.StartUpScenario();
-                if (!result)
-                {
-                    Close();
-                    return;
-                }
-
-                NewsControl.UpdateNews(new(), new());
-                NewsControl.ActionRequested += ExecuteAnnouncementAction;
-
-                _countdown = await App.Supabase.GetCountdown();
-
-                if (_countdown == null) return;
-
-                WinterCountdown.CountdownCompleted += EndCountdown;
-                WinterCountdown.HideCoundown += () => { WinterCountdown.Visibility = Visibility.Collapsed; };
-            }
-            catch (Exception ex)
-            {
-                // Здесь обработка ошибки запуска
-            }
+            _ = WinterTreeControl.Show();
+        }
+        public void HideTree()
+        {
+            WinterTreeControl.Hide();
         }
 
-        public void EndCountdown()
+        public void StartGarlandEvent()
         {
-            WinterCountdown.CountdownCompleted -= EndCountdown;
-
-            OpenSettings(SettingsPage.UpdatesPage);
-
-            CheckForUpdates();
+            GarlandEventControl.Visibility = Visibility.Visible;
+            GarlandEventControl.UpdateLayout();
+            GarlandEventControl.InitializeSegments();
         }
 
-        public void CloseSettings()
+        public void StartEvent()
         {
-            //MainFrame.Visibility = Visibility.Collapsed;
-            MainFrame.Content = null;
+            LeftPanelControl.Visibility = Visibility.Collapsed;
+            RightPanelControl.Visibility = Visibility.Collapsed;
+            NewsControl.Visibility = Visibility.Collapsed;
+
+            DesktopControl.HideCLockAndDate();
+        }
+
+        public void OpenStarfall()
+        {
+            starfallGame.Open();
+            OpenApp(starfallGame);
+        }
+
+        public void CloseStarfall()
+        {
+            CloseApp();
+        }
+
+        public void OpenPuzzle()
+        {
+            puzzleGame.Start();
+            OpenApp(puzzleGame);
+        }
+
+        public void ClosePuzzle()
+        {
+            CloseApp();
+        }
+
+        public void EndEvent()
+        {
+            LeftPanelControl.Visibility = Visibility.Visible;
+            RightPanelControl.Visibility = Visibility.Visible;
+            NewsControl.Visibility = Visibility.Visible;
+
+            DesktopControl.ShowCLockAndDate();
+        }
+
+        public void ReplaceEventGarland()
+        {
+            GarlandControl.Visibility = Visibility.Visible;
+            GarlandControl.Opacity = 1;
+
+            GarlandEventControl.Visibility = Visibility.Collapsed;
         }
 
         public void OpenSettings(SettingsPage startPage = SettingsPage.None)
         {
-            //MainFrame.Visibility = Visibility.Visible;
-            MainFrame.Navigate(settingsPage);
+            OpenApp(settingsPage);
             settingsPage.OpenStartPage(startPage);
+        }
+
+        public void CloseSettings()
+        {
+            CloseApp();
         }
 
         public void NavigateToMain(bool needsAuthFrameClearing = false)
@@ -170,7 +219,7 @@ namespace AstrumApp
             {
                 MainFrame.Content = null;
                 CloseSettings();
-                Lock();
+                LockSession();
             };
 
             AuthFrame.BeginAnimation(UIElement.OpacityProperty, animation);
@@ -178,6 +227,7 @@ namespace AstrumApp
 
             authWindow.SetStartPage(page);
         }
+
         public void CloseAuth()
         {
             authWindow?.CloseAuth();
@@ -237,24 +287,141 @@ namespace AstrumApp
             BlackoutMask.BeginAnimation(UIElement.OpacityProperty, animation);
         }
 
-        public void Unlock()
+        public void LockInteraction()
         {
-            if (_countdown != null) WinterCountdown.StartCountdown(_countdown);
+            IsEnabled = false;
+        }
 
+        public void UnlockInteraction()
+        {
+            IsEnabled = true;
+        }
+
+        public void LockSession()
+        {
+            LockScreenControl.Visibility = Visibility.Visible;
+            LockScreenControl.Lock();
+        }
+
+        public void UnlockSession()
+        {
             CheckForUpdates();
             LockScreenControl.Visibility = Visibility.Collapsed;
 
             DesktopControl.Visibility = Visibility.Visible;
             LeftPanelControl.Visibility = Visibility.Visible;
-            //RightPanelControl.Visibility = Visibility.Visible;
+            NewsControl.Visibility = Visibility.Visible;
 
-            //RightPanel_Moving();
+            _ = App.WinterUpdateCoordinator.ScheduleNextEvent(5);
         }
 
-        public void Lock()
+        public void ShowGarland()
         {
-            LockScreenControl.Visibility = Visibility.Visible;
-            LockScreenControl.Lock();
+            GarlandControl.Opacity = 0;
+            GarlandControl.Visibility = Visibility.Visible;
+
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(200),
+                EasingFunction = new SineEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }
+            };
+
+            GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
+        }
+
+        public void HideGarland()
+        {
+            GarlandControl.Visibility = Visibility.Collapsed;
+            GarlandControl.Opacity = 0;
+        }
+
+        private async Task MainWindow_ContentRendered(object? sender, EventArgs e)
+        {
+            if (_startupStarted) return;
+            _startupStarted = true;
+
+            try
+            {
+                // Даём загрузочному экрану немного времени появиться
+                await Task.Delay(200);
+
+                if (coordinator == null) return;
+
+                bool result = await coordinator.StartUpScenario();
+                StartupView.StopAnims();
+
+                if (!result)
+                {
+                    Close();
+                }
+
+                NewsControl.UpdateNews(new(), new());
+                NewsControl.ActionRequested += ExecuteAnnouncementAction;
+            }
+            catch (Exception ex)
+            {
+                // Здесь обработка ошибки запуска
+            }
+        }
+
+        private void OpenApp(object content)
+        {
+            MainFrame.Opacity = 0;
+            MainFrame.Navigate(content);
+
+
+            AnimateApp(true);
+        }
+
+        private void CloseApp()
+        {
+            AnimateApp(false);
+        }
+
+        private void AnimateApp(bool show)
+        {
+            var scale = new ScaleTransform(
+                show ? 0.96 : 1,
+                show ? 0.96 : 1);
+
+            MainFrame.RenderTransformOrigin = new Point(0.5, 0.5);
+            MainFrame.RenderTransform = scale;
+
+            DoubleAnimation opacityAnimation = new()
+            {
+                To = show ? 1 : 0,
+                Duration = TimeSpan.FromMilliseconds(250)
+            };
+
+            DoubleAnimation scaleAnimation = new()
+            {
+                To = show ? 1 : 0.96,
+                Duration = TimeSpan.FromMilliseconds(250),
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = show
+                        ? EasingMode.EaseOut
+                        : EasingMode.EaseIn
+                }
+            };
+
+            if (!show)
+            {
+                opacityAnimation.Completed += (s, e) =>
+                {
+                    MainFrame.Content = null;
+                };
+            }
+
+            MainFrame.BeginAnimation(UIElement.OpacityProperty, opacityAnimation);
+
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, scaleAnimation);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, scaleAnimation);
         }
 
         private void ExecuteAnnouncementAction(ActionTypes type, string parameter)
@@ -278,7 +445,8 @@ namespace AstrumApp
                     break;
             }
         }
-
+        
+        
         private void OpenUrl(string parameter)
         {
             if (!Uri.TryCreate(parameter, UriKind.Absolute, out var uri))
@@ -339,6 +507,36 @@ namespace AstrumApp
         private void UnLoad(object sender, RoutedEventArgs e)
         {
             widget?.Close();
+        }
+
+        private async void Window_Closing(object sender, CancelEventArgs e)
+        {
+            if (_canClose) return;
+
+            e.Cancel = true;
+
+            if (_isClosing) return;
+
+            _isClosing = true;
+            IsEnabled = false;
+
+            try
+            {
+                await App.SettingsService.FlushAsync();
+
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    _canClose = true;
+                    Close();
+                }));
+            }
+            catch (Exception ex)
+            {
+                _isClosing = false;
+                IsEnabled = true;
+
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

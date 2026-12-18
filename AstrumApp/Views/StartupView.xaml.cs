@@ -1,4 +1,5 @@
 using AstrumApp.AuthManager;
+using AstrumApp.Controls.Seasonal;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -10,6 +11,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
+using System.Windows.Shapes;
 
 namespace AstrumApp.Views;
 
@@ -127,7 +130,7 @@ public partial class StartupView : UserControl
         Loaded += StartupView_Loaded;
         Unloaded += StartupView_Unloaded;
     }
-    
+
     public void SetCurrentStepText(string text)
     {
         _currentItem.SetProgressText(text);
@@ -140,12 +143,21 @@ public partial class StartupView : UserControl
 
     private void StartupView_Loaded(object sender, RoutedEventArgs e)
     {
+        if (App.SettingsService.SnowEnabled) SnowControl.Start();
+        else SceneRoot.Children.Remove(SnowControl);
+
         if (!_ready && !_notReady && _loadingStoryboard is null)
             StartLoadingAnimation();
     }
 
     private void StartupView_Unloaded(object sender, RoutedEventArgs e)
     {
+        StopAnims();
+    }
+
+    public void StopAnims()
+    {
+        SnowControl.Stop();
         StopLoadingAnimation();
     }
 
@@ -226,6 +238,10 @@ public partial class StartupView : UserControl
 
         // Буквы гаснут параллельно с полётом. Само зажигание начинается,
         // когда логотип действительно долетел до центра окна.
+
+        await AnimateOpacityAsync(AstriHat, 0, 300);
+
+        AstriHat.Visibility = Visibility.Collapsed;
 
         var rotation = new DoubleAnimation
         {

@@ -1,6 +1,7 @@
 ﻿using AstrumApp.Apps.Settings.MenuControls.ProfileOptions;
 using AstrumApp.AuthManager;
 using AstrumApp.Services;
+using DotNetEnv;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -39,15 +40,6 @@ namespace AstrumApp
 
     public class AccountManager
     {
-        //private SessionStorage storage = new();
-
-        /*
-         Проверяем active
-         Если нету активного - на экран выбора сессий (если нет сессий на авторизацию)
-         Если есть проверяем есть ли сессия этого пользователя
-         Если нет его сессии отправляем на выбор аккаунта
-         Иначе создаем хранилище и передаем путь
-         */
 
         public bool RememberMe 
         { 
@@ -77,7 +69,6 @@ namespace AstrumApp
         public AccountManager()
         {
             _activeID = LoadActiveAccount();
-            LoadCache();
         }
 
         public void DeleteAccount()
@@ -98,19 +89,34 @@ namespace AstrumApp
 
         public async Task SwitchAccount(string? userId)
         {
-            if (App.Current.MainWindow is MainWindow window)
-            {
-                window.Lock();
-            }
-            // если null - добавить новый аккаунт
-            _activeID = userId;
-            bool res = await App.Supabase.ActivateAccountAsync(userId, "");
+            var window = App.Current.MainWindow as MainWindow;
 
-            if (res)
+            window?.LockSession();
+            window?.LockInteraction();
+
+            try
             {
-                if (_activeID != null) App.Notifications.Show("Успешный вход", CardTypes.Success);
+                _activeID = userId;
+
+                bool res = await App.Supabase.ActivateAccountAsync(userId, "");
+
+                if (res)
+                {
+                    if (_activeID != null)
+                        App.Notifications.Show("Успешный вход", CardTypes.Success);
+
+                    App.WinterUpdateCoordinator.ScheduleReset();
+                    App.WinterUpdateCoordinator.Restore();
+                }
+                else
+                {
+                    App.Notifications.Show("Произошла ошибка", CardTypes.Error);
+                }
             }
-            else App.Notifications.Show("Произошла ошибка", CardTypes.Error);
+            finally
+            {
+                window?.UnlockInteraction();
+            }
         }
 
         public async Task SelectAccount(string userId)
@@ -163,6 +169,7 @@ namespace AstrumApp
                     string activeIdCacheAvatar = Path.Combine(directory, "avatar.png");
 
                     string username = "N/A", email = "N/A";
+                    string? decoration;
 
                     if (Path.Exists(activeIdCacheJson))
                     {
@@ -170,6 +177,7 @@ namespace AstrumApp
 
                         username = data["username"]?.ToString() ?? "N/A";
                         email = data["email"]?.ToString() ?? "N/A";
+                        decoration = data["decoration_equipped"]?.ToString();
                     }
 
                     BitmapSource? avatar = null;
@@ -192,7 +200,8 @@ namespace AstrumApp
             return _items;
         }
 
-        public void SaveCache(string userId, string username, string email, ImageSource? avatar)
+        public void SaveCache(string userId, string username, string email, string? decorationPath, HashSet<string> decorations_unlocked,
+            ImageSource? avatar)
         {
             if (!RememberMe) return;
             if (!Directory.Exists(AppPaths.CacheFolder)) Directory.CreateDirectory(AppPaths.CacheFolder);
@@ -203,12 +212,20 @@ namespace AstrumApp
             string profilePath = Path.Combine(userCachePath, "profile.json");
             if (!Directory.Exists(userCachePath)) Directory.CreateDirectory(userCachePath);
 
+            string decoration_equipped = string.IsNullOrEmpty(decorationPath)
+                                ? "none"
+                                : Path.GetFileNameWithoutExtension(decorationPath);
+
             var profile = new
             {
                 username,
-                email
+                email,
+                decoration_equipped,
+                decorations_unlocked
             };
+
             string json = JsonConvert.SerializeObject(profile, Formatting.Indented);
+
             File.WriteAllText(profilePath, json);
 
             string avatarCachePath = Path.Combine(userCachePath, "avatar.png");
@@ -238,8 +255,10 @@ namespace AstrumApp
 
             string activeIdCacheJson = Path.Combine(cachePath, _activeID, "profile.json");
             string activeIdCacheAvatar = Path.Combine(cachePath, _activeID, "avatar.png");
+            string winterAvatar = Path.Combine(AppPaths.WinterFolder, _activeID, "gifts.json");
 
             string username = string.Empty, email = string.Empty;
+            HashSet<string> decorationsUnlocked = new();
             if (Path.Exists(activeIdCacheJson)) {
                 var data = JObject.Parse(File.ReadAllText(activeIdCacheJson));
 
@@ -253,7 +272,15 @@ namespace AstrumApp
                 avatar = FrozenImage.CreateFromUri(activeIdCacheAvatar)!;
             }
 
-            App.Session.SetProfileFromCache(_activeID, username, email, avatar);
+            string? decorationEquipped = null;
+            if (Path.Exists(winterAvatar))
+            {
+                var data = JObject.Parse(File.ReadAllText(winterAvatar));
+                decorationEquipped = data["decoration_equipped"]?.ToString();
+                decorationsUnlocked = data["decorations_unlocked"]?.ToObject<HashSet<string>>() ?? new HashSet<string>();
+            }
+
+            App.Session.SetProfileFromCache(_activeID, username, email, decorationEquipped, decorationsUnlocked, avatar);
         }
 
         public async Task DeleteCurrentSession()
@@ -280,6 +307,23 @@ namespace AstrumApp
             return _currentStorage;
         }
 
+        public void SaveDecorationToCache(string value)
+        {
+            if (_activeID == null) return;
+
+            Directory.CreateDirectory(Path.Combine(AppPaths.WinterFolder, _activeID));
+            string profilePath = Path.Combine(AppPaths.WinterFolder, _activeID, "gifts.json");
+
+            if (!File.Exists(profilePath))
+                File.WriteAllText(profilePath, "{}");
+
+            var data = JObject.Parse(File.ReadAllText(profilePath));
+
+            data["decoration_equipped"] = value;
+
+            File.WriteAllText(profilePath, data.ToString());
+        }
+
         private string? SessionPath()
         {
             string? activeID = _activeID;
@@ -298,7 +342,6 @@ namespace AstrumApp
             try
             {
                 var data = JObject.Parse(File.ReadAllText(activeIDPath));
-                string? userID = data["activeID"]?.ToString();
                 return data["activeID"]?.ToString();
             }
             catch (JsonException)

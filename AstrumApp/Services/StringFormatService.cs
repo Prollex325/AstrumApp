@@ -6,9 +6,9 @@ using System.Text.RegularExpressions;
 
 namespace AstrumApp.Services
 {
-    public class StringFormatService
+    public static class StringFormatService
     {
-        public string Format(int value, string form1, string form2, string form3)
+        public static string Format(int value, string form1, string form2, string form3)
         {
             int lastTwoDigits = value % 100;
             int start = lastTwoDigits / 10;

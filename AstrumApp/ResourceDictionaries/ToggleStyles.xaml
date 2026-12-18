@@ -17,6 +17,8 @@
                 Value="#FF3A3A3A" />
         <Setter Property="Foreground"
                 Value="#FF808080" />
+        <Setter Property="Cursor"
+                Value="Hand" />
 
         <Setter Property="Template">
             <Setter.Value>

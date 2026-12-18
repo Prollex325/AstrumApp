@@ -1,0 +1,467 @@
+﻿<UserControl x:Class="AstrumApp.Games.AstriStarfall.AstriStarfallView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="648"
+             d:DesignWidth="1152"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+
+        <!--  Карточки счётчиков  -->
+        <Style x:Key="CounterCardStyle"
+               TargetType="Border">
+            <Setter Property="Background"
+                    Value="#23374B" />
+            <Setter Property="BorderBrush"
+                    Value="#354B61" />
+            <Setter Property="BorderThickness"
+                    Value="1" />
+            <Setter Property="CornerRadius"
+                    Value="12" />
+            <Setter Property="Padding"
+                    Value="18,12" />
+        </Style>
+
+        <!--  Кнопка повторного запуска  -->
+        <Style x:Key="RestartButtonStyle"
+               TargetType="Button">
+            <Setter Property="Background"
+                    Value="#2C527A" />
+            <Setter Property="Foreground"
+                    Value="White" />
+            <Setter Property="Height"
+                    Value="44" />
+            <Setter Property="FontSize"
+                    Value="15" />
+            <Setter Property="FontWeight"
+                    Value="SemiBold" />
+            <Setter Property="Cursor"
+                    Value="Hand" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBackground"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#396B9D" />
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#224363" />
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0"
+                                 EndPoint="1,1">
+                <GradientStop Color="#1C2C40"
+                              Offset="0" />
+                <GradientStop Color="#111C2B"
+                              Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Button Content="✕"
+                Width="32"
+                Height="32"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="25"
+                Background="Transparent"
+                Foreground="#9FB3C8"
+                BorderThickness="0"
+                FontSize="18"
+                Cursor="Hand"
+                Panel.ZIndex="10"
+                Click="CloseStarfall_Click" />
+
+        <!--  Основной игровой интерфейс  -->
+        <Grid Margin="24">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  Заголовок  -->
+            <Grid Margin="0,0,0,18">
+
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Звездопад"
+                                   Foreground="#F0F5FC"
+                                   FontSize="26"
+                                   FontWeight="SemiBold" />
+
+
+                        <TextBlock Text="✦"
+                                   Foreground="#FFD47C"
+                                   FontSize="30"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Text="Лови звёзды и набирай очки"
+                               Foreground="#9EADC1"
+                               FontSize="14"
+                               Margin="0,4,0,0" />
+
+                </StackPanel>
+
+            </Grid>
+
+            <!--  Счётчики  -->
+            <Grid Grid.Row="1"
+                  Margin="0,0,0,16">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Текущий счёт  -->
+                <Border Style="{StaticResource CounterCardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="ТЕКУЩИЙ СЧЁТ"
+                                   Foreground="#9EADC1"
+                                   FontSize="11"
+                                   FontWeight="SemiBold" />
+
+                        <TextBlock x:Name="Counter"
+                                   Text="0"
+                                   Foreground="#FFD47C"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Margin="0,4,0,0" />
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--  Таймер  -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource CounterCardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="ОСТАЛОСЬ"
+                                   Foreground="#9EADC1"
+                                   FontSize="11"
+                                   FontWeight="SemiBold" />
+
+                        <TextBlock x:Name="Timer"
+                                   Text="30 сек."
+                                   Foreground="#F0F5FC"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Margin="0,4,0,0" />
+
+                    </StackPanel>
+
+                </Border>
+
+                <!--  Рекорд  -->
+                <Border Grid.Column="4"
+                        Style="{StaticResource CounterCardStyle}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="ЛИЧНЫЙ РЕКОРД"
+                                   Foreground="#9EADC1"
+                                   FontSize="11"
+                                   FontWeight="SemiBold" />
+
+                        <TextBlock x:Name="BestScore"
+                                   Text="0"
+                                   Foreground="#70CFFF"
+                                   FontSize="28"
+                                   FontWeight="SemiBold"
+                                   Margin="0,4,0,0" />
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!--  Игровое поле  -->
+            <Border Grid.Row="2"
+                    Background="#0E1928"
+                    BorderBrush="#354B61"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    Padding="1">
+
+                <Grid>
+
+                    <Canvas x:Name="GameCanvas"
+                            Background="Transparent"
+                            ClipToBounds="True" />
+
+                    <Grid x:Name="StartScreen"
+                          Visibility="Visible">
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    MaxWidth="420">
+
+                            <TextBlock Text="✦"
+                                       Foreground="#FFD47C"
+                                       FontSize="76"
+                                       HorizontalAlignment="Center" />
+
+                            <TextBlock Text="Готов поймать звёзды?"
+                                       Foreground="#F0F5FC"
+                                       FontSize="26"
+                                       FontWeight="SemiBold"
+                                       TextAlignment="Center"
+                                       Margin="0,12,0,0" />
+
+                            <TextBlock Text="У тебя есть 30 секунд, чтобы набрать как можно больше очков. Избегай красных звёзд!"
+                                       Foreground="#9EADC1"
+                                       FontSize="14"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Margin="0,12,0,0" />
+
+                            <Button x:Name="StartButton"
+                                    Content="Начать игру"
+                                    Style="{StaticResource RestartButtonStyle}"
+                                    Width="220"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,26,0,0"
+                                    Click="StartButton_Click" />
+
+                            <TextBlock Text="Испытай свою реакцию"
+                                       Foreground="#71869E"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,12,0,0" />
+
+                        </StackPanel>
+
+                    </Grid>
+                </Grid>
+
+            </Border>
+
+            <!--  Обозначение типов звёзд  -->
+            <StackPanel Grid.Row="3"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,16,0,0">
+
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,24,0">
+
+                    <Border Width="12"
+                            Height="12"
+                            CornerRadius="3"
+                            Background="#FFD47C" />
+
+                    <TextBlock Text="+10 очков"
+                               Foreground="#FFD47C"
+                               FontSize="13"
+                               Margin="8,0,0,0" />
+
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            Margin="0,0,24,0">
+
+                    <Border Width="12"
+                            Height="12"
+                            CornerRadius="3"
+                            Background="#70CFFF" />
+
+                    <TextBlock Text="+25 очков"
+                               Foreground="#70CFFF"
+                               FontSize="13"
+                               Margin="8,0,0,0" />
+
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <Border Width="12"
+                            Height="12"
+                            CornerRadius="3"
+                            Background="#EF6464" />
+
+                    <TextBlock Text="−20 очков"
+                               Foreground="#EF6464"
+                               FontSize="13"
+                               Margin="8,0,0,0" />
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!--  Экран завершения игры  -->
+        <Grid x:Name="ResultScreen"
+              Background="#C0101926"
+              Visibility="Collapsed"
+              Panel.ZIndex="10">
+
+            <Border x:Name="ResultCard"
+                    Width="360"
+                    Padding="30"
+                    Background="#1C2C40"
+                    BorderBrush="#354B61"
+                    BorderThickness="1"
+                    CornerRadius="24"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+                <Border.RenderTransform>
+                    <ScaleTransform ScaleX="0.92"
+                                    ScaleY="0.92" />
+                </Border.RenderTransform>
+
+                <Grid>
+
+                    <StackPanel>
+
+                        <!--  Значок  -->
+                        <Border Width="76"
+                                Height="76"
+                                Background="#20FFD47C"
+                                CornerRadius="38"
+                                HorizontalAlignment="Center">
+
+                            <TextBlock Text="★"
+                                       Foreground="#FFD47C"
+                                       FontSize="42"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+
+                        </Border>
+
+                        <TextBlock Text="Время истекло!"
+                                   Foreground="#F0F5FC"
+                                   FontSize="24"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20,0,0" />
+
+                        <TextBlock Text="Твой результат"
+                                   Foreground="#9EADC1"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,16,0,0" />
+
+                        <TextBlock x:Name="FinalScore"
+                                   Text="0"
+                                   Foreground="#FFD47C"
+                                   FontSize="56"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center" />
+
+                        <TextBlock x:Name="FinalScoreString"
+                                   Text="очков"
+                                   Foreground="#9EADC1"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center" />
+
+                        <!--  Надпись для нового рекорда  -->
+                        <TextBlock x:Name="NewRecordText"
+                                   Text="НОВЫЙ РЕКОРД!"
+                                   Foreground="#FFD47C"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Visibility="Collapsed"
+                                   Margin="0,12,0,0" />
+
+                        <Border Height="1"
+                                Background="#354B61"
+                                Margin="0,24,0,18" />
+
+                        <!--  Личный рекорд  -->
+                        <Grid>
+
+                            <TextBlock Text="Личный рекорд"
+                                       Foreground="#9EADC1"
+                                       FontSize="14"
+                                       VerticalAlignment="Center" />
+
+                            <TextBlock x:Name="FinalBestScore"
+                                       Text="0"
+                                       Foreground="#70CFFF"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Right" />
+
+                        </Grid>
+
+                        <Button x:Name="RestartButton"
+                                Content="Играть снова"
+                                Style="{StaticResource RestartButtonStyle}"
+                                Margin="0,24,0,0"
+                                Click="RestartButton_Click" />
+
+                    </StackPanel>
+
+                    <Button Content="✕"
+                            Width="32"
+                            Height="32"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,-16,-16,0"
+                            Background="Transparent"
+                            Foreground="#9FB3C8"
+                            BorderThickness="0"
+                            FontSize="18"
+                            Cursor="Hand"
+                            Panel.ZIndex="10"
+                            Click="CloseResultScreen_Click" />
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

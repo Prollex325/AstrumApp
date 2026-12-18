@@ -24,7 +24,6 @@ namespace AstrumApp.Security.Authentication
 
         private IPinData _data;
         private HashService _hashService;
-        private StringFormatService rusFromat = new StringFormatService();
 
         private Brush _green = new SolidColorBrush(Color.FromRgb(46, 204, 113));
         private Brush _red = new SolidColorBrush(Color.FromRgb(224, 82, 82));
@@ -43,14 +42,14 @@ namespace AstrumApp.Security.Authentication
             TimeSpan timeSinceChange = DateTime.UtcNow - _data.PinChanged;
             if (timeSinceChange.TotalHours <1)
             {
-                return $"{timeSinceChange.Minutes} {rusFromat.Format(timeSinceChange.Minutes, "минута", "минуты", "минут")} назад";
+                return $"{timeSinceChange.Minutes} {StringFormatService.Format(timeSinceChange.Minutes, "минута", "минуты", "минут")} назад";
             } else if (timeSinceChange.TotalDays < 1)
             {
-                return $"{timeSinceChange.Hours} {rusFromat.Format(timeSinceChange.Hours, "час", "часа", "часов")} назад";
+                return $"{timeSinceChange.Hours} {StringFormatService.Format(timeSinceChange.Hours, "час", "часа", "часов")} назад";
             }
             else if (timeSinceChange.TotalDays < 30)
             {
-                return $"{timeSinceChange.Days} {rusFromat.Format(timeSinceChange.Days, "день", "дня", "дней")} назад";
+                return $"{timeSinceChange.Days} {StringFormatService.Format(timeSinceChange.Days, "день", "дня", "дней")} назад";
             }
             else
             {

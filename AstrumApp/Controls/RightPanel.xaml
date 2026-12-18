@@ -38,7 +38,7 @@
 
             <Border.Style>
                 <Style TargetType="Border">
-                    <Style.Triggers> 
+                    <Style.Triggers>
                         <!--  TODO : При наведении получается мыло, убрать бы его  -->
                         <!--<Trigger Property="IsMouseOver" Value="True">
                             <Trigger.EnterActions>

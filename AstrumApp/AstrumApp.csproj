@@ -14,12 +14,12 @@
 
   <PropertyGroup>
     <ApplicationIcon>Assets\astrum.ico</ApplicationIcon>
+
+    <ApplicationIcon Condition="'$(Configuration)' == 'Debug'&#xD;&#xA;        And Exists('$(MSBuildProjectDirectory)\.local\astrum_winter.ico')">.local\astrum_winter.ico
+    </ApplicationIcon>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ApplicationDefinition Remove="App.xaml" />
-    <Page Include="App.xaml" />
-  </ItemGroup>
+  
 
   <ItemGroup>
     <Content Include="appsettings.public.json">
@@ -50,7 +50,26 @@
     <!-- Особое правило для аватара, у вас там стояло Always -->
   </ItemGroup>
   <ItemGroup>
+    <Content Remove="Assets\AvatarDecorations\winter_frost.png" />
+    <Content Remove="Assets\AvatarDecorations\winter_wreath.png" />
     <Content Remove="Assets\user\default_avatar.png" />
+    <Content Remove="Assets\Winter\astri_greeting.png" />
+    <Content Remove="Assets\Winter\card_snow_left.png" />
+    <Content Remove="Assets\Winter\card_snow_middle.png" />
+    <Content Remove="Assets\Winter\card_snow_right.png" />
+    <Content Remove="Assets\Winter\game_gift.jpg" />
+    <Content Remove="Assets\Winter\game_gift.png" />
+    <Content Remove="Assets\Winter\game_snowflake.jpg" />
+    <Content Remove="Assets\Winter\game_snowflake.png" />
+    <Content Remove="Assets\Winter\game_star.jpg" />
+    <Content Remove="Assets\Winter\game_star.png" />
+    <Content Remove="Assets\Winter\game_tree.jpg" />
+    <Content Remove="Assets\Winter\game_tree.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\AvatarDecorations\winter_frost.png" />
+    <Resource Include="Assets\Winter\astri_greeting.png" />
+    <Resource Include="Assets\Winter\card_snow_left.png" />
   </ItemGroup>
 
   <!-- Подключенные NuGet пакеты -->
@@ -63,14 +82,34 @@
     <PackageReference Include="zxcvbn-core" Version="7.0.92" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Assets\AvatarDecorations\winter_wreath.png" />
     <Resource Include="Assets\user\default_avatar.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Assets\Winter\card_snow_middle.png" />
+    <Resource Include="Assets\Winter\card_snow_right.png" />
+    <Resource Include="Assets\Winter\game_gift.png" />
+    <Resource Include="Assets\Winter\game_snowflake.png" />
+    <Resource Include="Assets\Winter\game_star.png" />
+    <Resource Include="Assets\Winter\game_tree.png" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Apps\Authentication\SelectProfilePage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Assets\dialogs\error.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\dialogs\info.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Docs\changelog\0.2.2.md">
+      <Generator>MSBuild:Compile</Generator>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Update="MessageWindow.xaml">

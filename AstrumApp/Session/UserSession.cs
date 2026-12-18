@@ -11,9 +11,7 @@ namespace AstrumApp.Session {
     {
         public string? UserId { get; private set; }
         private string _avatarPath = string.Empty;
-
         public string? Email => UserId is null ? null : Profile.Email;
-
         public UserProfileViewModel Profile { get; } = new();
 
         public void SetIdentity(string userId, string avatarPath)
@@ -22,10 +20,11 @@ namespace AstrumApp.Session {
             _avatarPath = avatarPath;
         }
 
-        public void SetProfileFromCache(string userId, string username, string email, BitmapSource? avatar)
+        public void SetProfileFromCache(string userId, string username, string email, string? decorationEquipped, HashSet<string> decorationsUnlocked,
+            BitmapSource? avatar)
         {
             UserId = userId;
-            Profile.Load(username, string.Empty, email, avatar, string.Empty, string.Empty, false);
+            Profile.Load(username, string.Empty, email, decorationEquipped, decorationsUnlocked, avatar, string.Empty, string.Empty, false);
         }
 
         public async Task SaveUserProfile()

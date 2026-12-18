@@ -147,5 +147,44 @@ namespace AstrumApp.Controls
         {
             ActionRequested?.Invoke(ActionType, ActionParameter);
         }
+
+        public static readonly DependencyProperty HasImageProperty = DependencyProperty.Register(
+            nameof(HasImage),
+            typeof(bool),
+            typeof(AnnouncementCard),
+            new PropertyMetadata(false)
+        );
+
+        public bool HasImage
+        {
+            get => (bool)GetValue(HasImageProperty);
+            set => SetValue(HasImageProperty, value);
+        }
+
+        public static readonly DependencyProperty IsImageLoadingProperty =
+            DependencyProperty.Register(
+                nameof(IsImageLoading),
+                typeof(bool),
+                typeof(AnnouncementCard),
+                new PropertyMetadata(false));
+
+        public bool IsImageLoading
+        {
+            get => (bool)GetValue(IsImageLoadingProperty);
+            set => SetValue(IsImageLoadingProperty, value);
+        }
+
+        public static readonly DependencyProperty IsPinnedProperty = DependencyProperty.Register(
+            nameof(IsPinned),
+            typeof(bool),
+            typeof(AnnouncementCard),
+            new PropertyMetadata(false)
+        );
+
+        public bool IsPinned
+        {
+            get => (bool)GetValue(IsPinnedProperty);
+            set => SetValue(IsPinnedProperty, value);
+        }
     }
 }

@@ -31,6 +31,10 @@ namespace AstrumApp
         public static SecurityManager Security { get; } = new();
 
         public static AppSettingsService SettingsService { get; } = new();
+        public static WinterUpdateCoordinator WinterUpdateCoordinator { get; } = new();
+
+        public static MusicLibraryService MusicLibrary { get; } = new();
+        public static MusicService MusicService { get; } = new();
 
 
         public static void InitializeUpdates()
@@ -42,7 +46,7 @@ namespace AstrumApp
         public static void Unlock()
         {
             if (Current.MainWindow is MainWindow main)
-                main.Unlock();
+                main.UnlockSession();
         }
 
         protected override async void OnStartup(StartupEventArgs e)
@@ -51,8 +55,13 @@ namespace AstrumApp
 
             Env.Load();
 
+            AccountManager.LoadCache();
+
             if (SettingsService != null)
                 await SettingsService.LoadAsync();
+
+            MainWindow = new MainWindow();
+            MainWindow.Show();
         }
 
         private static IUpdateSource GetSource()

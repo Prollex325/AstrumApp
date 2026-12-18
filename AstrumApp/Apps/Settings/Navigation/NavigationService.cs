@@ -34,7 +34,10 @@ namespace AstrumApp.Apps.Settings.Navigation
 
         SystemInfo,
 
-        NotFoundPage
+        WinterUpdatePage,
+        MusicSettingsPage,
+
+        NotFoundPage    
     }
 
     public record NavigationNode(NavigationPage? Parent, string Title);
@@ -71,6 +74,9 @@ namespace AstrumApp.Apps.Settings.Navigation
             [NavigationPage.SystemInfo] = new(null, "О системе"),
 
             [NavigationPage.UpdatesPage] = new(null, "Центр обновлений"),
+
+            [NavigationPage.WinterUpdatePage] = new(null, "Зимнее обновление"),
+            [NavigationPage.MusicSettingsPage] = new(NavigationPage.WinterUpdatePage, "Музыка"),
 
             [NavigationPage.NotFoundPage] = new(null, "Страница не найдена"),
         };
@@ -118,6 +124,9 @@ namespace AstrumApp.Apps.Settings.Navigation
             _pages[NavigationPage.SystemInfo] = new SystemInfo();
 
             _pages[NavigationPage.UpdatesPage] = new UpdatesPage();
+
+            _pages[NavigationPage.WinterUpdatePage] = new WinterUpdatePage();
+            _pages[NavigationPage.MusicSettingsPage] = new MusicSettingsPage();
 
             _pages[NavigationPage.NotFoundPage] = new NotFoundPage();
         }

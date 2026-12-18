@@ -1,7 +1,8 @@
 using AstrumApp.Models;
 using AstrumApp.Profile;
-using AstrumApp.Services;
 using AstrumApp.Services.Configuration;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Supabase;
 using Supabase.Gotrue;
 using Supabase.Gotrue.Exceptions;
@@ -16,6 +17,7 @@ using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using static Supabase.Postgrest.Constants;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using AuthUser = Supabase.Gotrue.User;
 using SupabaseClient = Supabase.Client;
@@ -133,19 +135,39 @@ namespace AstrumApp.AuthManager
             }
             else return false;
         }
-
-        public async Task<CountdownInfo?> GetCountdown()
+        public async Task<List<WinterGiftModel>> GetWinterGiftsAsync()
         {
-            if (Client == null) return null;
+            if (Client == null) return new List<WinterGiftModel>();
+
+            var response = await Client.Rpc("get_available_winter_gifts", null);
+
+            return JsonConvert.DeserializeObject<List<WinterGiftModel>>(response.Content ?? "[]") ?? new List<WinterGiftModel>();
+        }
+
+        public async Task<JObject> ClaimWinterGiftAsync(Guid giftId)
+        {
+            var response = await Client.Rpc(
+                "claim_winter_gift",
+                new Dictionary<string, object>
+                {
+            { "p_gift_id", giftId.ToString() }
+                });
+
+            return JObject.Parse(response.Content
+                ?? throw new Exception("Пустой ответ сервера"));
+        }
+
+        public async Task<List<MusicTrack>> GetTracksAsync()
+        {
+            if (Client == null) return new();
 
             var response = await Client
-                .From<CountdownInfo>()
+                .From<MusicTrack>()
                 .Where(x => x.IsActive == true)
+                .Order(x => x.SortOrder, Ordering.Ascending)
                 .Get();
 
-            var countdown = response.Models.FirstOrDefault();
-
-            return countdown;
+            return response.Models;
         }
     }
 }
