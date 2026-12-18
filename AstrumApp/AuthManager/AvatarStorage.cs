@@ -1,14 +1,6 @@
 ﻿using AstrumApp.Services;
-using Microsoft.IdentityModel.Tokens;
-using Supabase.Storage;
-using System;
-using System;
-using System.Collections.Generic;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Media;
 
 namespace AstrumApp.AuthManager

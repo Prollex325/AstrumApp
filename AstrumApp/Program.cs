@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Velopack;
+﻿using Velopack;
 
 namespace AstrumApp
 {

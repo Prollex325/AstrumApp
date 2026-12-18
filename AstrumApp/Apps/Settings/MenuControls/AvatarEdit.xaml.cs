@@ -1,11 +1,5 @@
-﻿using AstrumApp.Controls;
-using AstrumApp.Interfaces;
-using System.IO;
-using System.Windows;
+﻿using AstrumApp.Interfaces;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace AstrumApp.Apps.Settings.MenuControls
 {

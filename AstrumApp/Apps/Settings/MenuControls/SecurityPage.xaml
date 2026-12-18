@@ -4,7 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:astrum="clr-namespace:AstrumApp"
-             xmlns:local="clr-namespace:AstrumApp.Apps.Settings.MenuControls"
              xmlns:controls="clr-namespace:AstrumApp.Controls"
              mc:Ignorable="d"
              d:DesignHeight="450"

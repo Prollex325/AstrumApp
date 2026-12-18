@@ -1,9 +1,5 @@
 ﻿
-using System;
-using System.Threading.Tasks;
-using System.Windows;
 using Velopack;
-using Velopack.Locators;
 using Velopack.Sources;
 
 namespace AstrumApp.Services.Updates

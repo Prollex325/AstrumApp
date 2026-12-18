@@ -1,15 +1,8 @@
-﻿    using AstrumApp.Apps.Settings;
-using AstrumApp.Services;
-using System;
-using System.Collections.Generic;
+﻿using AstrumApp.Services;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.IO;
-using System.Runtime.CompilerServices;
-using System.Text;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace AstrumApp.Profile
 {

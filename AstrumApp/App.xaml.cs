@@ -6,10 +6,7 @@ using AstrumApp.Services.Updates;
 using AstrumApp.Session;
 using AstrumApp.SettingsManager;
 using DotNetEnv;
-using System.Diagnostics;
-using System.IO;
 using System.Windows;
-using Velopack;
 using Velopack.Sources;
 
 

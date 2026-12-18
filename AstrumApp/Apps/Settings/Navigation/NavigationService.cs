@@ -1,16 +1,12 @@
-﻿using AstrumApp.Apps.Settings;
-using AstrumApp.Apps.Settings.MenuControls;
+﻿using AstrumApp.Apps.Settings.MenuControls;
 using AstrumApp.Apps.Settings.MenuControls.ProfileOptions;
 using AstrumApp.Apps.Settings.MenuControls.Security;
-using AstrumApp.Controls;
 using AstrumApp.Interfaces;
 using AstrumApp.Services;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace AstrumApp.Apps.Settings.Navigation
 {

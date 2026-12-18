@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Supabase.Postgrest.Models;
+﻿using Supabase.Postgrest.Models;
 using Supabase.Postgrest.Attributes;
 
 namespace AstrumApp.Models

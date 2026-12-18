@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using AstrumApp.Interfaces;
+﻿using AstrumApp.Interfaces;
 
 namespace AstrumApp.Security.Models
 {

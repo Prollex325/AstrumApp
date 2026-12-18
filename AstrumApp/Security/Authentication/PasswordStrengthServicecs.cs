@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
-using Zxcvbn;
+﻿using Zxcvbn;
 
 namespace AstrumApp.Security.Authentication
 {

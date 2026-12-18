@@ -1,25 +1,11 @@
 using AstrumApp.Models;
-using AstrumApp.Profile;
 using AstrumApp.Services.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Supabase;
 using Supabase.Gotrue;
-using Supabase.Gotrue.Exceptions;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Reactive;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-using System.Windows.Documents;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using static Supabase.Postgrest.Constants;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using AuthUser = Supabase.Gotrue.User;
 using SupabaseClient = Supabase.Client;
 
 namespace AstrumApp.AuthManager

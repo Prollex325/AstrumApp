@@ -3,26 +3,15 @@ using AstrumApp.Apps.Settings;
 using AstrumApp.Controls;
 using AstrumApp.Controls.Seasonal;
 using AstrumApp.Services;
-using AstrumApp.Services.Updates;
 using AstrumApp.Views;
-using SharpVectors.Dom;
-using Superpower.Model;
-using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
-using static System.Windows.Forms.AxHost;
-using static System.Windows.Media.MediaPlayer;
 using SettingsPage = AstrumApp.Apps.Settings.Navigation.NavigationPage;
 using AuthPage = AstrumApp.Apps.Authentication.NavigationPage;
-using AstrumApp.Models;
 using AstrumApp.Games.AstriPuzzle;
 using AstrumApp.Games.AstriStarfall;
 
@@ -80,7 +69,7 @@ namespace AstrumApp
 
                 await MainWindow_ContentRendered(new(), new());
 
-                _ = App.MusicLibrary.GetTracks();
+                //_ = App.MusicLibrary.GetTracks();
             };
 
             LockScreenControl.Unlocked += UnlockSession;

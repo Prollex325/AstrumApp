@@ -1,12 +1,7 @@
 ﻿using AstrumApp.Interfaces;
 using AstrumApp.Security.Crypto;
-using AstrumApp.Security.Models;
 using AstrumApp.Services;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text;
-using System.Windows.Markup;
 using System.Windows.Media;
 
 namespace AstrumApp.Security.Authentication

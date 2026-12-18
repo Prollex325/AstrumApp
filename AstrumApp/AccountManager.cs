@@ -1,20 +1,11 @@
-﻿using AstrumApp.Apps.Settings.MenuControls.ProfileOptions;
-using AstrumApp.AuthManager;
+﻿using AstrumApp.AuthManager;
 using AstrumApp.Services;
-using DotNetEnv;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Drawing;
 using System.IO;
-using System.Runtime.CompilerServices;
-using System.Text;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace AstrumApp
 {

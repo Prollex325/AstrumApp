@@ -4,7 +4,6 @@ using AstrumApp.Profile;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Diagnostics;
 using AstrumApp.Apps.Settings.Navigation;
 
 namespace AstrumApp.Apps.Settings.MenuControls.ProfileOptions

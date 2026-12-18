@@ -1,21 +1,9 @@
-using AstrumApp.Profile;
-using AstrumApp.Services;
 using Supabase;
 using Supabase.Gotrue;
 using Supabase.Gotrue.Exceptions;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Reactive;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using AuthUser = Supabase.Gotrue.User;
-using SupabaseClient = Supabase.Client;
 
 namespace AstrumApp.AuthManager
 {

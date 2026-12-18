@@ -1,9 +1,5 @@
 using AstrumApp.Profile;
-using AstrumApp.Services;
-using System.Diagnostics;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace AstrumApp.Session { 
 

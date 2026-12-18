@@ -1,8 +1,5 @@
 ﻿using AstrumApp.Controls.Seasonal;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text;
 
 namespace AstrumApp.Services
 {
