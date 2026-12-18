@@ -44,7 +44,7 @@ namespace AstrumApp.Apps.Settings
                 {
                     Title = "Версия приложения",
                     Description = version,
-                    Details = "Закрытая ранняя версия приложения."
+                    Details = "Открытая версия. Ранняя разработка"
                 },
 
                 new InfoItem

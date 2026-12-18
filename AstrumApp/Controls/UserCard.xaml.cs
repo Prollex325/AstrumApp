@@ -23,17 +23,6 @@ namespace AstrumApp.Controls
         public UserCard()
         {
             InitializeComponent();
-
-            Loaded += (s, e) =>
-            {
-                if (DataContext is UserCardTemplate profileTemplate) 
-                    PremiumMark.Visibility = profileTemplate.IsPremium ? Visibility.Visible : Visibility.Collapsed;
-
-                if (DataContext is UserProfileViewModel profile)
-                {
-                    PremiumMark.Visibility = profile.IsPremium ? Visibility.Visible : Visibility.Collapsed;
-                }
-            };
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

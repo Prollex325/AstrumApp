@@ -10,8 +10,6 @@ public class AppSettingsService
 {
     public Action? SettingsSaved;
 
-    public bool SnowEnabled => Settings.SnowEnabled;
-    public bool GarlandEnabled => Settings.GarlandEnabled;
     public bool MusicEnabled => Settings.MusicEnabled;
     public double MusicVolume => Settings.MusicVolume;
     public int CompletedLevels => Settings.CompletedLevels;
@@ -43,18 +41,6 @@ public class AppSettingsService
             _volumeSaveTimer.Stop();
             await SaveAsync();
         };
-    }
-
-    public async Task SetSnowEnabled(bool enabled)
-    {
-        Settings.SnowEnabled = enabled;
-        await SaveAsync();
-    }
-
-    public async Task SetGarlandEnabled(bool enabled)
-    {
-        Settings.GarlandEnabled = enabled;
-        await SaveAsync();
     }
 
     public async Task SetMusicEnabled(bool enabled)

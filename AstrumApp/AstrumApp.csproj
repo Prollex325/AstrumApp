@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,73 +6,62 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+
     <StartupObject>AstrumApp.Program</StartupObject>
     <ProjectGuid>{0DDFDE19-DD33-9AA2-A0D9-1DCFA1AD4216}</ProjectGuid>
 
-    <Version>0.2.2</Version>
-  </PropertyGroup>
-
-  <PropertyGroup>
+    <Version>0.3.0</Version>
     <ApplicationIcon>Assets\astrum.ico</ApplicationIcon>
-
-    <ApplicationIcon Condition="'$(Configuration)' == 'Debug'&#xD;&#xA;        And Exists('$(MSBuildProjectDirectory)\.local\astrum_winter.ico')">.local\astrum_winter.ico
-    </ApplicationIcon>
   </PropertyGroup>
 
-  
-
+  <!-- Конфигурация приложения -->
   <ItemGroup>
-    <Content Include="appsettings.public.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-  </ItemGroup>
-
-  <!-- Конфигурация файла переменных окружения -->
-  <ItemGroup>
+    <None Remove="appsettings.public.json" />
     <None Remove=".env" />
-    <None Remove="Docs\changelog.md" />
+
+    <Content Include="appsettings.public.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+
     <Content Include=".env">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </Content>
+  </ItemGroup>
+
+  <!-- Документация -->
+  <ItemGroup>
+    <None Remove="Docs\changelog.md" />
+
     <Content Include="Docs\changelog.md">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
-  <!-- Управление ресурсами картинок и медиа (Assets) -->
+  <!-- Внешние ресурсы -->
   <ItemGroup>
     <None Remove="Assets\**" />
+
     <Content Include="Assets\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <!-- Особое правило для аватара, у вас там стояло Always -->
-  </ItemGroup>
-  <ItemGroup>
-    <Content Remove="Assets\AvatarDecorations\winter_frost.png" />
-    <Content Remove="Assets\AvatarDecorations\winter_wreath.png" />
-    <Content Remove="Assets\user\default_avatar.png" />
-    <Content Remove="Assets\Winter\astri_greeting.png" />
-    <Content Remove="Assets\Winter\card_snow_left.png" />
-    <Content Remove="Assets\Winter\card_snow_middle.png" />
-    <Content Remove="Assets\Winter\card_snow_right.png" />
-    <Content Remove="Assets\Winter\game_gift.jpg" />
-    <Content Remove="Assets\Winter\game_gift.png" />
-    <Content Remove="Assets\Winter\game_snowflake.jpg" />
-    <Content Remove="Assets\Winter\game_snowflake.png" />
-    <Content Remove="Assets\Winter\game_star.jpg" />
-    <Content Remove="Assets\Winter\game_star.png" />
-    <Content Remove="Assets\Winter\game_tree.jpg" />
-    <Content Remove="Assets\Winter\game_tree.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\AvatarDecorations\winter_frost.png" />
-    <Resource Include="Assets\Winter\astri_greeting.png" />
-    <Resource Include="Assets\Winter\card_snow_left.png" />
   </ItemGroup>
 
-  <!-- Подключенные NuGet пакеты -->
+  <!-- Встроенные ресурсы WPF -->
+  <ItemGroup>
+    <Content Remove="Assets\Astri\*.png" />
+    <Content Remove="Assets\Games\*.png" />
+    <Content Remove="Assets\AvatarDecorations\*.png" />
+    <Content Remove="Assets\user\default_avatar.png" />
+
+    <Resource Include="Assets\Astri\*.png" />
+    <Resource Include="Assets\Games\*.png" />
+    <Resource Include="Assets\AvatarDecorations\*.png" />
+    <Resource Include="Assets\user\default_avatar.png" />
+  </ItemGroup>
+
+  <!-- NuGet-пакеты -->
   <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
     <PackageReference Include="MdXaml" Version="1.27.0" />
@@ -80,41 +69,6 @@
     <PackageReference Include="Supabase" Version="1.6.0" />
     <PackageReference Include="Velopack" Version="1.2.161" />
     <PackageReference Include="zxcvbn-core" Version="7.0.92" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Assets\AvatarDecorations\winter_wreath.png" />
-    <Resource Include="Assets\user\default_avatar.png">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-    </Resource>
-    <Resource Include="Assets\Winter\card_snow_middle.png" />
-    <Resource Include="Assets\Winter\card_snow_right.png" />
-    <Resource Include="Assets\Winter\game_gift.png" />
-    <Resource Include="Assets\Winter\game_snowflake.png" />
-    <Resource Include="Assets\Winter\game_star.png" />
-    <Resource Include="Assets\Winter\game_tree.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Update="Apps\Authentication\SelectProfilePage.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <Content Update="Assets\dialogs\error.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Update="Assets\dialogs\info.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <None Update="Docs\changelog\0.2.2.md">
-      <Generator>MSBuild:Compile</Generator>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="MessageWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
 
 </Project>

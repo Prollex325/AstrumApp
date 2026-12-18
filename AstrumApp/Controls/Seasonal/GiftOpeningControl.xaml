@@ -990,7 +990,7 @@
                                               Fill="#F1D49E"
                                               Data="M 7,0 Q 8,6 14,7                             Q 8,8 7,14 Q 6,8 0,7                             Q 6,6 7,0 Z" />
 
-                                        <TextBlock Text="ASTRUM · WINTER EDITION"
+                                        <TextBlock Text="ASTRUM"
                                                    FontSize="9"
                                                    Foreground="#A5BBDC"
                                                    HorizontalAlignment="Right"

@@ -47,37 +47,33 @@ namespace AstrumApp.Apps.Settings
         {
             SettingsItems.SelectedIndex = _pagesIndexes.GetValueOrDefault(page, 0);
         }
-        private void Test_Down(object sender, MouseButtonEventArgs e)
-        {
-            if (sender is Button btn)
-                Debug.WriteLine($"DOWN | Pressed: {btn.IsPressed} | Over: {btn.IsMouseOver}");
-        }
 
-        private void Test_Up(object sender, MouseButtonEventArgs e)
+        private void ListBoxItem_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn)
-                Debug.WriteLine($"UP | Pressed: {btn.IsPressed} | Over: {btn.IsMouseOver}");
-        }
-
-        private void ProfileButton_Click(object sender, RoutedEventArgs e)
-        {
-            App.Navigation.NavigateMenu(NavigationPage.Profile);
-        }
-        private void SystemInfoButton_Click(object sender, RoutedEventArgs e)
-        {
-            App.Navigation.NavigateMenu(NavigationPage.SystemInfo);
-        }
-        private void SecurityButton_Click(object sender, RoutedEventArgs e)
-        {
-            App.Navigation.NavigateMenu(NavigationPage.Security);
-        }
-        private void ChangelogButton_Click(object sender, RoutedEventArgs e)
-        {
-            App.Navigation.NavigateMenu(NavigationPage.UpdatesPage);
-        }
-        private void WinterUpdateButton_Click(object sender, RoutedEventArgs e)
-        {
-            App.Navigation.NavigateMenu(NavigationPage.WinterUpdatePage);
+            if (sender is ListBoxItem item)
+            {
+                switch (item.Tag)
+                {
+                    case "Profile":
+                        App.Navigation.NavigateMenu(NavigationPage.Profile);
+                        break;
+                    case "Security":
+                        App.Navigation.NavigateMenu(NavigationPage.Security);
+                        break;
+                    case "Music":
+                        App.Navigation.NavigateMenu(NavigationPage.MusicSettingsPage);
+                        break;
+                    case "Notifications":
+                        //App.Navigation.NavigateMenu(NavigationPage.SystemInfo);
+                        break;
+                    case "Updates":
+                        App.Navigation.NavigateMenu(NavigationPage.UpdatesPage);
+                        break;
+                    case "SystemInfo":
+                        App.Navigation.NavigateMenu(NavigationPage.SystemInfo);
+                        break;
+                }
+            }
         }
 
         private void Border_MouseDown(object sender, MouseButtonEventArgs e)

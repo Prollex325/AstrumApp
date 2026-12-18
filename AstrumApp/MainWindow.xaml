@@ -26,17 +26,6 @@
         <controls:Desktop x:Name="DesktopControl"
                           Visibility="Visible" />
 
-        <seasonal:GarlandControl x:Name="GarlandControl"
-                                 Width="Auto"
-                                 Height="60"
-                                 VerticalAlignment="Top"
-                                 Visibility="Collapsed" />
-
-        <seasonal:WinterTreeControl x:Name="WinterTreeControl" />
-
-        <seasonal:GarlandEvent x:Name="GarlandEventControl"
-                               Visibility="Collapsed" />
-
         <seasonal:AstriControl x:Name="AstriControl"
                                Visibility="Visible"
                                Opacity="1"

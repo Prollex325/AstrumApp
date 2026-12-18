@@ -328,7 +328,7 @@
                     </Border>
 
                     <!--  Нижняя информационная панель  -->
-                    <TextBlock Text="Astrum · Winter Edition"
+                    <TextBlock Text="Astrum"
                                Foreground="#869CB6"
                                FontSize="11"
                                HorizontalAlignment="Right"

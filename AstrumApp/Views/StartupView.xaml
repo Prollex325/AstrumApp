@@ -270,8 +270,6 @@
                                   Offset="1" />
                 </LinearGradientBrush>
             </Grid.Background>
-            <!--  Снег  -->
-            <seasonal:SnowfallControl x:Name="SnowControl" />
 
             <!--  Звезда Astrum без рамки. Геометрия и свечение совпадают с WelcomeView.  -->
             <!--  CornerLogoHost управляет позицией, LogoArtwork — масштабом во время полёта.  -->
@@ -326,20 +324,6 @@
                                              Angle="0" />
                         </Path.RenderTransform>
                     </Path>
-
-                    <!--  Шапочка Астри  -->
-                    <Image x:Name="AstriHat"
-                           Source="/Assets/Winter/astri_christmas_hat.png"
-                           Width="30"
-                           Height="30"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Top"
-                           Margin="6,-4,0,0"
-                           RenderTransformOrigin="0.5, 0.5">
-                        <Image.RenderTransform>
-                            <RotateTransform Angle="20" />
-                        </Image.RenderTransform>
-                    </Image>
                 </Grid>
             </Grid>
 

@@ -147,14 +147,14 @@ namespace AstrumApp.Controls.Seasonal
             switch (state)
             {
                 case AstriState.Gift:
-                    AstriImage.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Winter/gift_giver_astri.png"));
+                    AstriImage.Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Astri/gift_giver_astri.png"));
 
                     GiftHost.Visibility = Visibility.Visible;
                     DialogueContainer.Visibility = Visibility.Collapsed;
                     break;
 
                 case AstriState.Dialogue:
-                    AstriImage.Source = new BitmapImage( new Uri("pack://application:,,,/Assets/Winter/astri_greeting.png"));
+                    AstriImage.Source = new BitmapImage( new Uri("pack://application:,,,/Assets/Astri/astri_greeting.png"));
 
                     GiftHost.Visibility = Visibility.Collapsed;
                     DialogueContainer.Visibility = Visibility.Visible;

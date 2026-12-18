@@ -240,7 +240,8 @@ namespace AstrumApp.Profile
             Username = source.Username,
             Bio = source.Bio,
             Email = source.Email,
-            Avatar = source.Avatar
+            Avatar = source.Avatar,
+            IsPremium = source.IsPremium
         };
     }
 

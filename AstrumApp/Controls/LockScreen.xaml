@@ -21,7 +21,7 @@
             <TranslateTransform Y="0" />
         </Grid.RenderTransform>
         <Image x:Name="WallPaperImg"
-               Source="/Assets/wallpapers/winter_lockscreen_wallpaper.jpg"
+               Source="/Assets/wallpapers/lockscreen.png"
                Visibility="Visible"
                Stretch="Fill"
                Margin="0,0,0,0">

@@ -199,7 +199,7 @@ namespace AstrumApp.Games.AstriPuzzle
                     Tag = i,
                     Background = new ImageBrush
                     {
-                        ImageSource = new BitmapImage(new Uri($"pack://application:,,,/Assets/Winter/{images[i]}.png")),
+                        ImageSource = new BitmapImage(new Uri($"pack://application:,,,/Assets/Games/{images[i]}.png")),
                         Stretch = Stretch.Uniform
                     }
                 };

@@ -473,9 +473,7 @@
                     <Button Style="{StaticResource MenuButtonStyle}"
                             Margin="5,2"
                             Background="#1B2731"
-                            Click="SwitchProfile_Option"
-                            PreviewMouseLeftButtonDown="Test_Down"
-                            PreviewMouseLeftButtonUp="Test_Up">
+                            Click="SwitchProfile_Option">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="28" />
@@ -539,18 +537,23 @@
                      ItemContainerStyle="{StaticResource HoverListBoxItemStyle}"
                      SelectionChanged="SettingsItems_SelectionChanged">
                 <ListBoxItem Content="Профиль"
-                             MouseLeftButtonUp="ProfileButton_Click" />
+                             Tag="Profile"
+                             MouseLeftButtonUp="ListBoxItem_Click" />
                 <ListBoxItem Content="Безопасность"
-                             MouseLeftButtonUp="SecurityButton_Click" />
+                             Tag="Security"
+                             MouseLeftButtonUp="ListBoxItem_Click" />
+                <ListBoxItem Content="Музыка"
+                             Tag="Music"
+                             MouseLeftButtonUp="ListBoxItem_Click" />
                 <ListBoxItem Content="Уведомления"
+                             Tag="Notifications"
                              IsEnabled="False" />
                 <ListBoxItem Content="Центр обновлений"
-                             MouseLeftButtonUp="ChangelogButton_Click" />
-                <ListBoxItem Content="Зимнее обновление"
-                             MouseLeftButtonUp="WinterUpdateButton_Click"
-                             Tag="New" />
+                             Tag="Updates"
+                             MouseLeftButtonUp="ListBoxItem_Click" />
                 <ListBoxItem Content="О системе"
-                             MouseLeftButtonUp="SystemInfoButton_Click" />
+                             Tag="SystemInfo"
+                             MouseLeftButtonUp="ListBoxItem_Click" />
             </ListBox>
         </StackPanel>
     </Grid>

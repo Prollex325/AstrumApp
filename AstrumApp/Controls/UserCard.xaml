@@ -96,45 +96,6 @@
                 </Border.Effect>
             </Border>
 
-            <Grid x:Name="SnowMask"
-                  IsHitTestVisible="False"
-                  ClipToBounds="False"
-                  Panel.ZIndex="1"
-                  Height="90"
-                  VerticalAlignment="Top"
-                  RenderTransformOrigin="0.5, 0.5">
-
-                <Grid.RenderTransform>
-                    <ScaleTransform x:Name="SnowMaskScale"
-                                    ScaleX="1"
-                                    ScaleY="1" />
-                </Grid.RenderTransform>
-
-                <!--  Левый сугроб  -->
-                <Image Source="/Assets/Winter/card_snow_left.png"
-                       Width="220"
-                       Height="75"
-                       Margin="10,-14,0,0"
-                       HorizontalAlignment="Left"
-                       VerticalAlignment="Top" />
-
-                <!--  Центральный маленький кусок  -->
-                <Image Source="/Assets/Winter/card_snow_middle.png"
-                       Width="70"
-                       Height="28"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Top"
-                       Margin="0,-5,0,0" />
-
-                <!--  Правый сугроб  -->
-                <Image Source="/Assets/Winter/card_snow_right.png"
-                       Width="170"
-                       Height="90"
-                       HorizontalAlignment="Right"
-                       VerticalAlignment="Top"
-                       Margin="0,-9,-12,0" />
-            </Grid>
-
             <!--  Отдельная прозрачная область с теми же обработчиками мыши.  -->
             <Border CornerRadius="22"
                     Background="Transparent"
@@ -224,6 +185,22 @@
                                 CornerRadius="12"
                                 Background="#223A4B"
                                 Margin="0,12,0,0">
+
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed" />
+
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPremium}"
+                                                     Value="True">
+                                            <Setter Property="Visibility"
+                                                    Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
                             <TextBlock Text="Active"
                                        Foreground="#6EE7FF"
                                        FontSize="11"

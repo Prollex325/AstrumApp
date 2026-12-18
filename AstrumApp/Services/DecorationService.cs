@@ -5,9 +5,9 @@ using System.IO;
 
 namespace AstrumApp.Services
 {
-    internal class DecorationService
+    internal static class DecorationService
     {
-        public void EquipDecoration(string? value)
+        public static void EquipDecoration(string? value)
         {
             string decoration = string.IsNullOrEmpty(value)
                                 ? "none"

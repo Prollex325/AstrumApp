@@ -143,9 +143,6 @@ public partial class StartupView : UserControl
 
     private void StartupView_Loaded(object sender, RoutedEventArgs e)
     {
-        if (App.SettingsService.SnowEnabled) SnowControl.Start();
-        else SceneRoot.Children.Remove(SnowControl);
-
         if (!_ready && !_notReady && _loadingStoryboard is null)
             StartLoadingAnimation();
     }
@@ -157,7 +154,6 @@ public partial class StartupView : UserControl
 
     public void StopAnims()
     {
-        SnowControl.Stop();
         StopLoadingAnimation();
     }
 
@@ -238,10 +234,6 @@ public partial class StartupView : UserControl
 
         // Буквы гаснут параллельно с полётом. Само зажигание начинается,
         // когда логотип действительно долетел до центра окна.
-
-        await AnimateOpacityAsync(AstriHat, 0, 300);
-
-        AstriHat.Visibility = Visibility.Collapsed;
 
         var rotation = new DoubleAnimation
         {

@@ -40,7 +40,6 @@ namespace AstrumApp
     public partial class MainWindow : Window
     {
         public AstriControl Astri => AstriControl;
-        public WinterTreeControl WinterTree => WinterTreeControl;
         private DesktopWidget? widget;
 
         private bool _startupStarted;
@@ -82,11 +81,7 @@ namespace AstrumApp
                 await MainWindow_ContentRendered(new(), new());
 
                 _ = App.MusicLibrary.GetTracks();
-
-                await App.WinterUpdateCoordinator.LoadGifts();
             };
-
-            _ = App.WinterUpdateCoordinator.Initialize();
 
             LockScreenControl.Unlocked += UnlockSession;
             LockScreenControl.Locked += CloseSettings;
@@ -106,31 +101,6 @@ namespace AstrumApp
             UnlockSession();
                 //OpenSettings();
             #endif
-        }
-
-        public void ShowTree()
-        {
-            _ = WinterTreeControl.Show();
-        }
-        public void HideTree()
-        {
-            WinterTreeControl.Hide();
-        }
-
-        public void StartGarlandEvent()
-        {
-            GarlandEventControl.Visibility = Visibility.Visible;
-            GarlandEventControl.UpdateLayout();
-            GarlandEventControl.InitializeSegments();
-        }
-
-        public void StartEvent()
-        {
-            LeftPanelControl.Visibility = Visibility.Collapsed;
-            RightPanelControl.Visibility = Visibility.Collapsed;
-            NewsControl.Visibility = Visibility.Collapsed;
-
-            DesktopControl.HideCLockAndDate();
         }
 
         public void OpenStarfall()
@@ -153,23 +123,6 @@ namespace AstrumApp
         public void ClosePuzzle()
         {
             CloseApp();
-        }
-
-        public void EndEvent()
-        {
-            LeftPanelControl.Visibility = Visibility.Visible;
-            RightPanelControl.Visibility = Visibility.Visible;
-            NewsControl.Visibility = Visibility.Visible;
-
-            DesktopControl.ShowCLockAndDate();
-        }
-
-        public void ReplaceEventGarland()
-        {
-            GarlandControl.Visibility = Visibility.Visible;
-            GarlandControl.Opacity = 1;
-
-            GarlandEventControl.Visibility = Visibility.Collapsed;
         }
 
         public void OpenSettings(SettingsPage startPage = SettingsPage.None)
@@ -311,33 +264,6 @@ namespace AstrumApp
             DesktopControl.Visibility = Visibility.Visible;
             LeftPanelControl.Visibility = Visibility.Visible;
             NewsControl.Visibility = Visibility.Visible;
-
-            _ = App.WinterUpdateCoordinator.ScheduleNextEvent(5);
-        }
-
-        public void ShowGarland()
-        {
-            GarlandControl.Opacity = 0;
-            GarlandControl.Visibility = Visibility.Visible;
-
-            DoubleAnimation animation = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromMilliseconds(200),
-                EasingFunction = new SineEase
-                {
-                    EasingMode = EasingMode.EaseInOut
-                }
-            };
-
-            GarlandControl.BeginAnimation(UIElement.OpacityProperty, animation);
-        }
-
-        public void HideGarland()
-        {
-            GarlandControl.Visibility = Visibility.Collapsed;
-            GarlandControl.Opacity = 0;
         }
 
         private async Task MainWindow_ContentRendered(object? sender, EventArgs e)

@@ -65,16 +65,14 @@ namespace AstrumApp.AuthManager
 
             bool isPremium = isPremiumString == "1";
 
+
             App.Session.SetIdentity(userId, profileAvatarPath);
 
             ImageSource? avatar = null;
             if (!string.IsNullOrEmpty(profileAvatarPath))
             {
                 avatar = await _avatarStorage.DownloadAvatarAsync(profileAvatarPath);
-            } else
-            {
-                
-            }
+            } 
             /*if (!string.IsNullOrEmpty(profileAvatarPath))
             {
                 avatar = await _avatarStorage.DownloadAvatarAsync(profileAvatarPath);

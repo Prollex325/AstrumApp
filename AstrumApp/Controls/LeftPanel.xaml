@@ -484,7 +484,7 @@
                                        FontSize="26"
                                        FontWeight="SemiBold" />
 
-                            <TextBlock Text="Зимние развлечения Astrum"
+                            <TextBlock Text="Игры и развлечения Astrum"
                                        Style="{StaticResource GameDescriptionStyle}"
                                        Margin="0,3,0,0" />
 
@@ -495,12 +495,6 @@
                     <Border Height="1"
                             Background="#608CA9CE"
                             Margin="0,20,0,18" />
-
-                    <TextBlock Text="ЗИМНЕЕ СОБЫТИЕ"
-                               Foreground="#BDD5F1"
-                               FontSize="11"
-                               FontWeight="SemiBold"
-                               Margin="2,0,0,12" />
 
                 </StackPanel>
 
@@ -579,19 +573,19 @@
                                         </UniformGrid.Resources>
 
                                         <Border>
-                                            <Image Source="/Assets/Winter/game_tree.png" />
+                                            <Image Source="/Assets/Games/game_tree.png" />
                                         </Border>
 
                                         <Border>
-                                            <Image Source="/Assets/Winter/game_gift.png" />
+                                            <Image Source="/Assets/Games/game_gift.png" />
                                         </Border>
 
                                         <Border>
-                                            <Image Source="/Assets/Winter/game_star.png" />
+                                            <Image Source="/Assets/Games/game_star.png" />
                                         </Border>
 
                                         <Border>
-                                            <Image Source="/Assets/Winter/game_snowflake.png" />
+                                            <Image Source="/Assets/Games/game_snowflake.png" />
                                         </Border>
 
                                     </UniformGrid>
@@ -704,20 +698,20 @@
                                               StrokeStartLineCap="Round"
                                               StrokeEndLineCap="Round" />
 
-                                        <Image Source="/Assets/Winter/game_star.png"
+                                        <Image Source="/Assets/Games/game_star.png"
                                                Width="45"
                                                Height="45"
                                                Canvas.Left="10"
                                                Canvas.Top="23" />
 
-                                        <Image Source="/Assets/Winter/game_star.png"
+                                        <Image Source="/Assets/Games/game_star.png"
                                                Width="16"
                                                Height="16"
                                                Canvas.Left="55"
                                                Canvas.Top="43"
                                                Opacity="0.8" />
 
-                                        <Image Source="/Assets/Winter/game_star.png"
+                                        <Image Source="/Assets/Games/game_star.png"
                                                Width="13"
                                                Height="13"
                                                Canvas.Left="5"
@@ -785,7 +779,7 @@
                 <!--  Нижняя подпись  -->
 
                 <TextBlock Grid.Row="2"
-                           Text="Astrum · Winter Edition"
+                           Text="Astrum"
                            Foreground="#ABC4E3"
                            FontSize="11"
                            HorizontalAlignment="Center"

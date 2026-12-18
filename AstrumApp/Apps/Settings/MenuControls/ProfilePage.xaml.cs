@@ -118,7 +118,7 @@ namespace AstrumApp.Apps.Settings
             if (sender is Button button && button.DataContext is DecorationCard card && !card.IsActive)
             {
                 App.Session.Profile.AvatarDecorationPath = card.AvatarDecorationID;
-                App.WinterUpdateCoordinator.EquipDecoration(card.AvatarDecorationID);
+                DecorationService.EquipDecoration(card.AvatarDecorationID);
                 ChangeActiveCard(card);
             }
         }
