@@ -22,12 +22,12 @@ namespace AstrumApp.Core.Applications
         
         public void GoHome()
         {
-            _appManager.GoHome();
+            _appManager.GoHome(_appId);
         }
 
         public void Open(AppId appId)
         {
-            _appManager.Open(appId);
+            _appManager.Open(_appId, appId);
         }
     }
 }

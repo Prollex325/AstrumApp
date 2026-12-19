@@ -17,11 +17,11 @@
             <Button Foreground="White"
                     Content="Home"
                     Click="GoHome_Click"
-                    Margin="10" />
+                    Margin="20" />
             <Button Foreground="White"
                     Content="Close"
                     Click="Close_Click"
-                    Margin="10" />
+                    Margin="20" />
             <Button Foreground="White"
                     Content="Settings"
                     Click="NewApp_Click" />
