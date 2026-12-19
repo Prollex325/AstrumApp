@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
+using AstrumApp.Shell;
 
 namespace AstrumApp.Games.AstriPuzzle
 {

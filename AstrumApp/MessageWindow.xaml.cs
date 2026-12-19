@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using AstrumApp.Shell;
 
 namespace AstrumApp
 {
@@ -44,6 +45,7 @@ namespace AstrumApp
         public MessageBoxType MessageType => _messageType;
         private MessageBoxType _messageType;
         private MessageBoxButton _messageButtons;
+
         private MainWindow? _mainWindow;
         DispatcherTimer timer = new DispatcherTimer();
         private int _counter = 7;

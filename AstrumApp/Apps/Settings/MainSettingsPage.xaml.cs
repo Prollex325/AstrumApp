@@ -1,6 +1,7 @@
 ﻿using AstrumApp.Apps.Settings.Navigation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using AstrumApp.Shell;
 
 namespace AstrumApp.Apps.Settings
 {

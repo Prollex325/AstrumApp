@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace AstrumApp.Core.Applications
+{
+    internal class AppContext : IAppContext
+    {
+        private readonly AppManager _appManager;
+        private readonly AppId _appId;
+
+        public AppContext(AppManager manager, AppId appId)
+        {
+            _appManager = manager;
+            _appId = appId;
+        }
+
+        public void Close()
+        {
+            _appManager.Close(_appId);
+        }
+        
+        public void GoHome()
+        {
+            _appManager.GoHome();
+        }
+
+        public void Open(AppId appId)
+        {
+            _appManager.Open(appId);
+        }
+    }
+}

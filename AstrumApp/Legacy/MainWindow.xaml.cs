@@ -1,4 +1,4 @@
-﻿using AstrumApp.Apps.Authentication;
+﻿    using AstrumApp.Apps.Authentication;
 using AstrumApp.Apps.Settings;
 using AstrumApp.Controls;
 using AstrumApp.Controls.Seasonal;

@@ -5,6 +5,7 @@ using Newtonsoft.Json.Linq;
 using Supabase;
 using Supabase.Gotrue;
 using System.Diagnostics;
+using AstrumApp.Shell;
 using static Supabase.Postgrest.Constants;
 using SupabaseClient = Supabase.Client;
 

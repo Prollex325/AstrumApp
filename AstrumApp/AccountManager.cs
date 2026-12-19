@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using AstrumApp.Shell;
 
 namespace AstrumApp
 {

@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Input;
 using AstrumApp.Services;
+using AstrumApp.Shell;
 
 namespace AstrumApp.Security.PasswordWindowDir
 {

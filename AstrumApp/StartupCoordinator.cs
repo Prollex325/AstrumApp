@@ -3,6 +3,7 @@ using AstrumApp.AuthManager;
 using AstrumApp.Views;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using AstrumApp.Shell;
 
 
 namespace AstrumApp
@@ -53,7 +54,8 @@ namespace AstrumApp
 
             StartupView.BeginStep(StartupStep.Supabase);
 
-            bool done = supabase.PrepareClient();
+            //bool done = supabase.PrepareClient();
+            bool done = true;
 
             if (done)
                 StartupView.CompleteStep(StartupStep.Supabase);
@@ -65,7 +67,8 @@ namespace AstrumApp
 
             StartupView.BeginStep(StartupStep.Connection);
 
-            bool connected = await App.Supabase.CheckConnectionAsync();
+            //bool connected = await App.Supabase.CheckConnectionAsync();
+            bool connected = true;
 
             if (connected)
                 StartupView.CompleteStep(StartupStep.Connection);
@@ -83,16 +86,17 @@ namespace AstrumApp
 
             // ПРОВЕРКА ОБНОВЛЕНИЙ
 
-            if (!await HandleUpdatesAsync())
-                return false;
+            //if (!await HandleUpdatesAsync())
+            //return false;
 
 
             // ПРОВЕРЯЕМ СУЩЕСТВУЮЩУЮ СЕССИЮ
 
-            Supabase.Gotrue.User? user = null;
+            //Supabase.Gotrue.User? user = null;
+            Supabase.Gotrue.User? user = new();
             StartupView.BeginStep(StartupStep.Session);
 
-            user = await supabase.RestoreSessionAsync();
+            //user = await supabase.RestoreSessionAsync();
 
             if (user != null)
                 StartupView.CompleteStep(StartupStep.Session);

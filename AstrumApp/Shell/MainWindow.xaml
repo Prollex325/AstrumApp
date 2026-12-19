@@ -1,0 +1,30 @@
+﻿<Window x:Class="AstrumApp.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AstrumApp.Shell"
+        mc:Ignorable="d"
+        Title="Astrum"
+        Height="648"
+        Width="1152"
+        MinHeight="540"
+        MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+
+    <Grid>
+        <ContentControl x:Name="ContentHost"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+
+        <Button Content="test"
+                Click="Button_Click"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="500,0,0,20" />
+    </Grid>
+
+</Window>

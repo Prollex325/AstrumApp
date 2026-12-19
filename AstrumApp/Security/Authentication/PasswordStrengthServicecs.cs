@@ -6,11 +6,11 @@ namespace AstrumApp.Security.Authentication
     {
         public void CheckPasswordStrength(string password)
         {
-            var result = Core.EvaluatePassword(password);
+            /*var result = Core.EvaluatePassword(password);
             if (result.Score < 3)
             {
                 
-            }
+            }*/
         }
     }
 }

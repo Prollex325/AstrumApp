@@ -8,6 +8,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using AstrumApp.Shell;
 
 namespace AstrumApp.Games.AstriStarfall
 {

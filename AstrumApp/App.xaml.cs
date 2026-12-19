@@ -5,6 +5,7 @@ using AstrumApp.Services;
 using AstrumApp.Services.Updates;
 using AstrumApp.Session;
 using AstrumApp.SettingsManager;
+using AstrumApp.Shell;
 using DotNetEnv;
 using System.Windows;
 using Velopack.Sources;
@@ -41,8 +42,8 @@ namespace AstrumApp
 
         public static void Unlock()
         {
-            if (Current.MainWindow is MainWindow main)
-                main.UnlockSession();
+            //if (Current.MainWindow is MainWindow main)
+                //main.UnlockSession();
         }
 
         protected override async void OnStartup(StartupEventArgs e)

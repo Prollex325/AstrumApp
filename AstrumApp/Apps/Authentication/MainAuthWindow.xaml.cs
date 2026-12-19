@@ -2,6 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using AstrumApp.Shell;
 
 namespace AstrumApp.Apps.Authentication
 {

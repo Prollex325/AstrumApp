@@ -71,4 +71,14 @@
     <PackageReference Include="zxcvbn-core" Version="7.0.92" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="Legacy\**\*" />
+    <Page Remove="Legacy\**\*" />
+    <ApplicationDefinition Remove="Legacy\**\*" />
+    <Resource Remove="Legacy\**\*" />
+    <EmbeddedResource Remove="Legacy\**\*" />
+    <Content Remove="Legacy\**\*" />
+    <None Remove="Legacy\**\*" />
+</ItemGroup>
+
 </Project>
