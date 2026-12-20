@@ -1,69 +1,99 @@
-﻿using AstrumApp.Shell;
-using AstrumApp.Shell.Navigation;
-using Supabase.Gotrue;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Text;
+﻿using AstrumApp.Shell.Navigation;
+using System.Diagnostics;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace AstrumApp.Core.Applications
 {
     internal class AppManager
     {
-        private readonly ShellNavigator _shellNavigator;
-        private readonly Dictionary<AppId, Func<IAppContext, UserControl>> _registeredApps = new()
-        {
-            [BuiltInAppIds.Test] = context => new TestUserControl(context),
-            [BuiltInAppIds.Settings] = context => new SettingsTestApp(context)
-        };
+        public event Action? ActiveAppChanged;
+        public AppId? ActiveAppId => _activeAppId;
 
+        private readonly ShellNavigator _shellNavigator;
+        private readonly AppDiscovery _appDiscovery;
+        private readonly Dictionary<AppId, IAppModule> _registeredApps = new();
         private readonly Dictionary<AppId, UserControl> _runningApps = new();
         private AppId? _activeAppId;
+        private bool _isNavigating;
 
         public AppManager(ShellNavigator navigator)
         {
             _shellNavigator = navigator;
+            _appDiscovery = new();
+
+            Initialize();
         }
 
-        public void Open(AppId requester, AppId target)
+        public async Task OpenAsync(AppId requester, AppId target)
         {
             if (_activeAppId == requester)
-                Open(target);
+                await OpenAsync(target);
         }
 
-        public void Open(AppId app)
+        public async Task OpenAsync(AppId app)
         {
-            if (app == _activeAppId) return;
-
+            if (app == _activeAppId || _isNavigating) return;
+            
             UserControl targetApp;
+            bool loadingShown = false;
+            _isNavigating = true;
 
-            if (_runningApps.TryGetValue(app, out var runningApp))
+            try
             {
-                targetApp = runningApp;
-            } else if (_registeredApps.TryGetValue(app, out var factory))
+                if (_runningApps.TryGetValue(app, out var runningApp))
+                {
+                    targetApp = runningApp;
+                }
+                else if (_registeredApps.TryGetValue(app, out var module))
+                {
+                    loadingShown = true;
+                    await _shellNavigator.ShowAppLoadingAsync(module.Name, module.Icon);
+
+                    //await Dispatcher.Yield(DispatcherPriority.Background);
+
+                    IAppContext context = new AppContext(this, app);
+                    UserControl view = module.CreateView(context);
+
+                    _runningApps.Add(app, view);
+                    targetApp = view;
+                }
+                else return;
+
+                DeactivateCurrent();
+
+                _shellNavigator.NavigateTo(targetApp);
+                _activeAppId = app;
+
+                if (targetApp is IAppLifecycle targetAppLifecycle)
+                    targetAppLifecycle.OnActivated();
+
+                ActiveAppChanged?.Invoke();
+            } catch (Exception ex)
             {
-                IAppContext context = new AppContext(this, app);
-                UserControl view = factory(context);
-
-                _runningApps.Add(app, view);
-                targetApp = view;
-            } else return;
-
-            DeactivateCurrent();
-
-            _shellNavigator.NavigateTo(targetApp);
-            _activeAppId = app;
-
-            if (targetApp is IAppLifecycle targetAppLifecycle)
-                targetAppLifecycle.OnActivated();
+                Debug.WriteLine(ex);
+            }
+            finally
+            {
+                try
+                {
+                    if (loadingShown)
+                        await _shellNavigator.HideAppLoadingAsync();
+                }
+                finally
+                {
+                    _isNavigating = false;
+                }
+            }
         }
 
         public void Close(AppId app)
         {
+            if (_isNavigating) return;
+
             if (_runningApps.TryGetValue(app, out var view))
             {
-                if (    view is IAppLifecycle viewLifecycle)
+                if (view is IAppLifecycle viewLifecycle)
                     viewLifecycle.OnClosed();
 
                 _runningApps.Remove(app);
@@ -80,9 +110,30 @@ namespace AstrumApp.Core.Applications
 
         public void GoHome()
         {
+            if (_isNavigating || _activeAppId == null) return;
+
             DeactivateCurrent();
             _shellNavigator.GoHome();
             _activeAppId = null;
+
+            ActiveAppChanged?.Invoke();
+        }
+
+
+        private void Initialize()
+        {
+            IEnumerable<IAppModule> modules = _appDiscovery.Discover();
+
+            foreach (IAppModule module in modules)
+            {
+                Register(module);
+            }
+        }
+
+        private void Register(IAppModule module)
+        {
+            _registeredApps.Add(module.Id, module);
+            Debug.WriteLine($"New app registered with id: {module.Id}, name: {module.Name}");
         }
 
         private void DeactivateCurrent()

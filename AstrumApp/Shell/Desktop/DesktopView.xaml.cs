@@ -18,7 +18,9 @@ namespace AstrumApp.Shell.Desktop
 
             clock.Tick += Clock_Tick;
             clock.Interval = TimeSpan.FromSeconds(1);
-            clock.Start();
+
+            Loaded += (s, e) => { clock.Start(); };
+            Unloaded += (s, e) => { clock.Stop(); };
         }
 
         public void HideCLockAndDate()

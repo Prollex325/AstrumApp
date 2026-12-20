@@ -53,11 +53,19 @@
     <Content Remove="Assets\Astri\*.png" />
     <Content Remove="Assets\Games\*.png" />
     <Content Remove="Assets\AvatarDecorations\*.png" />
+    <Content Remove="Assets\icons\Navigator\apps.png" />
+    <Content Remove="Assets\icons\Navigator\customer.png" />
+    <Content Remove="Assets\icons\Navigator\games.png" />
+    <Content Remove="Assets\icons\Navigator\settings.png" />
     <Content Remove="Assets\user\default_avatar.png" />
 
     <Resource Include="Assets\Astri\*.png" />
     <Resource Include="Assets\Games\*.png" />
     <Resource Include="Assets\AvatarDecorations\*.png" />
+    <Resource Include="Assets\icons\Navigator\apps.png" />
+    <Resource Include="Assets\icons\Navigator\customer.png" />
+    <Resource Include="Assets\icons\Navigator\games.png" />
+    <Resource Include="Assets\icons\Navigator\settings.png" />
     <Resource Include="Assets\user\default_avatar.png" />
   </ItemGroup>
 

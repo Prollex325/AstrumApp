@@ -1,7 +1,9 @@
-﻿using System.Windows;
+﻿using AstrumApp.Shell.Panels.LeftPanel;
 using AstrumApp.Core.Applications;
 using AstrumApp.Shell.Desktop;
 using AstrumApp.Shell.Navigation;
+using AstrumApp.Shell.AppLoading;
+using System.Windows;
 
 namespace AstrumApp.Shell
 {
@@ -14,13 +16,16 @@ namespace AstrumApp.Shell
             InitializeComponent();
 
             ContentHost.Content = new DesktopView();
-            _navigator = new(ContentHost);
+
+            _navigator = new(ContentHost, AppLoadingHost);
             _appManager = new(_navigator);
+
+            LeftPanelHost.Content = new LeftPanelView(_appManager);
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private async void Button_Click(object sender, RoutedEventArgs e)
         {
-            _appManager.Open(BuiltInAppIds.Test);
+            await _appManager.OpenAsync(BuiltInAppIds.Test);
         }
     }
 }

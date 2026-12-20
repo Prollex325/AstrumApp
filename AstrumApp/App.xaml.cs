@@ -1,4 +1,4 @@
-﻿using AstrumApp.Apps.Settings.Navigation;
+﻿using AstrumApp.Applications.Settings.Navigation;
 using AstrumApp.AuthManager;
 using AstrumApp.Security;
 using AstrumApp.Services;

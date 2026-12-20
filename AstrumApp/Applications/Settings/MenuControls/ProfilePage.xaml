@@ -1,0 +1,403 @@
+﻿<UserControl x:Class="AstrumApp.Applications.Settings.ProfilePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:AstrumApp.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="585"
+             d:DesignWidth="720">
+
+    <UserControl.Resources>
+        <Style TargetType="Border"
+               x:Key="CardType">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="#FF1E262D"
+                                      Offset="0" />
+                        <GradientStop Color="#FF2F3A43"
+                                      Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush"
+                    Value="#00000000" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver"
+                         Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                To="#FF4DA3FF"
+                                                Duration="0:0:0.15" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+                                                To="#00000000"
+                                                Duration="0:0:0.15" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <controls:UserCard x:Name="UserCardControl"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Top"
+                           Grid.Row="0"
+                           Margin="0,30,0,0" />
+
+        <ItemsControl x:Name="DecorationBoxes"
+                      ItemsSource="{Binding Decorations}"
+                      Grid.Row="1"
+                      Margin="0,0,0,13">
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+
+                    <Button x:Name="MainButton"
+                            Width="180"
+                            Height="180"
+                            Click="Decoration_Click">
+
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+
+                                <Grid x:Name="CardRoot"
+                                      Background="Transparent"
+                                      RenderTransformOrigin="0.5,0.5">
+
+                                    <Grid.RenderTransform>
+                                        <ScaleTransform ScaleX="1"
+                                                        ScaleY="1" />
+                                    </Grid.RenderTransform>
+
+                                    <!--  Основная поверхность  -->
+                                    <Border x:Name="CardSurface"
+                                            CornerRadius="22"
+                                            BorderThickness="1"
+                                            BorderBrush="#22FFFFFF">
+
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0"
+                                                                 EndPoint="1,1">
+                                                <GradientStop Color="#FF1B222A"
+                                                              Offset="0" />
+                                                <GradientStop Color="#FF2A3642"
+                                                              Offset="0.5" />
+                                                <GradientStop Color="#FF1F2A33"
+                                                              Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+
+                                    </Border>
+
+                                    <!--  Мягкая подсветка при наведении  -->
+                                    <Border x:Name="HoverGlow"
+                                            CornerRadius="22"
+                                            Opacity="0"
+                                            IsHitTestVisible="False">
+
+                                        <Border.Background>
+                                            <RadialGradientBrush Center="0.5,0.4"
+                                                                 GradientOrigin="0.5,0.4"
+                                                                 RadiusX="0.75"
+                                                                 RadiusY="0.75">
+
+                                                <GradientStop Color="#504DA8FF"
+                                                              Offset="0" />
+                                                <GradientStop Color="#154DA8FF"
+                                                              Offset="0.6" />
+                                                <GradientStop Color="#004DA8FF"
+                                                              Offset="1" />
+
+                                            </RadialGradientBrush>
+                                        </Border.Background>
+
+                                    </Border>
+
+                                    <Border x:Name="ActiveGlow"
+                                            CornerRadius="22"
+                                            Opacity="0"
+                                            IsHitTestVisible="False">
+
+                                        <Border.Background>
+                                            <RadialGradientBrush>
+                                                <GradientStop Color="#304DA8FF"
+                                                              Offset="0" />
+                                                <GradientStop Color="#004DA8FF"
+                                                              Offset="1" />
+                                            </RadialGradientBrush>
+                                        </Border.Background>
+
+                                    </Border>
+
+                                    <!--  Превью украшения  -->
+                                    <Viewbox x:Name="Preview"
+                                             Width="150"
+                                             Height="150"
+                                             VerticalAlignment="Top"
+                                             HorizontalAlignment="Center"
+                                             Margin="0,5,0,0"
+                                             Stretch="Uniform">
+
+                                        <Viewbox.RenderTransform>
+                                            <TranslateTransform Y="0" />
+                                        </Viewbox.RenderTransform>
+
+                                        <Canvas Width="230"
+                                                Height="230">
+
+                                            <Image Source="{Binding Avatar}"
+                                                   Width="150"
+                                                   Height="150"
+                                                   Canvas.Left="40"
+                                                   Canvas.Top="30" />
+
+                                            <Image Source="{Binding AvatarDecoration}"
+                                                   Width="230"
+                                                   Height="230"
+                                                   Stretch="Uniform"
+                                                   IsHitTestVisible="False"
+                                                   RenderOptions.BitmapScalingMode="HighQuality" />
+
+                                        </Canvas>
+
+                                    </Viewbox>
+
+                                    <!--  Подпись  -->
+                                    <TextBlock x:Name="CardLabel"
+                                               Text="Выбрать"
+                                               FontSize="12"
+                                               Foreground="#7893AA"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Bottom"
+                                               Margin="0,0,0,12" />
+
+                                    <Border x:Name="SelectedBadge"
+                                            Width="24"
+                                            Height="24"
+                                            CornerRadius="12"
+                                            Background="#328BE0"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Margin="10"
+                                            Visibility="Collapsed"
+                                            IsHitTestVisible="False">
+
+                                        <Path Data="M 0,5 L 4,9 L 11,0"
+                                              Stroke="White"
+                                              StrokeThickness="2"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <ControlTemplate.Triggers>
+
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+
+                                            <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}"
+                                                       Value="True" />
+
+                                            <Condition Binding="{Binding IsActive}"
+                                                       Value="False" />
+
+                                        </MultiDataTrigger.Conditions>
+
+                                        <Setter TargetName="CardSurface"
+                                                Property="BorderBrush"
+                                                Value="#579FE8" />
+
+                                        <Setter TargetName="CardLabel"
+                                                Property="Foreground"
+                                                Value="#D5EAFF" />
+
+                                        <MultiDataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+
+                                                    <DoubleAnimation Storyboard.TargetName="HoverGlow"
+                                                                     Storyboard.TargetProperty="Opacity"
+                                                                     To="1"
+                                                                     Duration="0:0:0.22" />
+
+                                                    <DoubleAnimation Storyboard.TargetName="Preview"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                     To="-4"
+                                                                     Duration="0:0:0.22">
+                                                        <DoubleAnimation.EasingFunction>
+                                                            <CubicEase EasingMode="EaseOut" />
+                                                        </DoubleAnimation.EasingFunction>
+                                                    </DoubleAnimation>
+
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </MultiDataTrigger.EnterActions>
+
+                                        <MultiDataTrigger.ExitActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+
+                                                    <DoubleAnimation Storyboard.TargetName="HoverGlow"
+                                                                     Storyboard.TargetProperty="Opacity"
+                                                                     To="0"
+                                                                     Duration="0:0:0.25" />
+
+                                                    <DoubleAnimation Storyboard.TargetName="Preview"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                                                     To="0"
+                                                                     Duration="0:0:0.25" />
+
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </MultiDataTrigger.ExitActions>
+
+                                    </MultiDataTrigger>
+
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+
+                                            <Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Self}}"
+                                                       Value="True" />
+
+                                            <Condition Binding="{Binding IsActive}"
+                                                       Value="False" />
+
+                                        </MultiDataTrigger.Conditions>
+
+                                        <MultiDataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+
+                                                    <DoubleAnimation Storyboard.TargetName="CardRoot"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                     To="0.95"
+                                                                     Duration="0:0:0.10" />
+
+                                                    <DoubleAnimation Storyboard.TargetName="CardRoot"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                     To="0.95"
+                                                                     Duration="0:0:0.10" />
+
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </MultiDataTrigger.EnterActions>
+
+                                        <MultiDataTrigger.ExitActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+
+                                                    <DoubleAnimation Storyboard.TargetName="CardRoot"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                                                     To="1"
+                                                                     Duration="0:0:0.15" />
+
+                                                    <DoubleAnimation Storyboard.TargetName="CardRoot"
+                                                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                                                     To="1"
+                                                                     Duration="0:0:0.15" />
+
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </MultiDataTrigger.ExitActions>
+
+                                    </MultiDataTrigger>
+
+                                    <DataTrigger Binding="{Binding IsActive}"
+                                                 Value="True">
+
+                                        <Setter TargetName="CardSurface"
+                                                Property="BorderBrush"
+                                                Value="#579FE8" />
+
+                                        <Setter TargetName="CardSurface"
+                                                Property="BorderThickness"
+                                                Value="1.5" />
+
+                                        <Setter TargetName="CardLabel"
+                                                Property="Text"
+                                                Value="Установлено" />
+
+                                        <Setter TargetName="CardLabel"
+                                                Property="Foreground"
+                                                Value="#9CD5FF" />
+
+                                        <Setter TargetName="SelectedBadge"
+                                                Property="Visibility"
+                                                Value="Visible" />
+
+                                        <Setter TargetName="ActiveGlow"
+                                                Property="Opacity"
+                                                Value="1" />
+
+                                    </DataTrigger>
+
+                                </ControlTemplate.Triggers>
+
+                            </ControlTemplate>
+                        </Button.Template>
+
+                        <Button.Style>
+                            <Style TargetType="Button">
+
+                                <Setter Property="Cursor"
+                                        Value="Hand" />
+
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}"
+                                                 Value="True">
+
+                                        <Setter Property="Cursor"
+                                                Value="Arrow" />
+
+                                    </DataTrigger>
+                                </Style.Triggers>
+
+                            </Style>
+                        </Button.Style>
+
+                    </Button>
+
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Margin"
+                            Value="15,0,0,0" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+        </ItemsControl>
+    </Grid>
+</UserControl>

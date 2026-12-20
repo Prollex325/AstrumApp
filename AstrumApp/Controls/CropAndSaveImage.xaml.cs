@@ -1,4 +1,4 @@
-﻿using AstrumApp.Apps.Settings.MenuControls;
+﻿using AstrumApp.Applications.Settings.MenuControls;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;

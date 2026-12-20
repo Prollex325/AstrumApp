@@ -1,4 +1,4 @@
-﻿using AstrumApp.Apps.Settings.Navigation;
+﻿using AstrumApp.Applications.Settings.Navigation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;

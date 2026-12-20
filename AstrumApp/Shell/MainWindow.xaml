@@ -20,11 +20,21 @@
                         HorizontalContentAlignment="Stretch"
                         VerticalContentAlignment="Stretch" />
 
+        <ContentControl x:Name="LeftPanelHost"
+                        HorizontalContentAlignment="Left"
+                        VerticalContentAlignment="Stretch" />
+
         <Button Content="test"
                 Click="Button_Click"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Bottom"
-                Margin="500,0,0,20" />
+                Margin="500,0,0,20"
+                Visibility="Collapsed" />
+
+        <ContentControl x:Name="AppLoadingHost"
+                        HorizontalContentAlignment="Left"
+                        VerticalContentAlignment="Stretch" 
+                        Visibility="Collapsed"/>
     </Grid>
 
 </Window>

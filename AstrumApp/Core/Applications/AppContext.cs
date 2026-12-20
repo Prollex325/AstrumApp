@@ -25,9 +25,9 @@ namespace AstrumApp.Core.Applications
             _appManager.GoHome(_appId);
         }
 
-        public void Open(AppId appId)
+        public Task Open(AppId appId)
         {
-            _appManager.Open(_appId, appId);
+            return _appManager.OpenAsync(_appId, appId);
         }
     }
 }

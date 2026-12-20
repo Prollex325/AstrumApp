@@ -8,6 +8,6 @@ namespace AstrumApp.Core.Applications
     {
         void Close();
         void GoHome();
-        void Open(AppId appId);
+        Task Open(AppId appId);
     }
 }
