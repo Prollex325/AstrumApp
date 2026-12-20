@@ -50,7 +50,7 @@ namespace AstrumApp.Core.Applications
                     loadingShown = true;
                     await _shellNavigator.ShowAppLoadingAsync(module.Name, module.Icon);
 
-                    //await Dispatcher.Yield(DispatcherPriority.Background);
+                    await Dispatcher.Yield(DispatcherPriority.Background);
 
                     IAppContext context = new AppContext(this, app);
                     UserControl view = module.CreateView(context);
@@ -91,16 +91,31 @@ namespace AstrumApp.Core.Applications
         {
             if (_isNavigating) return;
 
-            if (_runningApps.TryGetValue(app, out var view))
+            try
             {
-                if (view is IAppLifecycle viewLifecycle)
-                    viewLifecycle.OnClosed();
+                if (_runningApps.TryGetValue(app, out var view))
+                {
+                    _isNavigating = true;
+                    if (view is IAppLifecycle viewLifecycle)
+                        viewLifecycle.OnClosed();
 
-                _runningApps.Remove(app);
-                GoHome(app);
+                    _runningApps.Remove(app);
+
+                    if (_activeAppId == app)
+                        GoHomeCore();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+            finally
+            {
+                _isNavigating = false;
             }
         }
-        
+
+
         public void GoHome(AppId requester)
         {
             if (requester != _activeAppId) return;
@@ -112,11 +127,20 @@ namespace AstrumApp.Core.Applications
         {
             if (_isNavigating || _activeAppId == null) return;
 
-            DeactivateCurrent();
-            _shellNavigator.GoHome();
-            _activeAppId = null;
+            _isNavigating = true;
 
-            ActiveAppChanged?.Invoke();
+            try
+            {
+                GoHomeCore();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+            finally
+            {
+                _isNavigating = false;
+            }
         }
 
 
@@ -133,7 +157,15 @@ namespace AstrumApp.Core.Applications
         private void Register(IAppModule module)
         {
             _registeredApps.Add(module.Id, module);
-            Debug.WriteLine($"New app registered with id: {module.Id}, name: {module.Name}");
+        }
+
+        private void GoHomeCore()
+        {
+            DeactivateCurrent();
+            _shellNavigator.GoHome();
+            _activeAppId = null;
+
+            ActiveAppChanged?.Invoke();
         }
 
         private void DeactivateCurrent()
